@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Components: Contact Section — Fill-in-the-Blanks Form
+   ========================================================================== */
+
+/* --- Section Shell --- */
+.contact {
+  @apply relative bg-white overflow-hidden;
+}
+
+.contact__inner {
+  @apply fl-pt-24/32 pb-12 flex flex-col justify-between min-h-screen;
+}
+
+/* --- Prose Sentence + Inline Fields --- */
+.contact__sentence {
+  @apply font-intertight font-semibold leading-tight tracking-tight text-blue-800;
+  font-size: var(--contact-font-size, clamp(1.5rem, 4vw, 3.5rem));
+  /* Mimics hero__heading approach: auto-fitted between 24px and 56px */
+}
+
+/* Each word/phrase chunk that is plain text */
+.contact__word {
+  @apply inline;
+}
+
+.contact__word--accent {
+  @apply text-blue-600;
+}
+
+/* Inline text field: renders as a styled underline input inside prose */
+.contact__field-wrapper {
+  @apply inline-flex flex-col items-start relative;
+}
+
+.contact__field-label {
+  @apply sr-only;
+}
+
+.contact__field {
+  /* Width expands with content via a hidden size mirror */
+  @apply bg-transparent border-0 border-b-2 border-blue-600 text-blue-600 font-intertight font-semibold leading-tight tracking-tight;
+  @apply focus:outline-none focus:border-blue-800 transition-colors;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  min-width: 3ch;
+  width: var(--field-width, 10ch);
+  padding: 0 0.1em;
+  vertical-align: baseline;
+}
+
+.contact__field::placeholder {
+  @apply text-blue-300;
+}
+
+.contact__field--error {
+  @apply border-red-500 text-red-600;
+}
+
+/* Select pill — service picker */
+.contact__service-group {
+  @apply inline-flex flex-wrap gap-x-2 gap-y-1 align-baseline;
+}
+
+.contact__service-btn {
+  @apply inline-flex items-center font-mono font-medium text-[0.5em] uppercase tracking-wider border border-blue-600 text-blue-600 px-[0.9em] py-[0.4em] cursor-pointer transition-colors select-none leading-tight;
+
+  &[aria-pressed="true"] {
+    @apply bg-blue-600 text-white border-blue-600;
+  }
+
+  &:hover:not([aria-pressed="true"]) {
+    @apply bg-blue-50;
+  }
+}
+
+/* Contact channel toggles — inline indexed text */
+.contact__channel-group {
+  @apply inline align-baseline;
+}
+
+.contact__channel-tab {
+  @apply inline font-intertight font-semibold tracking-tight cursor-pointer transition-colors leading-tight;
+  font-size: inherit;
+  color: theme("colors.blue.300");
+
+  &[aria-selected="true"] {
+    @apply text-blue-600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    text-decoration-thickness: 2px;
+  }
+
+  &:hover:not([aria-selected="true"]) {
+    @apply text-blue-500;
+  }
+}
+
+/* Superscript index number next to each channel option */
+.contact__channel-index {
+  @apply font-mono text-blue-400 align-super;
+  font-size: 0.4em;
+  line-height: 0;
+}
+
+/* --- Action Row --- */
+.contact__actions {
+  @apply flex items-center gap-6 mt-auto pt-16;
+}
+
+/* submit button — full btn + btn--primary utilities (can't @apply BEM classes across files) */
+.contact__submit {
+  @apply inline-flex items-center justify-center font-mono font-medium transition-colors cursor-pointer text-sm;
+  @apply bg-blue-600 text-white hover:bg-blue-700 px-4 py-2;
+}
+
+.contact__hint {
+  @apply font-mono text-xs text-blue-800/50;
+}
+
+/* --- Success / Error State --- */
+.contact__status {
+  @apply hidden font-mono text-sm;
+
+  &[data-status="success"] {
+    @apply block text-blue-600;
+  }
+
+  &[data-status="error"] {
+    @apply block text-red-600;
+  }
+}
+
+/* --- Decorative accent line above section --- */
+.contact::before {
+  content: "";
+  @apply block w-full h-px bg-blue-200/60;
+}

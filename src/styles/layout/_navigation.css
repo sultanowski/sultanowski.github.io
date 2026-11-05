@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Layout: Navigation & Header
+   ========================================================================== */
+
+.site-header {
+  @apply fixed top-0 z-[9999] w-full;
+}
+
+.site-header__backdrop {
+  @apply absolute top-0 bg-gradient-to-b from-white to-transparent w-full fl-h-32/48 -z-99 pointer-events-none;
+}
+
+.site-header__inner {
+  @apply flex items-center justify-between fl-h-16/32;
+}
+
+.site-header__brand-wrapper {
+  @apply w-24 md:w-80;
+}
+
+.nav-brand {
+  @apply flex items-center gap-4 text-blue-800 hover:opacity-90 transition-opacity no-underline;
+}
+
+.nav-brand__emblem {
+  @apply shrink-0;
+}
+
+.nav-brand__details {
+  @apply hidden md:flex flex-col text-blue-800;
+}
+
+.nav-brand__title {
+  @apply font-semibold;
+}
+
+.nav-brand__subtitle {
+  @apply text-xs;
+}
+
+.site-nav {
+  @apply hidden md:flex w-full items-center justify-between;
+}
+
+.site-nav__list {
+  @apply flex gap-6 list-none m-0 p-0;
+}
+
+.site-nav__item {
+  @apply list-none;
+}
+
+.site-nav__link {
+  @apply text-blue-800 no-underline hover:text-blue-600 transition-colors;
+}
+
+.site-nav__actions {
+  @apply flex gap-6 list-none m-0 p-0;
+}

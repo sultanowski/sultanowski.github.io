@@ -42,6 +42,17 @@ h6 {
   @apply font-intertight;
 }
 
-.fluid-container {
-  @apply w-full max-w-[1920px] mx-auto fl-px-4/12;
-}
+/* 1. Elements */
+@import "./elements/_buttons.css";
+@import "./elements/_inputs.css";
+@import "./elements/_badges.css";
+
+/* 2. Layout */
+@import "./layout/_container.css";
+@import "./layout/_navigation.css";
+@import "./layout/_footer.css";
+
+/* 3. Components */
+@import "./components/_hero.css";
+@import "./components/_projects-slider.css";
+@import "./components/_contact.css";

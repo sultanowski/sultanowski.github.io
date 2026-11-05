@@ -1,0 +1,33 @@
+/* ==========================================================================
+   Elements: Inputs & Form Controls
+   ========================================================================== */
+
+.form-group {
+  @apply flex flex-col gap-2 w-full;
+}
+
+.input__label {
+  @apply font-mono text-xs uppercase text-blue-800 tracking-wider;
+}
+
+.input__control {
+  @apply w-full px-4 py-3 bg-white border border-blue-200/80 text-blue-800 font-inter text-sm transition-colors;
+  @apply focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600;
+  @apply placeholder:text-blue-800/40;
+
+  &[class*="--textarea"] {
+    @apply min-h-[120px] resize-y;
+  }
+
+  &[class*="--error"] {
+    @apply border-red-500 focus:border-red-600 focus:ring-red-600;
+  }
+}
+
+.input__helper {
+  @apply font-mono text-xs text-blue-800/70;
+
+  &[class*="--error"] {
+    @apply text-red-600;
+  }
+}

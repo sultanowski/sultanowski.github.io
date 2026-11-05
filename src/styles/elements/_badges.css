@@ -1,0 +1,19 @@
+/* ==========================================================================
+   Elements: Badges & Tags
+   ========================================================================== */
+
+.badge {
+  @apply inline-flex items-center font-mono font-medium;
+
+  &[class*="--tag"] {
+    @apply bg-blue-600 text-white text-xs px-2.5 py-1;
+  }
+
+  &[class*="--tag-mobile"] {
+    @apply bg-blue-600 text-white text-xs px-2 py-0.5;
+  }
+
+  &[class*="--wip"] {
+    @apply bg-orange-500 text-orange-100 text-xs p-2;
+  }
+}

@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Components: Hero Section (Desktop & Mobile)
+   ========================================================================== */
+
+/* --- Headings & Typography --- */
+.hero__heading-container {
+  @apply z-0;
+}
+
+.hero__heading {
+  @apply font-semibold leading-none tracking-tight pointer-events-auto text-blue-800;
+  font-size: var(--fit-font-size, inherit);
+}
+
+.hero__word {
+  @apply inline-block;
+
+  &[class*="--accent"] {
+    @apply text-blue-600;
+  }
+}
+
+.hero__why-group {
+  @apply inline-block;
+}
+
+/* --- Desktop Layout --- */
+.hero-desktop {
+  @apply hidden lg:block relative;
+}
+
+.hero-desktop__viewport {
+  @apply sticky top-0 h-screen w-full flex flex-col justify-between fl-pt-24/32 pb-12;
+}
+
+.hero-desktop__main {
+  @apply flex justify-between items-end gap-12 w-full mb-[8rem];
+}
+
+.hero-desktop__info {
+  @apply flex flex-col justify-end w-full max-w-200;
+}
+
+.hero-desktop__preview {
+  @apply w-full max-w-[40rem] shrink-0 h-[25rem] relative;
+}
+
+.hero-desktop__controls {
+  @apply flex items-center gap-4 w-full pt-8;
+}
+
+.hero-desktop__divider {
+  @apply h-px flex-1 bg-blue-300/80;
+}
+
+.hero-desktop__blobs {
+  @apply absolute bottom-0 -left-[2.64rem] overflow-hidden fl-max-h-12/40 fl-mt-[-3rem]/[-10rem];
+}
+
+.hero-desktop__blob-track {
+  @apply flex w-screen;
+}
+
+.hero-blob {
+  @apply flex-1 h-[25vw] aspect-square rounded-r-full bg-blue-600;
+  transition: border-radius 80ms linear;
+}
+
+/* --- Slide Anatomy --- */
+.hero-slide {
+  @apply flex flex-col gap-4;
+}
+
+.hero-slide__header {
+  @apply flex items-center justify-between gap-4;
+}
+
+.hero-slide__title {
+  @apply fl-text-2xl/4xl font-semibold;
+}
+
+.hero-slide__tags {
+  @apply flex flex-wrap justify-end gap-2;
+}
+
+.hero-slide__description,
+.hero-slide__about {
+  @apply text-base/relaxed opacity-90;
+}
+
+/* --- Mobile Layout --- */
+.hero-mobile {
+  @apply block lg:hidden relative pt-6 pb-0 fl-pt-24/32;
+}
+
+.hero-mobile-scroll-track {
+  @apply relative z-10;
+}
+
+.hero-mobile__heading-sticky {
+  @apply sticky top-26 md:top-24 z-0;
+}
+
+.hero-mobile__viewport {
+  @apply sticky top-12 md:top-20 flex flex-col justify-center min-h-[calc(100vh-1rem)] pb-8;
+}
+
+.hero-mobile__notice {
+  @apply bg-gradient-to-b from-blue-50/0 via-blue-50/95 to-blue-50 pt-16 pb-4;
+}
+
+.hero-mobile__notice-text {
+  @apply font-mono text-xs uppercase opacity-70 flex items-center gap-2;
+}
+
+.hero-mobile__card {
+  @apply bg-white flex flex-col border border-blue-200/60 overflow-hidden;
+}
+
+.hero-mobile__media {
+  @apply relative w-full aspect-4/3 bg-blue-100 overflow-hidden;
+}
+
+.hero-mobile__tags-overlay {
+  @apply absolute bottom-9 left-4 right-4 z-10 pointer-events-none;
+}
+
+.hero-mobile__tags-list {
+  @apply flex flex-wrap gap-1.5;
+}
+
+.hero-mobile__content {
+  @apply p-5 flex flex-col gap-4;
+}
+
+.hero-mobile__slide {
+  @apply flex flex-col gap-4;
+}
+
+.hero-mobile__title {
+  @apply text-2xl font-semibold;
+}
+
+.hero-mobile__description,
+.hero-mobile__about {
+  @apply text-sm/relaxed opacity-90;
+}
+
+.hero-mobile__controls {
+  @apply flex items-center gap-6 pt-2;
+}
+
+.hero-mobile__divider {
+  @apply h-px flex-1 bg-blue-200;
+}
+
+/* --- Image Containers --- */
+.hero-image-slide {
+  @apply h-[25rem] w-full flex items-center justify-center bg-blue-100/50;
+}
+
+.hero-image-slide__img {
+  @apply w-full h-full object-cover;
+}
+
+.hero-mobile-image-slide {
+  @apply w-full h-full relative;
+}
+
+.hero-mobile-image-slide__img {
+  @apply w-full h-full object-cover;
+}
+
+/* --- Swiper Overrides & Cross-Fade Blur Transitions --- */
+.hero-image-swiper {
+  @apply h-full w-full border-blue-200/50 bg-blue-50;
+  overflow: visible !important;
+}
+
+.hero-mobile-image-swiper {
+  @apply w-full h-full;
+}
+
+.hero-text-swiper,
+.hero-mobile-text-swiper {
+  @apply w-full overflow-hidden;
+}
+
+.hero-text-swiper .swiper-wrapper,
+.hero-mobile-text-swiper .swiper-wrapper,
+.hero-mobile-tags-swiper .swiper-wrapper {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.hero-text-swiper .swiper-slide,
+.hero-mobile-text-swiper .swiper-slide,
+.hero-mobile-tags-swiper .swiper-slide {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  width: 100% !important;
+  opacity: 0 !important;
+  filter: blur(12px);
+  transform: translateY(6px);
+  pointer-events: none;
+  transition:
+    opacity 450ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 450ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-text-swiper .swiper-slide-active,
+.hero-mobile-text-swiper .swiper-slide-active {
+  opacity: 1 !important;
+  filter: blur(0px);
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.hero-mobile-tags-swiper .swiper-slide-active {
+  opacity: 1 !important;
+  filter: blur(0px);
+  transform: translateY(0);
+  pointer-events: auto;
+  transition:
+    opacity 450ms cubic-bezier(0.16, 1, 0.3, 1) 120ms,
+    filter 450ms cubic-bezier(0.16, 1, 0.3, 1) 120ms,
+    transform 450ms cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-text-swiper .swiper-slide,
+  .hero-mobile-text-swiper .swiper-slide,
+  .hero-mobile-tags-swiper .swiper-slide {
+    filter: none !important;
+    transform: none !important;
+    transition: opacity 0ms !important;
+  }
+}

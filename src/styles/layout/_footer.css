@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Layout: Footer & Marquee
+   ========================================================================== */
+
+.site-footer {
+  @apply bg-white;
+}
+
+.site-footer__container {
+  @apply fl-pt-24/32 pb-12 flex flex-col justify-between;
+}
+
+.site-footer__main {
+  @apply flex flex-col md:flex-row gap-12 items-start justify-between fl-mb-12/24;
+}
+
+.site-footer__identity {
+  @apply flex flex-col;
+}
+
+.site-footer__brand {
+  @apply flex items-center gap-4 text-blue-800 hover:opacity-90 transition-opacity fl-mb-12/24 no-underline;
+}
+
+.site-footer__brand-details {
+  @apply flex flex-col text-blue-800;
+}
+
+.site-footer__brand-title {
+  @apply text-lg font-semibold;
+}
+
+.site-footer__brand-subtitle {
+  @apply text-sm;
+}
+
+.site-footer__contacts {
+  @apply flex flex-col gap-2 font-mono text-blue-800;
+}
+
+.site-footer__contact-item {
+  @apply leading-normal;
+}
+
+.site-footer__contact-link {
+  @apply underline text-blue-800 hover:text-blue-600 transition-colors;
+}
+
+.site-footer__social {
+  @apply flex gap-4 mt-8;
+}
+
+.site-footer__social-link {
+  @apply w-12 h-12 bg-blue-600 hover:bg-blue-800 text-white flex items-center justify-center font-mono no-underline transition-colors;
+}
+
+.site-footer__bottom {
+  @apply flex flex-col gap-4;
+}
+
+.site-footer__divider {
+  @apply h-px w-full bg-blue-800;
+}
+
+.site-footer__copyright {
+  @apply text-sm text-blue-800;
+}
+
+.site-footer__marquee-wrapper {
+  @apply w-screen overflow-hidden fl-max-h-12/40;
+}
+
+.emblem-track {
+  @apply flex w-[200vw] animate-marquee will-change-transform;
+}
+
+.emblem-track__item,
+.emblem-track svg {
+  width: 25vw;
+  height: 25vw;
+  flex-shrink: 0;
+  display: block;
+}

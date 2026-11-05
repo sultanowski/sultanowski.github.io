@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Layout: Containers & Page Shell
+   ========================================================================== */
+
+.fluid-container {
+  @apply w-full max-w-[1920px] mx-auto fl-px-4/12;
+}
+
+.site-wrapper {
+  @apply bg-gradient-to-b from-blue-50 to-transparent min-h-screen;
+}

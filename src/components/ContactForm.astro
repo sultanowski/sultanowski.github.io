@@ -1,0 +1,265 @@
+---
+// ContactForm.astro — Fill-in-the-blanks prose contact form (Polish)
+// Sentence: "Cześć! Mam na imię __name__ z firmy __company__ i interesuje mnie __service__. Możesz się ze mną skontaktować przez __email|phone__."
+
+const services = [
+  { value: "website",    label: "stronę WWW" },
+  { value: "design",     label: "projekt graficzny" },
+  { value: "automation", label: "automatyzację" },
+  { value: "other",      label: "coś innego" },
+];
+---
+
+<section id="contact" class="contact" aria-label="Sekcja kontaktowa">
+  <div class="contact__inner fluid-container">
+
+    <form
+      id="contact-form"
+      class="contact__form"
+      novalidate
+      aria-label="Formularz kontaktowy"
+    >
+      <p class="contact__sentence" aria-live="polite">
+        <span class="contact__word">Cześć!&nbsp;Mam&nbsp;na&nbsp;imię&nbsp;</span>
+
+        <!-- Name field -->
+        <span class="contact__field-wrapper">
+          <label for="cf-name" class="contact__field-label">imię / nazwa</label>
+          <input
+            id="cf-name"
+            name="name"
+            type="text"
+            class="contact__field"
+            placeholder="Jan Kowalski"
+            autocomplete="name"
+            required
+            aria-required="true"
+          />
+        </span>
+
+        <span class="contact__word">&nbsp;z&nbsp;firmy&nbsp;</span>
+
+        <!-- Company field -->
+        <span class="contact__field-wrapper">
+          <label for="cf-company" class="contact__field-label">firma</label>
+          <input
+            id="cf-company"
+            name="company"
+            type="text"
+            class="contact__field"
+            placeholder="Acme Sp. z o.o."
+            autocomplete="organization"
+          />
+        </span>
+
+        <span class="contact__word">&nbsp;i&nbsp;interesuje&nbsp;mnie&nbsp;</span>
+
+        <!-- Service selector — toggled pill buttons -->
+        <span class="contact__service-group" role="group" aria-label="Wybierz usługę">
+          {services.map((s, i) => (
+            <button
+              type="button"
+              class="contact__service-btn"
+              data-service={s.value}
+              aria-pressed={i === 0 ? "true" : "false"}
+            >
+              {s.label}
+            </button>
+          ))}
+        </span>
+        <!-- Hidden input carries the selected service value -->
+        <input type="hidden" name="service" id="cf-service" value={services[0].value} />
+
+        <span class="contact__word">. Możesz&nbsp;napisać&nbsp;do&nbsp;mnie&nbsp;na&nbsp;</span>
+
+        <!-- Channel tabs: email | phone — rendered as indexed inline prose -->
+        <span class="contact__channel-group" role="tablist" aria-label="Wybierz sposób kontaktu">
+          <button type="button" class="contact__channel-tab" role="tab" aria-selected="true" data-channel="email"><sup class="contact__channel-index">1</sup>e-mail</button>
+          <span class="contact__word" aria-hidden="true">&nbsp;/&nbsp;</span>
+          <button type="button" class="contact__channel-tab" role="tab" aria-selected="false" data-channel="phone"><sup class="contact__channel-index">2</sup>telefon</button>
+        </span>
+
+        <span class="contact__word">:&nbsp;</span>
+
+        <!-- Email input (shown by default) -->
+        <span class="contact__field-wrapper" id="cf-email-wrapper">
+          <label for="cf-email" class="contact__field-label">adres e-mail</label>
+          <input
+            id="cf-email"
+            name="email"
+            type="email"
+            class="contact__field"
+            placeholder="jan@firma.pl"
+            autocomplete="email"
+          />
+        </span>
+
+        <!-- Phone input (hidden by default) -->
+        <span class="contact__field-wrapper" id="cf-phone-wrapper" hidden>
+          <label for="cf-phone" class="contact__field-label">numer telefonu</label>
+          <input
+            id="cf-phone"
+            name="phone"
+            type="tel"
+            class="contact__field"
+            placeholder="+48 123 456 789"
+            autocomplete="tel"
+          />
+        </span>
+
+        <span class="contact__word">.</span>
+      </p>
+
+      <div class="contact__actions">
+        <button type="submit" class="contact__submit">
+          Wyślij wiadomość →
+        </button>
+        <p class="contact__hint">Odpowiem w ciągu 24–48&nbsp;godzin.</p>
+        <span id="cf-status" class="contact__status" role="alert"></span>
+      </div>
+    </form>
+
+  </div>
+</section>
+
+<script>
+  // ── Service pill toggle ──────────────────────────────────────────────────
+  const serviceBtns = document.querySelectorAll<HTMLButtonElement>(".contact__service-btn");
+  const serviceInput = document.getElementById("cf-service") as HTMLInputElement;
+
+  serviceBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      serviceBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
+      btn.setAttribute("aria-pressed", "true");
+      serviceInput.value = btn.dataset.service ?? "";
+    });
+  });
+
+  // ── Channel (email / phone) tab switch ──────────────────────────────────
+  const channelTabs = document.querySelectorAll<HTMLButtonElement>(".contact__channel-tab");
+  const emailWrapper = document.getElementById("cf-email-wrapper")!;
+  const phoneWrapper = document.getElementById("cf-phone-wrapper")!;
+  const emailInput   = document.getElementById("cf-email") as HTMLInputElement;
+  const phoneInput   = document.getElementById("cf-phone") as HTMLInputElement;
+
+  channelTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const channel = tab.dataset.channel;
+      channelTabs.forEach((t) => t.setAttribute("aria-selected", "false"));
+      tab.setAttribute("aria-selected", "true");
+
+      const isEmail = channel === "email";
+      emailWrapper.hidden = !isEmail;
+      phoneWrapper.hidden =  isEmail;
+
+      // Transfer any typed value across channels as a convenience
+      if (isEmail) {
+        emailInput.focus();
+        emailInput.required = true;
+        phoneInput.required = false;
+      } else {
+        phoneInput.focus();
+        phoneInput.required = true;
+        emailInput.required = false;
+      }
+    });
+  });
+
+  // Set initial required state
+  emailInput.required = true;
+  phoneInput.required = false;
+
+  // ── Auto-width inputs (shrink/grow with content) ─────────────────────────
+  function autosizeInput(input: HTMLInputElement) {
+    const mirror = document.createElement("span");
+    mirror.style.cssText = `
+      position:absolute; visibility:hidden; white-space:pre;
+      font:inherit; font-size:inherit; letter-spacing:inherit; padding:0 0.1em;
+    `;
+    input.parentElement?.appendChild(mirror);
+
+    function sync() {
+      mirror.textContent = input.value || input.placeholder || "";
+      const w = Math.max(mirror.offsetWidth + 4, 40);
+      input.style.setProperty("--field-width", `${w}px`);
+      input.style.width = `${w}px`;
+    }
+
+    input.addEventListener("input", sync);
+    sync();
+  }
+
+  document.querySelectorAll<HTMLInputElement>(".contact__field[type='text'], .contact__field[type='email'], .contact__field[type='tel']")
+    .forEach(autosizeInput);
+
+  // ── Font fitting (same binary-search used by hero heading) ───────────────
+  function fitContactSentence(el: HTMLElement, minPx = 18, maxPx = 56, maxLines = 4) {
+    if (!el || window.getComputedStyle(el).display === "none") return;
+    let lo = minPx, hi = maxPx, best = minPx;
+    while (lo <= hi) {
+      const mid = Math.floor((lo + hi) / 2);
+      el.style.setProperty("--contact-font-size", `${mid}px`);
+      const lh = parseFloat(window.getComputedStyle(el).lineHeight) || mid * 1.2;
+      if (el.getBoundingClientRect().height <= lh * maxLines + 2) {
+        best = mid; lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    el.style.setProperty("--contact-font-size", `${best}px`);
+  }
+
+  const sentence = document.querySelector<HTMLElement>(".contact__sentence");
+  if (sentence) {
+    const fit = () => fitContactSentence(sentence);
+    new ResizeObserver(() => requestAnimationFrame(fit)).observe(document.body);
+    document.fonts.ready.then(fit);
+
+    // Re-fit after each input (content changes width, may reflow lines)
+    document.querySelectorAll<HTMLInputElement>(".contact__field")
+      .forEach((inp) => inp.addEventListener("input", () => requestAnimationFrame(fit)));
+  }
+
+  // ── Form submission (fetch / replace with your endpoint) ─────────────────
+  const form   = document.getElementById("contact-form") as HTMLFormElement;
+  const status = document.getElementById("cf-status") as HTMLElement;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const submitBtn = form.querySelector<HTMLButtonElement>("[type='submit']");
+    if (submitBtn) submitBtn.setAttribute("aria-disabled", "true");
+
+    const data = new FormData(form);
+    const payload = Object.fromEntries(data.entries());
+
+    try {
+      // ↓ Replace with your actual endpoint (Netlify Forms, Formspree, etc.)
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (res.ok) {
+        status.dataset.status = "success";
+        status.textContent    = "Wiadomość wysłana! Odezwę się wkrótce.";
+        form.reset();
+        // Re-sync widths after reset
+        document.querySelectorAll<HTMLInputElement>(".contact__field")
+          .forEach((inp) => inp.dispatchEvent(new Event("input")));
+      } else {
+        throw new Error(`HTTP ${res.status}`);
+      }
+    } catch {
+      status.dataset.status = "error";
+      status.textContent    = "Coś poszło nie tak. Napisz bezpośrednio na d@sultanowski.com.";
+    } finally {
+      if (submitBtn) submitBtn.removeAttribute("aria-disabled");
+    }
+  });
+</script>
