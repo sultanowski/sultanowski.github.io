@@ -3,9 +3,9 @@
 // Sentence: "Cześć! Mam na imię __name__ z firmy __company__ i interesuje mnie __service__. Możesz się ze mną skontaktować przez __email|phone__."
 
 const services = [
-  { value: "website",    label: "stronę WWW" },
+  { value: "website",    label: "strona WWW" },
   { value: "design",     label: "projekt graficzny" },
-  { value: "automation", label: "automatyzację" },
+  { value: "automation", label: "automatyzacja" },
   { value: "other",      label: "coś innego" },
 ];
 ---
@@ -239,7 +239,7 @@ const services = [
 
     try {
       // ↓ Replace with your actual endpoint (Netlify Forms, Formspree, etc.)
-      const res = await fetch("/api/contact", {
+      const res = await fetch("https://sultanowski-contact-api.sultanowski-d.workers.dev", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

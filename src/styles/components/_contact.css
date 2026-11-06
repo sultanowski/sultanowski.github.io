@@ -8,7 +8,7 @@
 }
 
 .contact__inner {
-  @apply fl-pt-24/32 pb-12 flex flex-col justify-between min-h-screen;
+  @apply fl-pt-24/32 pb-12 flex flex-col justify-between;
 }
 
 /* --- Prose Sentence + Inline Fields --- */

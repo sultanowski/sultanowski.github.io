@@ -7,5 +7,5 @@
 }
 
 .site-wrapper {
-  @apply bg-gradient-to-b from-blue-50 to-transparent min-h-screen;
+  @apply bg-gradient-to-b from-blue-50 to-transparent;
 }
