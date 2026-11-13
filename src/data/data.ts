@@ -1,6 +1,6 @@
 const data = {
   title: "Dariusz Sułtanowski",
-  description: "Transformacja cyforowa Twojej firmy tu i teraz.",
+  description: "Transformacja cyfrowa Twojej firmy tu i teraz.",
   phone: "+48792300594",
   mail: "d@sultanowski.com",
   navigation: {
@@ -24,6 +24,11 @@ const data = {
         id: 3,
         label: "Kontakt",
         url: "/#contact",
+      },
+      {
+        id: 4,
+        label: "/dev/log",
+        url: "/devlog",
       },
     ],
     legal: [
@@ -56,12 +61,12 @@ const data = {
       },
       {
         label: "LinkedIn",
-        shortLabel: "IG",
+        shortLabel: "LI",
         url: "https://www.linkedin.com/in/sultanowski",
       },
       {
-        label: "Instagram",
-        shortLabel: "IG",
+        label: "Behance",
+        shortLabel: "BE",
         url: "https://www.behance.net/sultanowski",
       },
       {

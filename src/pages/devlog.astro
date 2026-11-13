@@ -1,0 +1,36 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout>
+  <section id="hero-desktop" class="fluid-container hidden lg:block relative hero-desktop-scroll-track" aria-label="Sekcja Hero i wybrane projekty">
+    <div class="sticky top-0 h-screen w-full flex flex-col justify-between fl-pt-24/32 pb-12">
+      <div class="z-0 hero-heading-container">
+        <h1 data-hero-heading-fit class="[font-size:var(--fit-font-size,inherit)] font-semibold leading-none tracking-tight pointer-events-auto text-blue-800">
+          Tworzę <span class="text-blue-600">własne projekty</span>, z których <span class="text-blue-600">korzystam na codzień</span>.
+        </h1>
+      </div>
+    </div>
+  </section>
+
+  <section id="hero-mobile" class="block lg:hidden relative pt-6 pb-0 fl-pt-24/32" aria-label="Sekcja Hero i wybrane projekty">
+    <div class="sticky top-26 md:top-24 z-0 hero-heading-container">
+      <h1 data-hero-heading-fit class="[font-size:var(--fit-font-size,inherit)] font-semibold leading-none tracking-tight pointer-events-auto text-blue-800">
+        Tworzę <span class="text-blue-600">własne projekty</span>, z których <span class="text-blue-600">korzystam na codzień</span>.
+      </h1>
+    </div>
+
+    <div class="relative z-10 hero-mobile-scroll-track">
+      <div class="sticky top-12 md:top-20 flex flex-col justify-center min-h-[calc(100vh-1rem)] pb-8">
+        <div class="bg-gradient-to-b from-blue-50/0 via-blue-50/95 to-blue-50 pt-16 pb-4">
+          <p class="font-mono text-xs uppercase opacity-70 flex items-center gap-2">
+            <span>↓</span> sprawdź moje ostatnie projekty
+          </p>
+        </div>
+        <article class="bg-white flex flex-col border border-blue-200/60 overflow-hidden">
+          Projekty
+        </article>
+      </div>
+    </div>
+  </section>
+</MainLayout>

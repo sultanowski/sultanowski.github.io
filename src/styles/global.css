@@ -4,7 +4,7 @@
   maxviewport: 1920;
 }
 
-@theme {
+@theme inline {
   --bg-color: #f7f9ff;
 
   --font-inter: "Inter", sans-serif;

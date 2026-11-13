@@ -1,4 +1,6 @@
 ---
+import { Font } from 'astro:assets';
+
 import '../styles/global.css';
 import Navigation from "../components/Navigation.astro";
 import Footer from "../components/Footer.astro";
@@ -15,6 +17,9 @@ const meta = { ...data, ...Astro.props };
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
     <title>{meta.title}</title>
+<Font cssVariable='--font-inter' preload />
+<Font cssVariable='--font-intertight' preload />
+<Font cssVariable='--font-mono' preload />
 	</head>
 	<body>
     <div class="site-wrapper">
