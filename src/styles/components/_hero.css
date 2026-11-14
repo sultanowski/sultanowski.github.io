@@ -94,11 +94,11 @@
 }
 
 .hero-mobile-scroll-track {
-  @apply relative z-10;
+  @apply relative z-10 top-32;
 }
 
 .hero-mobile__heading-sticky {
-  @apply sticky top-26 md:top-24 z-0;
+  @apply sticky top-24 z-0;
 }
 
 .hero-mobile__viewport {
@@ -106,7 +106,7 @@
 }
 
 .hero-mobile__notice {
-  @apply bg-gradient-to-b from-blue-50/0 via-blue-50/95 to-blue-50 pt-16 pb-4;
+  @apply bg-gradient-to-b from-blue-50/0 via-blue-50/95 to-blue-50 pb-4;
 }
 
 .hero-mobile__notice-text {

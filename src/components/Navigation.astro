@@ -1,5 +1,20 @@
 ---
 import LogoEmblem from '../assets/logo-emblem.svg';
+
+const menu = [
+  {
+    url: "/work",
+    title: "Portfolio",
+  },
+  {
+    url: "/contact",
+    title: "Kontakt",
+  },
+  {
+    url: "/devlog",
+    title: "/dev/log",
+  }
+];
 ---
 
 <header class="site-header">
@@ -17,15 +32,15 @@ import LogoEmblem from '../assets/logo-emblem.svg';
 
     <nav class="site-nav">
       <ul class="site-nav__list">
-        <li class="site-nav__item">
-          <a href="#" class="site-nav__link">Link 1</a>
-        </li>
-        <li class="site-nav__item">
-          <a href="#" class="site-nav__link">Link 2</a>
-        </li>
-        <li class="site-nav__item">
-          <a href="#" class="site-nav__link">Link 3</a>
-        </li>
+      {
+        menu.map((link) => {
+          return (
+            <li class="site-nav__item">
+              <a href={link.url} class="site-nav__link">{link.title}</a>
+            </li>
+          )
+        })
+      }
       </ul>
       <ul class="site-nav__actions">
         <li>
@@ -34,7 +49,7 @@ import LogoEmblem from '../assets/logo-emblem.svg';
             class="btn btn--outline btn--small"
             aria-label="Przycisk nawigacji"
           >
-            Button 
+            Napisz do mnie! 
           </button>
         </li>
       </ul>

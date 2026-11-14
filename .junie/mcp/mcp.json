@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "Figma": {
+            "url": "https://mcp.figma.com/mcp",
+            "oauth": {
+                "clientId": "Ui2PPTYzh7OyEfMw9ja0wn",
+                "clientName": "JetBrains Junie",
+                "scope": "mcp:connect"
+            }
+        }
+    }
+}
