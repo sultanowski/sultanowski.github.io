@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Components: Legal Pages
+   ========================================================================== */
+
+.legal-page {
+  @apply fl-py-12/24 max-w-4xl;
+}
+
+.legal-page__header {
+  @apply fl-mb-12/24;
+}
+
+.legal-page__eyebrow {
+  @apply font-mono text-xs uppercase tracking-wider text-blue-600 mb-3;
+}
+
+.legal-page__title {
+  @apply fl-text-3xl/6xl font-semibold leading-tight text-blue-800 mb-8;
+}
+
+.legal-page__notice {
+  @apply bg-white border border-blue-200/60 p-5 leading-relaxed;
+}
+
+.legal-page__content {
+  @apply flex flex-col gap-10;
+}
+
+.legal-page__section h2 {
+  @apply fl-text-xl/2xl font-semibold text-blue-800 mb-4;
+}
+
+.legal-page__section ol,
+.legal-page__section ul {
+  @apply pl-6 flex flex-col gap-3 leading-relaxed;
+}
+
+.legal-page__section ol {
+  list-style: decimal;
+}
+
+.legal-page__section ul {
+  list-style: disc;
+}
+
+.legal-page__section li::marker {
+  @apply text-blue-600;
+}
+
+.legal-page__section li > ul,
+.legal-page__section li > ol {
+  @apply mt-3;
+}
+
+.legal-page__section a,
+.legal-page__notice a {
+  @apply underline underline-offset-2 text-blue-800 hover:text-blue-600;
+}

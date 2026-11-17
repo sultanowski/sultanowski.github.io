@@ -54,6 +54,18 @@
   @apply w-12 h-12 bg-blue-600 hover:bg-blue-800 text-white flex items-center justify-center font-mono no-underline transition-colors;
 }
 
+.site-footer__legal {
+  @apply flex flex-col gap-3 text-blue-800;
+}
+
+.site-footer__legal-heading {
+  @apply font-mono text-xs uppercase tracking-wider mb-1;
+}
+
+.site-footer__legal-link {
+  @apply text-sm underline underline-offset-2 hover:text-blue-600 transition-colors;
+}
+
 .site-footer__bottom {
   @apply flex flex-col gap-4;
 }

@@ -81,6 +81,9 @@ const i18n: Record<Locale, Record<string, string>> = {
     // Footer
     "footer.call.aria": "Zadzwoń do mnie!",
     "footer.email.aria": "Napisz do mnie!",
+    "footer.legal.heading": "Informacje prawne",
+    "footer.privacy": "Polityka prywatności",
+    "footer.terms": "Regulamin",
 
     // Devlog page
     "devlog.heading": "Tworzę własne projekty, z których korzystam na codzień.",
@@ -167,6 +170,9 @@ const i18n: Record<Locale, Record<string, string>> = {
     // Footer
     "footer.call.aria": "Call me!",
     "footer.email.aria": "Email me!",
+    "footer.legal.heading": "Legal information",
+    "footer.privacy": "Privacy Policy (Polish)",
+    "footer.terms": "Terms of Service (Polish)",
 
     // Devlog page
     "devlog.heading": "I build my own projects that I use every day.",

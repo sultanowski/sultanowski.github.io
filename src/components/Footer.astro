@@ -20,6 +20,9 @@ const siteTitle = t("site.title", locale);
 const siteSubtitle = t("site.subtitle", locale);
 const callAria = t("footer.call.aria", locale);
 const emailAria = t("footer.email.aria", locale);
+const legalHeading = t("footer.legal.heading", locale);
+const privacyLink = t("footer.privacy", locale);
+const termsLink = t("footer.terms", locale);
 ---
 
 <footer class="site-footer">
@@ -45,7 +48,11 @@ const emailAria = t("footer.email.aria", locale);
           }
         </div>
       </div>
-      <!-- Placeholder sections for future navigation links -->
+      <nav class="site-footer__legal" aria-label={legalHeading}>
+        <h2 class="site-footer__legal-heading">{legalHeading}</h2>
+        <a href="/privacy-policy" class="site-footer__legal-link">{privacyLink}</a>
+        <a href="/terms-of-service" class="site-footer__legal-link">{termsLink}</a>
+      </nav>
     </div>
     <div class="site-footer__bottom">
       <div class="site-footer__divider" />

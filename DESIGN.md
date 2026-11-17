@@ -23,7 +23,8 @@ src/styles/
 │   └── _footer.css                # .site-footer, .site-footer__contacts, .site-footer__social, .emblem-track
 └── components/                    # High-level feature sections & interactive components
     ├── _hero.css                  # .hero-desktop, .hero-mobile, .hero__heading, .hero-slide, .hero-blob
-    └── _projects-slider.css       # .projects-slider, .projects-slider__main, .projects-slider__meta
+    ├── _projects-slider.css       # .projects-slider, .projects-slider__main, .projects-slider__meta
+    └── _legal-page.css            # .legal-page, .legal-page__section, .legal-page__notice
 ```
 
 ### 1.2 i18n & Internationalization
@@ -39,9 +40,13 @@ src/data/
 src/pages/
 ├── index.astro                    # PL homepage (default, no prefix)
 ├── devlog.astro                   # PL devlog (default, no prefix)
+├── privacy-policy.astro           # PL privacy policy draft
+├── terms-of-service.astro         # PL terms of service draft
 └── en/
     ├── index.astro                # EN homepage (/en/)
-    └── devlog.astro               # EN devlog (/en/devlog)
+    ├── devlog.astro               # EN devlog (/en/devlog)
+    ├── privacy-policy.astro       # EN notice linking to the Polish draft
+    └── terms-of-service.astro     # EN notice linking to the Polish draft
 ```
 
 **Key conventions:**
@@ -64,6 +69,7 @@ src/pages/
 | **Hero Section & Project Swipers** | [`src/styles/components/_hero.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_hero.css) | `.hero-desktop`, `.hero-mobile`, `.hero-slide`, `.hero-blob` |
 | **Secondary / Projects Slider** | [`src/styles/components/_projects-slider.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_projects-slider.css) | `.projects-slider`, `.projects-slider__title`, `.projects-slider__meta` |
 | **Contact Section & Prose Form** | [`src/styles/components/_contact.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_contact.css) | `.contact`, `.contact__sentence`, `.contact__topic-select`, `.contact__topic-dropdown`, `.contact__field` |
+| **Legal Documents** | [`src/styles/components/_legal-page.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_legal-page.css) | `.legal-page`, `.legal-page__section`, `.legal-page__notice` |
 
 ---
 
