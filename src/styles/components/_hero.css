@@ -18,10 +18,39 @@
   &[class*="--accent"] {
     @apply text-blue-600;
   }
+
+  &[class*="--light"] {
+    @apply text-blue-500;
+  }
 }
 
 .hero__why-group {
   @apply inline-block;
+}
+
+/* --- Dynamic Headline Slots --- */
+
+.hero-headline__word {
+  @apply inline-block relative;
+  /* min-width is set dynamically by JS measureTextWidth on each word change */
+
+  &[class*="--accent"] {
+    @apply text-blue-600;
+  }
+
+  /* Lighter color for object and effect words (2nd and 3rd dynamic words) */
+  &[class*="--light"] {
+    @apply text-blue-500;
+  }
+}
+
+.hero-headline__word-text {
+  @apply inline-block;
+}
+
+/* Mobile word slots */
+.word-slot {
+  @apply relative inline-block;
 }
 
 /* --- Desktop Layout --- */
@@ -38,7 +67,7 @@
 }
 
 .hero-desktop__info {
-  @apply flex flex-col justify-end w-full max-w-200;
+  @apply flex flex-col justify-end w-full max-w-[50rem];
 }
 
 .hero-desktop__preview {

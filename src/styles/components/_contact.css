@@ -4,7 +4,7 @@
 
 /* --- Section Shell --- */
 .contact {
-  @apply relative bg-white overflow-hidden;
+  @apply relative bg-white;
 }
 
 .contact__inner {
@@ -15,7 +15,10 @@
 .contact__sentence {
   @apply font-intertight font-semibold leading-tight tracking-tight text-blue-800;
   font-size: var(--contact-font-size, clamp(1.5rem, 4vw, 3.5rem));
-  /* Mimics hero__heading approach: auto-fitted between 24px and 56px */
+}
+
+.contact__sentence--second {
+  @apply mt-1;
 }
 
 /* Each word/phrase chunk that is plain text */
@@ -25,6 +28,10 @@
 
 .contact__word--accent {
   @apply text-blue-600;
+}
+
+.contact__word--separator {
+  @apply text-blue-300 font-normal select-none;
 }
 
 /* Inline text field: renders as a styled underline input inside prose */
@@ -37,7 +44,6 @@
 }
 
 .contact__field {
-  /* Width expands with content via a hidden size mirror */
   @apply bg-transparent border-0 border-b-2 border-blue-600 text-blue-600 font-intertight font-semibold leading-tight tracking-tight;
   @apply focus:outline-none focus:border-blue-800 transition-colors;
   font-size: inherit;
@@ -48,6 +54,11 @@
   width: var(--field-width, 10ch);
   padding: 0 0.1em;
   vertical-align: baseline;
+
+  &[type="tel"],
+  &[class*="--phone"] {
+    min-width: 17ch;
+  }
 }
 
 .contact__field::placeholder {
@@ -58,13 +69,91 @@
   @apply border-red-500 text-red-600;
 }
 
-/* Select pill — service picker */
+/* --- Topic Multi-Select: Trigger + Pill Popover --- */
+.contact__topic-select {
+  @apply inline-flex relative align-baseline;
+}
+
+.contact__topic-trigger {
+  @apply inline-flex items-baseline gap-1 bg-transparent border-0 border-b-2 border-blue-600 text-blue-600 font-intertight font-semibold leading-tight tracking-tight cursor-pointer;
+  @apply hover:text-blue-700 hover:border-blue-700 focus:outline-none focus:border-blue-800 transition-colors;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  padding: 0 0.1em;
+  vertical-align: baseline;
+  text-align: left;
+}
+
+/* Zero layout shift shuffler container */
+.contact__topic-shuffler {
+  @apply inline-grid align-baseline text-left;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.contact__topic-shuffler-item {
+  grid-area: 1 / 1;
+  @apply opacity-0 invisible select-none pointer-events-none;
+  transition: opacity 400ms cubic-bezier(0.4, 0, 0.2, 1), visibility 400ms ease;
+  white-space: nowrap;
+
+  &[class*="--active"] {
+    @apply opacity-100 visible;
+  }
+}
+
+/* Placeholder styling when no topic is selected */
+.contact__topic-trigger[data-placeholder="true"] {
+  @apply border-blue-300 text-blue-300;
+}
+
+.contact__topic-trigger[data-placeholder="true"] .contact__topic-chevron {
+  @apply text-blue-300;
+}
+
+.contact__topic-selected {
+  @apply inline text-blue-600 font-intertight font-semibold;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.contact__topic-chevron {
+  @apply inline-block text-blue-600 transition-transform duration-200 self-center;
+  width: 0.45em;
+  height: 0.45em;
+
+  &[data-expanded="true"] {
+    transform: rotate(180deg);
+  }
+}
+
+/* Popover panel containing pill buttons */
+.contact__topic-popover {
+  @apply hidden flex-col gap-3 bg-white border border-blue-600 shadow-xl shadow-blue-900/10 z-50 px-4 py-3;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 280px;
+  max-width: min(480px, 90vw);
+
+  &[data-open="true"] {
+    @apply flex;
+  }
+}
+
+.contact__topic-popover-label {
+  @apply font-mono text-[10px] uppercase tracking-wider text-blue-800/60;
+}
+
+/* Pill toggle buttons — the original "checkbox" style */
 .contact__service-group {
-  @apply inline-flex flex-wrap gap-x-2 gap-y-1 align-baseline;
+  @apply inline-flex flex-wrap gap-x-2 gap-y-2 align-baseline;
 }
 
 .contact__service-btn {
-  @apply inline-flex items-center font-mono font-medium text-[0.5em] uppercase tracking-wider border border-blue-600 text-blue-600 px-[0.9em] py-[0.4em] cursor-pointer transition-colors select-none leading-tight;
+  @apply inline-flex items-center font-mono font-medium text-xs uppercase tracking-wider border border-blue-600 text-blue-600 px-3 py-1.5 cursor-pointer transition-colors select-none leading-tight;
 
   &[aria-pressed="true"] {
     @apply bg-blue-600 text-white border-blue-600;
@@ -109,7 +198,7 @@
   @apply flex items-center gap-6 mt-auto pt-16;
 }
 
-/* submit button — full btn + btn--primary utilities (can't @apply BEM classes across files) */
+/* submit button */
 .contact__submit {
   @apply inline-flex items-center justify-center font-mono font-medium transition-colors cursor-pointer text-sm;
   @apply bg-blue-600 text-white hover:bg-blue-700 px-4 py-2;

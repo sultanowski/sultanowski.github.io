@@ -16,4 +16,8 @@
   &[class*="--wip"] {
     @apply bg-orange-500 text-orange-100 text-xs p-2;
   }
+
+  &[class*="--coming-soon"] {
+    @apply bg-amber-400 text-amber-900 text-[10px] px-2 py-0.5 ml-2 uppercase tracking-wide;
+  }
 }

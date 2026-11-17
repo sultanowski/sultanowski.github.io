@@ -1,6 +1,25 @@
 ---
 import LogoEmblem from '../assets/logo-emblem.svg';
-import data from '../data/data.ts';
+import { t, type Locale } from '../data/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "pl" } = Astro.props;
+
+const social = [
+  { label: "Facebook", shortLabel: "FB", url: "https://www.facebook.com/people/Dariusz-Su%C5%82tanowski-Design-Development/61574584755116/" },
+  { label: "Instagram", shortLabel: "IG", url: "https://www.instagram.com/sultanowski_com" },
+  { label: "LinkedIn", shortLabel: "LI", url: "https://www.linkedin.com/in/sultanowski" },
+  { label: "Behance", shortLabel: "BE", url: "https://www.behance.net/sultanowski" },
+  { label: "GitHub", shortLabel: "GH", url: "https://www.github.com/sultanowski" },
+];
+
+const siteTitle = t("site.title", locale);
+const siteSubtitle = t("site.subtitle", locale);
+const callAria = t("footer.call.aria", locale);
+const emailAria = t("footer.email.aria", locale);
 ---
 
 <footer class="site-footer">
@@ -10,17 +29,17 @@ import data from '../data/data.ts';
         <a href="/" class="site-footer__brand">
           <LogoEmblem width={48} height={48} />
           <div class="site-footer__brand-details">
-            <span class="site-footer__brand-title">Dariusz Sułtanowski</span>
-            <span class="site-footer__brand-subtitle">Design & Development</span>
+            <span class="site-footer__brand-title">{siteTitle}</span>
+            <span class="site-footer__brand-subtitle">{siteSubtitle}</span>
           </div>
         </a>
         <div class="site-footer__contacts">
-          <span class="site-footer__contact-item">t: <a href="tel:+48792300594" class="site-footer__contact-link" aria-label="Zadzwoń do mnie! (+48 792 300 594)">+48 792 300 594</a></span>
-          <span class="site-footer__contact-item">e: <a href="mailto:d@sultanowski.com" class="site-footer__contact-link" aria-label="Napisz do mnie! (d@sultanowski.com)">d@sultanowski.com</a></span>
+          <span class="site-footer__contact-item">t: <a href="tel:+48792300594" class="site-footer__contact-link" aria-label={`${callAria} (+48 792 300 594)`}>+48 792 300 594</a></span>
+          <span class="site-footer__contact-item">e: <a href="mailto:d@sultanowski.com" class="site-footer__contact-link" aria-label={`${emailAria} (d@sultanowski.com)`}>d@sultanowski.com</a></span>
         </div>
         <div class="site-footer__social">
           { 
-            data.navigation.social.map((media) => (
+            social.map((media) => (
               <a href={media.url} target="_blank" class="site-footer__social-link" aria-label={media.label}>{media.shortLabel}</a>
             ))
           }

@@ -1,23 +1,41 @@
 ---
 import LogoEmblem from '../assets/logo-emblem.svg';
+import { t, type Locale } from '../data/i18n';
 
-const menu = [
-  {
-    url: "/work",
-    title: "Portfolio",
-  },
-  {
-    url: "/contact",
-    title: "Kontakt",
-  },
-  {
-    url: "/devlog",
-    title: "/dev/log",
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "pl" } = Astro.props;
+const currentPath = Astro.url.pathname;
+
+// Build alternate locale URL
+function getLocaleUrl(targetLocale: Locale): string {
+  if (targetLocale === "pl") {
+    // PL is default — strip /en/ prefix if present
+    return currentPath.replace(/^\/en\//, "/").replace(/\/$/, "") || "/";
+  } else {
+    // EN — add /en/ prefix unless already present
+    const base = currentPath.replace(/^\/en\//, "/");
+    return `/en${base === "/" ? "/" : base}`;
   }
+}
+
+const devlogTitle = t("nav.devlog.title", locale);
+const devlogBadge = t("nav.devlog.badge", locale);
+const devlogAria = t("nav.devlog.aria", locale);
+const navAriaMain = t("nav.aria.main", locale);
+const navAriaMobile = t("nav.aria.mobile", locale);
+const menuLabel = t("nav.menu", locale);
+const siteSubtitle = t("site.subtitle", locale);
+
+const locales: { code: Locale; label: string }[] = [
+  { code: "pl", label: "PL" },
+  { code: "en", label: "EN" },
 ];
 ---
 
-<header class="site-header">
+<header class="site-header" id="site-header">
   <div class="site-header__backdrop" />
   <div class="fluid-container site-header__inner">
     <div class="site-header__brand-wrapper">
@@ -25,34 +43,172 @@ const menu = [
         <LogoEmblem class="nav-brand__emblem" width={40} height={40} />
         <div class="nav-brand__details">
           <span class="nav-brand__title">Dariusz Sułtanowski</span>
-          <span class="nav-brand__subtitle">Design & Development</span>
+          <span class="nav-brand__subtitle">{siteSubtitle}</span>
         </div>
       </a>
     </div>
 
-    <nav class="site-nav">
+    <!-- Desktop Navigation -->
+    <nav class="site-nav" aria-label={navAriaMain}>
       <ul class="site-nav__list">
-      {
-        menu.map((link) => {
-          return (
-            <li class="site-nav__item">
-              <a href={link.url} class="site-nav__link">{link.title}</a>
-            </li>
-          )
-        })
-      }
+        <li class="site-nav__item">
+          <span class="site-nav__link site-nav__link--disabled" aria-disabled="true" title={devlogAria}>
+            {devlogTitle}
+            <span class="badge badge--coming-soon">{devlogBadge}</span>
+          </span>
+        </li>
       </ul>
       <ul class="site-nav__actions">
-        <li>
-          <button
-            type="button"
-            class="btn btn--outline btn--small"
-            aria-label="Przycisk nawigacji"
-          >
-            Napisz do mnie! 
-          </button>
+        <li class="site-nav__lang-switcher">
+          {locales.map((loc, i) => (
+            <>
+              {i > 0 && <span class="site-nav__lang-separator">/</span>}
+              <a
+                href={getLocaleUrl(loc.code)}
+                class={`site-nav__lang${loc.code === locale ? " site-nav__lang--active" : ""}`}
+                aria-label={loc.code === "pl" ? "Polski" : "English"}
+                hreflang={loc.code}
+              >
+                {loc.label}
+              </a>
+            </>
+          ))}
         </li>
       </ul>
     </nav>
+
+    <!-- Mobile Menu Toggle Button -->
+    <button
+      type="button"
+      class="btn btn--outline btn--small site-header__toggle"
+      id="menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label={menuLabel}
+    >
+      {menuLabel}
+    </button>
   </div>
+
+  <!-- Mobile Navigation Panel -->
+  <div
+    id="mobile-menu"
+    class="mobile-nav"
+    aria-hidden="true"
+  >
+    <div class="fluid-container mobile-nav__inner">
+      <nav class="mobile-nav__navigation" aria-label={navAriaMobile}>
+        <ul class="mobile-nav__list">
+          <li class="mobile-nav__item">
+            <span class="mobile-nav__link mobile-nav__link--disabled" aria-disabled="true" title={devlogAria}>
+              {devlogTitle}
+              <span class="badge badge--coming-soon">{devlogBadge}</span>
+            </span>
+          </li>
+          <li class="mobile-nav__item">
+            <div class="mobile-nav__lang-switcher">
+              {locales.map((loc, i) => (
+                <>
+                  {i > 0 && <span class="mobile-nav__lang-separator">/</span>}
+                  <a
+                    href={getLocaleUrl(loc.code)}
+                    class={`mobile-nav__lang${loc.code === locale ? " mobile-nav__lang--active" : ""}`}
+                    aria-label={loc.code === "pl" ? "Polski" : "English"}
+                    hreflang={loc.code}
+                  >
+                    {loc.label}
+                  </a>
+                </>
+              ))}
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Backdrop Overlay -->
+  <div id="mobile-nav-backdrop" class="mobile-nav__backdrop" aria-hidden="true" />
 </header>
+
+<script>
+  function setupMobileMenu() {
+    const header = document.getElementById('site-header');
+    const toggleBtn = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const backdrop = document.getElementById('mobile-nav-backdrop');
+
+    if (!header || !toggleBtn || !mobileMenu || !backdrop) return;
+
+    function openMenu() {
+      header?.classList.add('site-header--menu-open');
+      mobileMenu?.classList.add('mobile-nav--open');
+      backdrop?.classList.add('mobile-nav__backdrop--open');
+      toggleBtn?.classList.add('site-header__toggle--active');
+      toggleBtn?.setAttribute('aria-expanded', 'true');
+      mobileMenu?.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+      header?.classList.remove('site-header--menu-open');
+      mobileMenu?.classList.remove('mobile-nav--open');
+      backdrop?.classList.remove('mobile-nav__backdrop--open');
+      toggleBtn?.classList.remove('site-header__toggle--active');
+      toggleBtn?.setAttribute('aria-expanded', 'false');
+      mobileMenu?.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function toggleMenu() {
+      const isExpanded = toggleBtn?.getAttribute('aria-expanded') === 'true';
+      if (isExpanded) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    }
+
+    toggleBtn.addEventListener('click', toggleMenu);
+    backdrop.addEventListener('click', closeMenu);
+
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        closeMenu();
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        toggleBtn.focus();
+      }
+    });
+
+    const mediaQuery = window.matchMedia('(min-width: 768px)');
+    mediaQuery.addEventListener('change', (e) => {
+      if (e.matches) {
+        closeMenu();
+      }
+    });
+
+    // Handle smooth scroll to contact section if on homepage
+    const contactLinks = document.querySelectorAll('a[href="/#contact"]');
+    contactLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (window.location.pathname === '/' || window.location.pathname === '') {
+          const contactSec = document.getElementById('contact');
+          if (contactSec) {
+            e.preventDefault();
+            contactSec.scrollIntoView({ behavior: 'smooth' });
+            history.pushState(null, '', '#contact');
+          }
+        }
+      });
+    });
+  }
+
+  setupMobileMenu();
+  document.addEventListener('astro:after-swap', setupMobileMenu);
+</script>

@@ -1,0 +1,122 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout
+  locale="pl"
+  title="Styleguide — Dariusz Sułtanowski"
+  description="Wewnętrzny przegląd bazowych elementów i stylów strony."
+  noindex={true}
+>
+  <div class="fluid-container fl-py-12/24 flex flex-col gap-16">
+    <header class="flex flex-col gap-4 border-b border-blue-200/80 pb-8">
+      <p class="font-mono text-xs uppercase tracking-wider text-blue-800/70">Dokumentacja interfejsu</p>
+      <h1 class="font-intertight text-4xl font-semibold leading-tight tracking-tight text-blue-800 md:text-6xl">
+        Styleguide
+      </h1>
+      <p class="max-w-2xl text-base leading-relaxed text-blue-800/80">
+        Podstawowe elementy HTML, komponenty i stany używane na stronie.
+      </p>
+    </header>
+
+    <section class="flex flex-col gap-8" aria-labelledby="typography-heading">
+      <div class="flex flex-col gap-2">
+        <p class="font-mono text-xs uppercase tracking-wider text-blue-800/60">01 / Typografia</p>
+        <h2 id="typography-heading" class="font-intertight text-2xl font-semibold text-blue-800">Nagłówki i tekst</h2>
+      </div>
+      <div class="flex flex-col gap-6 border-y border-blue-200/80 py-8">
+        <h2 class="font-intertight text-3xl font-semibold leading-tight text-blue-800">Nagłówek H2</h2>
+        <h3 class="font-intertight text-2xl font-semibold text-blue-800">Nagłówek H3</h3>
+        <h4 class="font-intertight text-xl font-semibold text-blue-800">Nagłówek H4</h4>
+        <h5 class="font-intertight text-lg font-semibold text-blue-800">Nagłówek H5</h5>
+        <h6 class="font-intertight text-base font-semibold text-blue-800">Nagłówek H6</h6>
+        <p class="max-w-2xl text-base leading-relaxed text-blue-800">
+          Akapit bazowy: projektujemy i budujemy cyfrowe doświadczenia, dbając o czytelność, dostępność i każdy detal.
+        </p>
+        <p class="max-w-2xl text-sm leading-relaxed text-blue-800/70">
+          Akapit pomocniczy prezentuje spokojniejszy wariant tekstu do opisów i dodatkowych informacji.
+        </p>
+        <p class="font-mono text-xs uppercase tracking-wider text-blue-800/70">Tekst pomocniczy / JetBrains Mono</p>
+        <p>
+          Przykładowy <a class="text-blue-600 underline underline-offset-4 hover:text-blue-800" href="#buttons">link tekstowy</a> w treści akapitu.
+        </p>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-8" aria-labelledby="buttons-heading">
+      <div class="flex flex-col gap-2">
+        <p class="font-mono text-xs uppercase tracking-wider text-blue-800/60">02 / Akcje</p>
+        <h2 id="buttons-heading" class="font-intertight text-2xl font-semibold text-blue-800">Przyciski</h2>
+      </div>
+      <div id="buttons" class="flex flex-wrap items-center gap-4 border-y border-blue-200/80 py-8">
+        <button type="button" class="btn btn--primary">Podstawowy</button>
+        <button type="button" class="btn btn--outline">Obrysowany</button>
+        <button type="button" class="btn btn--primary btn--small">Mały</button>
+        <button type="button" class="btn btn--outline btn--small">Mały obrysowany</button>
+        <button type="button" class="btn btn--primary" disabled>Nieaktywny</button>
+      </div>
+      <p class="font-mono text-xs text-blue-800/70">
+        Najedź kursorem na przyciski lub użyj klawisza Tab, aby zobaczyć stany hover i focus.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-8" aria-labelledby="forms-heading">
+      <div class="flex flex-col gap-2">
+        <p class="font-mono text-xs uppercase tracking-wider text-blue-800/60">03 / Formularze</p>
+        <h2 id="forms-heading" class="font-intertight text-2xl font-semibold text-blue-800">Pola formularza</h2>
+      </div>
+      <div class="grid gap-8 border-y border-blue-200/80 py-8 md:grid-cols-2">
+        <div class="form-group">
+          <label for="styleguide-name" class="input__label">Imię i nazwisko</label>
+          <input id="styleguide-name" class="input__control" type="text" placeholder="Jan Kowalski" />
+          <span class="input__helper">Standardowe pole tekstowe</span>
+        </div>
+        <div class="form-group">
+          <label for="styleguide-email" class="input__label">Adres e-mail</label>
+          <input id="styleguide-email" class="input__control" type="email" placeholder="jan@example.com" />
+          <span class="input__helper">Stan focus: kliknij pole lub przejdź do niego klawiszem Tab</span>
+        </div>
+        <div class="form-group">
+          <label for="styleguide-message" class="input__label">Wiadomość</label>
+          <textarea id="styleguide-message" class="input__control input__control--textarea" placeholder="Wpisz wiadomość"></textarea>
+          <span class="input__helper">Pole wielowierszowe z możliwością zmiany wysokości</span>
+        </div>
+        <div class="form-group">
+          <label for="styleguide-invalid" class="input__label">Pole z błędem</label>
+          <input id="styleguide-invalid" class="input__control input__control--error" type="text" aria-invalid="true" value="Nieprawidłowa wartość" />
+          <span class="input__helper input__helper--error">Wprowadź poprawną wartość.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-8" aria-labelledby="badges-heading">
+      <div class="flex flex-col gap-2">
+        <p class="font-mono text-xs uppercase tracking-wider text-blue-800/60">04 / Etykiety</p>
+        <h2 id="badges-heading" class="font-intertight text-2xl font-semibold text-blue-800">Znaczniki i statusy</h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 border-y border-blue-200/80 py-8">
+        <span class="badge badge--tag">Tag</span>
+        <span class="badge badge--tag-mobile">Tag mobilny</span>
+        <span class="badge badge--wip">W trakcie prac</span>
+        <span class="badge badge--coming-soon">Wkrótce</span>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-8" aria-labelledby="container-heading">
+      <div class="flex flex-col gap-2">
+        <p class="font-mono text-xs uppercase tracking-wider text-blue-800/60">05 / Układ</p>
+        <h2 id="container-heading" class="font-intertight text-2xl font-semibold text-blue-800">Kontener</h2>
+      </div>
+      <div class="w-full border border-dashed border-blue-600/50 py-6">
+        <div class="fluid-container">
+          <div class="border border-blue-200/80 bg-white p-6">
+            <p class="font-mono text-xs uppercase tracking-wider text-blue-800/70">.fluid-container</p>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-blue-800/80">
+              Pełna szerokość z maksymalną szerokością 1920 px i płynnym marginesem bocznym.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</MainLayout>

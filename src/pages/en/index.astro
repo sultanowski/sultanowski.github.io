@@ -1,0 +1,761 @@
+---
+// English version of the homepage
+// Astro i18n routing automatically sets Astro.currentLocale to "en"
+import { Image } from "astro:assets";
+import MainLayout from "../../layouts/MainLayout.astro";
+import ContactForm from "../../components/ContactForm.astro";
+import { getProjects } from "../../data/projects.ts";
+import { getHeroHeadline } from "../../data/heroHeadline.ts";
+import { t, type Locale } from "../../data/i18n";
+
+import "swiper/css";
+import "swiper/css/effect-fade";
+import "swiper/css/a11y";
+
+const locale: Locale = "en";
+const { dictionary, loopSequence, initialAction, initialObject, initialEffect } = getHeroHeadline(locale);
+const projects = getProjects(locale);
+
+const heroSectionAria = t("hero.section.aria", locale);
+const heroProjectsAria = t("hero.projects.aria", locale);
+const heroImagesAria = t("hero.images.aria", locale);
+const heroPrev = t("hero.prev", locale);
+const heroNext = t("hero.next", locale);
+const heroPrevAria = t("hero.prev.aria", locale);
+const heroNextAria = t("hero.next.aria", locale);
+const heroPreview = t("hero.preview", locale);
+const heroMobileNotice = t("hero.mobile.notice", locale);
+const heroKtóre = t("hero.które", locale);
+
+const scrollTrackHeight = `height: calc(100vh + ${(projects.length - 1) * 80}vh);`;
+---
+
+<MainLayout locale={locale}>
+  <section id="hero-desktop" class="fluid-container hero-desktop hero-desktop-scroll-track" style={scrollTrackHeight} aria-label={heroSectionAria}>
+    <div class="hero-desktop__viewport">
+      <div class="hero__heading-container">
+        <h1 class="fit-target hero__heading">
+          <span class="hero-headline__word" id="hero-action-word">
+            <span class="hero-headline__word-text" id="hero-action">{initialAction}</span>
+          </span>{' '}
+          <span class="hero-headline__word hero-headline__word--light" id="hero-object-word">
+            <span class="hero-headline__word-text" id="hero-object">{initialObject}</span>
+          </span>
+          <span>{', '}</span><br />
+          <span class="hero-headline__word">{heroKtóre}</span>{' '}
+          <span class="hero-headline__word hero-headline__word--light" id="hero-effect-word">
+            <span class="hero-headline__word-text" id="hero-effect">{initialEffect}</span>
+          </span>
+        </h1>
+      </div>
+
+      <div class="hero-desktop__main">
+        <div class="hero-desktop__info">
+          <div class="swiper hero-text-swiper" role="region" aria-roledescription="carousel" aria-label={heroProjectsAria}>
+            <div class="swiper-wrapper">
+              {projects.map((project) => (
+                <div class="swiper-slide">
+                  <div class="hero-slide">
+                    <div class="hero-slide__header">
+                      <h2 class="hero-slide__title">{project.title}</h2>
+                      <div class="hero-slide__tags" aria-label={`Tags for ${project.title}`}>
+                        {project.tags.map((tag) => (
+                          <span class="badge badge--tag">{tag}</span>
+                        ))}
+                      </div>
+                    </div>
+                    <p class="hero-slide__description">{project.description}</p>
+                    <p class="hero-slide__about" set:html={project.about} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="hero-desktop__controls">
+            <button type="button" class="btn btn--outline hero-prev-btn" aria-label={heroPrevAria}>
+              {heroPrev}
+            </button>
+            <div class="hero-desktop__divider" aria-hidden="true"></div>
+            <button type="button" class="btn btn--primary hero-next-btn" aria-label={heroNextAria}>
+              {heroNext}
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-desktop__preview">
+          <div class="swiper hero-image-swiper" role="region" aria-roledescription="carousel" aria-label={heroImagesAria}>
+            <div class="swiper-wrapper">
+              {projects.map((project) => (
+                <div class="swiper-slide hero-image-slide">
+                  <Image src={project.img} alt={`${heroPreview} ${project.title}`} class="hero-image-slide__img" loading="lazy" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-desktop__blobs">
+          <div class="hero-desktop__blob-track">
+            <div class="hero-blob" />
+            <div class="hero-blob" />
+            <div class="hero-blob" />
+            <div class="hero-blob" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hero-mobile" class="fluid-container hero-mobile" aria-label={heroSectionAria}>
+    <div class="hero-mobile__heading-sticky hero-heading-container">
+      <h1 class="fit-target hero__heading">
+        <span class="word-slot hero__word" id="hero-mobile-action-word">
+          <span class="hero-headline__word-text" id="hero-mobile-action">{initialAction}</span>
+        </span>{' '}
+        <span class="word-slot hero__word--light" id="hero-mobile-object-word">
+          <span class="hero-headline__word-text" id="hero-mobile-object">{initialObject}</span>
+        </span>
+        <span class="word-slot hero__word">{', '}</span><br />
+        <span class="word-slot hero__word">{heroKtóre}</span>{' '}
+        <span class="word-slot hero__word--light" id="hero-mobile-effect-word">
+          <span class="hero-headline__word-text" id="hero-mobile-effect">{initialEffect}</span>
+        </span>
+      </h1>
+    </div>
+
+    <div class="hero-mobile-scroll-track" style={scrollTrackHeight}>
+      <div class="hero-mobile__viewport">
+        <div class="hero-mobile__notice">
+          <p class="hero-mobile__notice-text">
+            {heroMobileNotice}
+          </p>
+        </div>
+        <article class="hero-mobile__card">
+          <div class="hero-mobile__media">
+            <div class="swiper hero-mobile-image-swiper" role="region" aria-roledescription="carousel" aria-label={heroImagesAria}>
+              <div class="swiper-wrapper">
+                {projects.map((project) => (
+                  <div class="swiper-slide hero-mobile-image-slide">
+                    <Image src={project.img} alt={`${heroPreview} ${project.title}`} class="hero-mobile-image-slide__img" loading="lazy" />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div class="swiper hero-mobile-tags-swiper hero-mobile__tags-overlay" aria-hidden="true">
+              <div class="swiper-wrapper">
+                {projects.map((project) => (
+                  <div class="swiper-slide">
+                    <div class="hero-mobile__tags-list">
+                      {project.tags.map((tag) => (
+                        <span class="badge badge--tag-mobile">{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-mobile__content">
+            <div class="swiper hero-mobile-text-swiper" role="region" aria-roledescription="carousel" aria-label={heroProjectsAria}>
+              <div class="swiper-wrapper">
+                {projects.map((project) => (
+                  <div class="swiper-slide">
+                    <div class="hero-mobile__slide">
+                      <h2 class="hero-mobile__title">{project.title}</h2>
+                      <p class="hero-mobile__description">{project.description}</p>
+                      <p class="hero-mobile__about" set:html={project.about} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div class="hero-mobile__controls">
+              <button type="button" class="btn btn--outline btn--small hero-prev-btn-mobile" aria-label={heroPrevAria}>
+                {heroPrev}
+              </button>
+              <div class="hero-mobile__divider" aria-hidden="true"></div>
+              <button type="button" class="btn btn--primary btn--small hero-next-btn-mobile" aria-label={heroNextAria}>
+                {heroNext}
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <ContactForm locale={locale} />
+</MainLayout>
+
+<script define:vars={{ dictionary, heroPrevAria, heroNextAria, heroKtóre }} is:inline>
+  window.__heroData = { dictionary, heroPrevAria, heroNextAria, heroKtóre };
+</script>
+
+<script>
+  import { gsap } from "gsap";
+  import Swiper from "swiper";
+  import { EffectFade, Keyboard, Navigation, A11y } from "swiper/modules";
+
+  const { dictionary, heroPrevAria, heroNextAria, heroKtóre } = window.__heroData;
+  delete window.__heroData;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const animationSpeed = prefersReducedMotion ? 0 : 450;
+
+  // --- Dynamic Hero Headline Animation (Typing Effect) ---
+  (function initHeroHeadline() {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const loopSequence = [
+      ["A1", "O1", "E1"], ["A1", "O1", "E2"], ["A2", "O1", "E2"], ["A2", "O1", "E3"],
+      ["A2", "O6", "E3"], ["A6", "O6", "E3"], ["A6", "O5", "E3"], ["A4", "O5", "E3"],
+      ["A4", "O5", "E5"], ["A4", "O4", "E5"], ["A2", "O4", "E5"], ["A2", "O4", "E4"],
+      ["A2", "O3", "E4"], ["A3", "O3", "E4"], ["A3", "O3", "E6"], ["A3", "O2", "E6"],
+      ["A1", "O2", "E6"], ["A1", "O2", "E1"]
+    ];
+    let currentStep = 0;
+
+    // Reference to heading elements for font size recalculation
+    const heroHeadings = document.querySelectorAll<HTMLElement>(".fit-target");
+
+    // For reduced-motion: pick a random sentence and skip animation entirely
+    if (prefersReducedMotion) {
+      currentStep = Math.floor(Math.random() * loopSequence.length);
+      const randomKeys = loopSequence[currentStep];
+      const randomAction = dictionary.actions[randomKeys[0]];
+      const randomObject = dictionary.objects[randomKeys[1]];
+      const randomEffect = dictionary.effects[randomKeys[2]];
+
+      // Set desktop words
+      const dAction = document.getElementById<HTMLElement>("hero-action");
+      const dObject = document.getElementById<HTMLElement>("hero-object");
+      const dEffect = document.getElementById<HTMLElement>("hero-effect");
+      if (dAction) dAction.textContent = randomAction;
+      if (dObject) dObject.textContent = randomObject;
+      if (dEffect) dEffect.textContent = randomEffect;
+
+      // Set mobile words
+      const mAction = document.getElementById<HTMLElement>("hero-mobile-action");
+      const mObject = document.getElementById<HTMLElement>("hero-mobile-object");
+      const mEffect = document.getElementById<HTMLElement>("hero-mobile-effect");
+      if (mAction) mAction.textContent = randomAction;
+      if (mObject) mObject.textContent = randomObject;
+      if (mEffect) mEffect.textContent = randomEffect;
+
+      // Exit early — no animation loop needed.
+      // Font size will be calculated by the outer ResizeObserver/document.fonts.ready handler.
+      return;
+    }
+
+    // Animation state per word: tracks if a word is currently animating
+    const animating = { action: false, object: false, effect: false };
+
+    // Word config: maps word key to its text element and parent wrapper
+    const wordKeys = ["action", "object", "effect"] as const;
+    const wordDicts = [dictionary.actions, dictionary.objects, dictionary.effects];
+
+    // Desktop word elements
+    const desktopWords = {
+      action: {
+        text: document.getElementById<HTMLElement>("hero-action"),
+        dict: dictionary.actions
+      },
+      object: {
+        text: document.getElementById<HTMLElement>("hero-object"),
+        dict: dictionary.objects
+      },
+      effect: {
+        text: document.getElementById<HTMLElement>("hero-effect"),
+        dict: dictionary.effects
+      }
+    };
+
+    // Mobile word elements
+    const mobileWords = {
+      action: {
+        text: document.getElementById<HTMLElement>("hero-mobile-action"),
+        dict: dictionary.actions
+      },
+      object: {
+        text: document.getElementById<HTMLElement>("hero-mobile-object"),
+        dict: dictionary.objects
+      },
+      effect: {
+        text: document.getElementById<HTMLElement>("hero-mobile-effect"),
+        dict: dictionary.effects
+      }
+    };
+
+    // All word sets to animate (desktop + mobile)
+    const allWordSets = [desktopWords, mobileWords];
+
+    // Track which words will change in the next step
+    let pendingChanges: Array<{ wordKey: keyof typeof desktopWords; newKey: string }> = [];
+
+    function typeWord(wordKey: keyof typeof desktopWords, newKey: string, wordSet: typeof desktopWords) {
+      const { text, dict } = wordSet[wordKey];
+      if (!text) return;
+
+      const key = wordKey as string;
+      if (animating[key]) return; // Lock: skip if already animating this word
+
+      const newText = dict[newKey];
+      const oldText = text.textContent || "";
+
+      animating[key] = true;
+
+      let deleteIndex = oldText.length;
+      const deleteSpeed = 25; // ms per character for deleting
+      const typeSpeed = 40; // ms per character for typing
+
+      // Phase 1: Delete old characters — wrapper collapses naturally as text shrinks
+      const deleteInterval = setInterval(() => {
+        if (deleteIndex <= 0) {
+          clearInterval(deleteInterval);
+          // Phase 2: Type new characters — wrapper grows naturally as text grows
+          let typeIndex = 0;
+          const typeInterval = setInterval(() => {
+            if (typeIndex >= newText.length) {
+              clearInterval(typeInterval);
+              animating[key] = false;
+              return;
+            }
+            text.textContent = newText.slice(0, typeIndex + 1);
+            typeIndex++;
+          }, typeSpeed);
+        } else {
+          deleteIndex--;
+          text.textContent = oldText.slice(0, deleteIndex);
+        }
+      }, deleteSpeed);
+    }
+
+    function animateWordChange(wordKey: keyof typeof desktopWords, newKey: string) {
+      // Animate both desktop and mobile word sets
+      allWordSets.forEach((wordSet) => {
+        const w = wordSet[wordKey];
+        if (w.text) {
+          typeWord(wordKey, newKey, wordSet);
+        }
+      });
+    }
+
+    function nextStep() {
+      // Don't start a new step if any word is still animating
+      if (animating.action || animating.object || animating.effect) return;
+
+      const prevStep = loopSequence[currentStep];
+      currentStep = (currentStep + 1) % loopSequence.length;
+      const nextStepKeys = loopSequence[currentStep];
+
+      // Collect which words will change
+      const changes: Array<{ wordKey: keyof typeof desktopWords; newKey: string }> = [];
+      if (prevStep[0] !== nextStepKeys[0]) changes.push({ wordKey: "action", newKey: nextStepKeys[0] });
+      if (prevStep[1] !== nextStepKeys[1]) changes.push({ wordKey: "object", newKey: nextStepKeys[1] });
+      if (prevStep[2] !== nextStepKeys[2]) changes.push({ wordKey: "effect", newKey: nextStepKeys[2] });
+
+      if (changes.length === 0) return;
+
+      // Start the typing animations — font size stays fixed to prevent zoom effects
+      changes.forEach(({ wordKey, newKey }) => {
+        animateWordChange(wordKey, newKey);
+      });
+    }
+
+    setInterval(nextStep, 5000);
+  })();
+
+  // Track which slide is currently active (0 = first slide, 1+ = subsequent slides)
+  let currentSlideIndex = 0;
+
+  // Find the longest line 1 and line 2 across all loop sequence combinations
+  function getLongestLines(dict: typeof dictionary, ktore: string) {
+    let longestLine1 = "";
+    let longestLine2 = "";
+    for (const [aKey, oKey, eKey] of loopSequence) {
+      const line1 = (dict.actions[aKey] || "") + " " + (dict.objects[oKey] || "") + ", ";
+      const line2 = ktore + " " + (dict.effects[eKey] || "");
+      if (line1.length > longestLine1.length) longestLine1 = line1;
+      if (line2.length > longestLine2.length) longestLine2 = line2;
+    }
+    return { line1: longestLine1.trim(), line2: longestLine2.trim() };
+  }
+
+  // Calculate the target font size that fits the element to 2 lines
+  // Uses a hidden clone with the longest possible text so the font size works for ALL combinations
+  // On desktop, minPx = 64 ensures the heading never shrinks below a readable size
+  // On mobile, the narrower container naturally limits the max font size
+  function calcTextToLines(element: HTMLElement, targetLines = 2, minPx = 64, maxPx = 160): number {
+    if (!element || window.getComputedStyle(element).display === "none") return minPx;
+
+    // Use a hidden clone with the longest text combination to find a font size
+    // that fits every possible combination — no dynamic resizing needed during animations
+    const clone = element.cloneNode(true) as HTMLElement;
+    clone.style.visibility = "hidden";
+    clone.style.position = "absolute";
+    clone.style.left = "-9999px";
+    clone.style.top = "-9999px";
+    clone.style.width = element.getBoundingClientRect().width + "px";
+
+    // Replace text in the clone with the longest combination
+    const longest = getLongestLines(dictionary, heroKtóre);
+    const textEls = clone.querySelectorAll<HTMLElement>(".hero-headline__word-text, .hero__word");
+    // Set the action, object, effect text elements to the longest words
+    if (textEls.length >= 3) {
+      // Line 1: Action Object, -> textEls[0] = action, textEls[1] = object
+      const actionWord = longest.line1.split(" ")[0];
+      const objectWord = longest.line1.slice(actionWord.length).replace(", ", "").trim();
+      // Line 2: that Effect -> textEls[2] = effect (after "that ")
+      const effectWord = longest.line2.slice(heroKtóre.length + 1);
+      textEls[0].textContent = actionWord;
+      textEls[1].textContent = objectWord;
+      textEls[2].textContent = effectWord;
+    }
+
+    document.body.appendChild(clone);
+    const result = calcTextToLinesInner(clone, targetLines, minPx, maxPx);
+    document.body.removeChild(clone);
+    return result;
+  }
+
+  // Inner binary search — does not modify text
+  function calcTextToLinesInner(element: HTMLElement, targetLines = 2, minPx = 64, maxPx = 160): number {
+    let low = minPx, high = maxPx, bestFit = minPx;
+    while (low <= high) {
+      const mid = Math.floor((low + high) / 2);
+      element.style.setProperty("--fit-font-size", `${mid}px`);
+      const lh = parseFloat(window.getComputedStyle(element).lineHeight) || mid * 1.1;
+      if (element.getBoundingClientRect().height <= lh * targetLines + 1.5) {
+        bestFit = mid; low = mid + 1;
+      } else {
+        high = mid - 1;
+      }
+    }
+    return bestFit;
+  }
+
+  // Calculate the target font size for slide 1+ that fits the visually available whitespace on the screen
+  // minPx = 64 matches the desktop calcTextToLines minimum — the heading should never shrink
+  // below what mobile displays at its maximum, ensuring consistent readability across slides
+  function calcTextToWhitespace(element: HTMLElement, widthRatio = 0.92, minPx = 64, maxPx = 160): number {
+    if (!element || window.getComputedStyle(element).display === "none") return minPx;
+    const container = element.parentElement;
+    if (!container) return minPx;
+
+    const targetWidth = container.getBoundingClientRect().width * widthRatio;
+
+    // Available vertical whitespace above hero-desktop__main
+    const mainEl = document.querySelector<HTMLElement>(".hero-desktop__main");
+    let maxHeight = window.innerHeight * 0.45;
+    if (mainEl && window.getComputedStyle(mainEl).display !== "none") {
+      const containerRect = container.getBoundingClientRect();
+      const mainRect = mainEl.getBoundingClientRect();
+      if (mainRect.top > containerRect.top) {
+        // Leave 20px breathing room between heading and main content
+        maxHeight = Math.max(minPx * 2, mainRect.top - containerRect.top - 20);
+      }
+    }
+
+    let low = minPx, high = maxPx, bestFit = minPx;
+    while (low <= high) {
+      const mid = Math.floor((low + high) / 2);
+      element.style.setProperty("--fit-font-size", `${mid}px`);
+      const width = element.getBoundingClientRect().width;
+      const height = element.getBoundingClientRect().height;
+      const lh = parseFloat(window.getComputedStyle(element).lineHeight) || mid * 1.1;
+
+      // Must fit available width, available height, and stay within 2 lines
+      if (width <= targetWidth + 1 && height <= maxHeight + 1 && height <= lh * 2 + 1.5) {
+        bestFit = mid;
+        low = mid + 1;
+      } else {
+        high = mid - 1;
+      }
+    }
+    return bestFit;
+  }
+
+  // Apply font size instantly (for initial load and resize)
+  function fitHeadingInstant(el: HTMLElement) {
+    const target = getTargetFontSize(el);
+    el.style.setProperty("--fit-font-size", `${target}px`);
+  }
+
+  // Get the current computed font size in px
+  function getCurrentFontSize(el: HTMLElement): number {
+    return parseFloat(window.getComputedStyle(el).fontSize) || 24;
+  }
+
+  // Get the target font size based on current slide
+  // Heading resize across slides is disabled on mobile breakpoint (< 1024px)
+  function getTargetFontSize(el: HTMLElement): number {
+    const isMobile = window.innerWidth < 1024 || !!el.closest("#hero-mobile");
+    if (isMobile || currentSlideIndex === 0) {
+      return calcTextToLines(el);
+    } else {
+      return calcTextToWhitespace(el);
+    }
+  }
+
+  // Track animation state to avoid overlapping animations
+  let headingAnimationTween = null;
+
+  // Smoothly animate the heading font size change (zoom in/out effect)
+  function fitHeadingAnimated(el: HTMLElement, duration = 0.6) {
+    if (window.innerWidth < 1024 || el.closest("#hero-mobile")) return;
+    const current = getCurrentFontSize(el);
+    const target = getTargetFontSize(el);
+    if (current === target) return;
+
+    // Kill any existing animation on this element
+    if (headingAnimationTween) {
+      headingAnimationTween.kill();
+    }
+
+    // Use GSAP to animate a proxy object; update CSS var on each frame
+    const proxy = { value: current };
+    headingAnimationTween = gsap.to(proxy, {
+      value: target,
+      duration: duration,
+      ease: "power2.out",
+      onUpdate: () => {
+        el.style.setProperty("--fit-font-size", `${Math.round(proxy.value)}px`);
+      },
+      onComplete: () => {
+        // Ensure final value is exact
+        el.style.setProperty("--fit-font-size", `${target}px`);
+        headingAnimationTween = null;
+      },
+    });
+  }
+
+  // Dispatcher: animated if slide changed, instant for resize/initial
+  function fitHeading(el: HTMLElement, animated = false) {
+    if (animated && window.innerWidth >= 1024 && !el.closest("#hero-mobile")) {
+      fitHeadingAnimated(el);
+    } else {
+      fitHeadingInstant(el);
+    }
+  }
+
+  const heroHeadings = document.querySelectorAll<HTMLElement>(".fit-target");
+  if (heroHeadings.length > 0) {
+    let resizeTimer: number;
+    const fitAll = () => heroHeadings.forEach((el) => fitHeading(el));
+    new ResizeObserver(() => {
+      cancelAnimationFrame(resizeTimer);
+      resizeTimer = requestAnimationFrame(fitAll);
+    }).observe(document.body);
+    document.fonts.ready.then(fitAll);
+  }
+
+  function setButtonState(btn: HTMLButtonElement | null, disabled: boolean) {
+    if (!btn) return;
+    btn.setAttribute("aria-disabled", String(disabled));
+    btn.classList.toggle("btn--disabled", disabled);
+  }
+
+  function makeFadeSwiper(el: HTMLElement, a11yEnabled = true) {
+    return new Swiper(el, {
+      modules: [EffectFade, A11y],
+      effect: "fade",
+      fadeEffect: { crossFade: true },
+      allowTouchMove: false,
+      speed: animationSpeed,
+      a11y: { enabled: a11yEnabled },
+    });
+  }
+
+  function makeScrollTracker(
+    trackEl: HTMLElement,
+    getNumSlides: () => number,
+    onSlide: (i: number) => void,
+    stickyOffset = 0
+  ) {
+    let programmatic = false;
+
+    const handleScroll = () => {
+      if (programmatic) return;
+      const rect = trackEl.getBoundingClientRect();
+      const total = trackEl.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      const scrolled = -rect.top + stickyOffset;
+      if (scrolled < 0) { onSlide(0); return; }
+      const n = getNumSlides();
+      onSlide(Math.min(n - 1, Math.floor(Math.max(0, Math.min(1, scrolled / total)) * n)));
+    };
+
+    const scrollTo = (index: number) => {
+      const n = getNumSlides();
+      if (n <= 1) return;
+      const rect = trackEl.getBoundingClientRect();
+      const total = trackEl.offsetHeight - window.innerHeight;
+      const target = rect.top + window.scrollY + ((index + 0.5) / n) * total - stickyOffset;
+      programmatic = true;
+      window.scrollTo({ top: Math.max(0, target), behavior: "smooth" });
+      setTimeout(() => { programmatic = false; }, 500);
+    };
+
+    return { handleScroll, scrollTo };
+  }
+
+  const textSwiperEl = document.querySelector<HTMLElement>(".hero-text-swiper");
+  const imageSwiperEl = document.querySelector<HTMLElement>(".hero-image-swiper");
+  const desktopTrackEl = document.querySelector<HTMLElement>(".hero-desktop-scroll-track");
+
+  if (textSwiperEl && imageSwiperEl) {
+    const textSwiper = makeFadeSwiper(textSwiperEl);
+
+    const imageSwiper = new Swiper(imageSwiperEl, {
+      modules: [Keyboard, Navigation, A11y],
+      direction: "vertical",
+      slidesPerView: 1,
+      speed: animationSpeed,
+      grabCursor: true,
+      allowTouchMove: true,
+      keyboard: { enabled: true, onlyInViewport: true },
+      a11y: { enabled: true, prevSlideMessage: heroPrevAria, nextSlideMessage: heroNextAria },
+    });
+
+    const prevBtn = document.querySelector<HTMLButtonElement>(".hero-prev-btn");
+    const nextBtn = document.querySelector<HTMLButtonElement>(".hero-next-btn");
+
+    const updateButtons = () => {
+      setButtonState(prevBtn, imageSwiper.activeIndex === 0);
+      setButtonState(nextBtn, imageSwiper.activeIndex >= imageSwiper.slides.length - 1);
+    };
+
+    const syncSlide = (i: number) => {
+      currentSlideIndex = i;
+      imageSwiper.slideTo(i);
+      textSwiper.slideTo(i);
+      updateButtons();
+      heroHeadings.forEach((el) => fitHeading(el, true));
+    };
+
+    imageSwiper.on("slideChange", () => {
+      currentSlideIndex = imageSwiper.activeIndex;
+      textSwiper.slideTo(imageSwiper.activeIndex);
+      updateButtons();
+      heroHeadings.forEach((el) => fitHeading(el, true));
+    });
+    updateButtons();
+
+    if (desktopTrackEl) {
+      const { handleScroll, scrollTo } = makeScrollTracker(
+        desktopTrackEl,
+        () => imageSwiper.slides.length,
+        (i) => { if (i !== imageSwiper.activeIndex) syncSlide(i); }
+      );
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      window.addEventListener("resize", handleScroll, { passive: true });
+      handleScroll();
+
+      // Blob border-radius scroll animation
+      const blobs = document.querySelectorAll<HTMLElement>(".hero-blob");
+      const updateBlobRadius = () => {
+        if (!desktopTrackEl) return;
+        const rect = desktopTrackEl.getBoundingClientRect();
+        const total = desktopTrackEl.offsetHeight - window.innerHeight;
+        if (total <= 0) return;
+        const scrolled = -rect.top;
+        const progress = Math.max(0, Math.min(1, scrolled / total));
+        // 50% = rounded-r-full, 0% = rounded-none
+        const radius = `${50 * (1 - progress)}%`;
+        blobs.forEach((blob) => {
+          blob.style.borderTopRightRadius = radius;
+          blob.style.borderBottomRightRadius = radius;
+        });
+      };
+      window.addEventListener("scroll", updateBlobRadius, { passive: true });
+      window.addEventListener("resize", updateBlobRadius, { passive: true });
+      updateBlobRadius();
+
+      prevBtn?.addEventListener("click", () => {
+        if (imageSwiper.activeIndex > 0) { const i = imageSwiper.activeIndex - 1; syncSlide(i); scrollTo(i); }
+      });
+      nextBtn?.addEventListener("click", () => {
+        if (imageSwiper.activeIndex < imageSwiper.slides.length - 1) { const i = imageSwiper.activeIndex + 1; syncSlide(i); scrollTo(i); }
+      });
+    }
+  }
+
+  const mobileImageSwiperEl = document.querySelector<HTMLElement>(".hero-mobile-image-swiper");
+  const mobileTextSwiperEl = document.querySelector<HTMLElement>(".hero-mobile-text-swiper");
+  const mobileTagsSwiperEl = document.querySelector<HTMLElement>(".hero-mobile-tags-swiper");
+  const mobileTrackEl = document.querySelector<HTMLElement>(".hero-mobile-scroll-track");
+
+  if (mobileImageSwiperEl && mobileTextSwiperEl) {
+    const mobileTextSwiper = makeFadeSwiper(mobileTextSwiperEl);
+    const mobileTagsSwiper = mobileTagsSwiperEl ? makeFadeSwiper(mobileTagsSwiperEl, false) : null;
+
+    const mobileImageSwiper = new Swiper(mobileImageSwiperEl, {
+      modules: [Keyboard, A11y],
+      direction: "vertical",
+      slidesPerView: 1,
+      speed: animationSpeed,
+      allowTouchMove: true,
+      keyboard: { enabled: true, onlyInViewport: true },
+      a11y: { enabled: true, prevSlideMessage: heroPrevAria, nextSlideMessage: heroNextAria },
+    });
+
+    const prevBtnMobile = document.querySelector<HTMLButtonElement>(".hero-prev-btn-mobile");
+    const nextBtnMobile = document.querySelector<HTMLButtonElement>(".hero-next-btn-mobile");
+
+    const updateMobileButtons = () => {
+      setButtonState(prevBtnMobile, mobileImageSwiper.activeIndex === 0);
+      setButtonState(nextBtnMobile, mobileImageSwiper.activeIndex >= mobileImageSwiper.slides.length - 1);
+    };
+
+    const syncMobileSlide = (i: number) => {
+      currentSlideIndex = i;
+      mobileImageSwiper.slideTo(i);
+      mobileTextSwiper.slideTo(i);
+      mobileTagsSwiper?.slideTo(i);
+      updateMobileButtons();
+      // On mobile breakpoint, heading resize across slides is disabled
+    };
+
+    mobileImageSwiper.on("slideChange", () => syncMobileSlide(mobileImageSwiper.activeIndex));
+    updateMobileButtons();
+
+    if (mobileTrackEl) {
+      const headingEl = document.querySelector<HTMLElement>(".hero-heading-container");
+
+      const updateHeadingOpacity = () => {
+        if (!headingEl || !mobileTrackEl) return;
+        if (window.innerWidth >= 1024) { headingEl.style.opacity = "1"; headingEl.style.pointerEvents = "auto"; return; }
+        const rect = mobileTrackEl.getBoundingClientRect();
+        const trackTop = rect.top + window.scrollY;
+        const pin = Math.max(1, trackTop - 80);
+        const half = pin * 0.5;
+        const scroll = window.scrollY;
+        const opacity = scroll < half ? 1 : scroll >= pin ? 0 : Math.max(0, 1 - (scroll - half) / half);
+        headingEl.style.opacity = String(opacity);
+        headingEl.style.pointerEvents = opacity > 0.1 ? "auto" : "none";
+      };
+
+      const { handleScroll, scrollTo } = makeScrollTracker(
+        mobileTrackEl,
+        () => mobileImageSwiper.slides.length,
+        (i) => { if (i !== mobileImageSwiper.activeIndex) syncMobileSlide(i); },
+        80
+      );
+
+      const onScroll = () => { updateHeadingOpacity(); handleScroll(); };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", updateHeadingOpacity, { passive: true });
+      updateHeadingOpacity();
+
+      prevBtnMobile?.addEventListener("click", () => {
+        if (mobileImageSwiper.activeIndex > 0) { const i = mobileImageSwiper.activeIndex - 1; syncMobileSlide(i); scrollTo(i); }
+      });
+      nextBtnMobile?.addEventListener("click", () => {
+        if (mobileImageSwiper.activeIndex < mobileImageSwiper.slides.length - 1) { const i = mobileImageSwiper.activeIndex + 1; syncMobileSlide(i); scrollTo(i); }
+      });
+    }
+  }
+</script>

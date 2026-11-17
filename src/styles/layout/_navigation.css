@@ -3,7 +3,11 @@
    ========================================================================== */
 
 .site-header {
-  @apply fixed top-0 z-[9999] w-full;
+  @apply fixed top-0 z-[9999] w-full transition-colors duration-200;
+
+  &[class*="--menu-open"] {
+    @apply bg-white/95 backdrop-blur-md;
+  }
 }
 
 .site-header__backdrop {
@@ -16,6 +20,14 @@
 
 .site-header__brand-wrapper {
   @apply w-24 md:w-80;
+}
+
+.site-header__toggle {
+  @apply md:hidden;
+
+  &[class*="--active"] {
+    @apply bg-blue-600 text-white border-blue-600;
+  }
 }
 
 .nav-brand {
@@ -51,9 +63,119 @@
 }
 
 .site-nav__link {
-  @apply text-blue-800 no-underline hover:text-blue-600 transition-colors;
+  @apply font-mono text-sm text-blue-800 no-underline hover:text-blue-600 transition-colors inline-flex items-center;
+
+  &[class*="--disabled"] {
+    @apply text-blue-300 cursor-not-allowed pointer-events-none;
+  }
 }
 
 .site-nav__actions {
   @apply flex gap-6 list-none m-0 p-0;
+}
+
+.site-nav__cta {
+  @apply no-underline;
+}
+
+/* Language Switcher */
+.site-nav__lang-switcher {
+  @apply flex items-center gap-1;
+}
+
+.site-nav__lang {
+  @apply font-mono text-xs text-blue-400 no-underline hover:text-blue-600 transition-colors px-1 py-0.5;
+
+  &[class*="--active"] {
+    @apply text-blue-800 font-semibold;
+  }
+}
+
+.site-nav__lang-separator {
+  @apply text-blue-300 text-xs;
+}
+
+/* ==========================================================================
+   Layout: Mobile Navigation
+   ========================================================================== */
+
+.mobile-nav {
+  @apply md:hidden w-full overflow-hidden transition-all duration-300 ease-in-out border-b border-transparent;
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+
+  &[class*="--open"] {
+    @apply border-blue-200/60 shadow-lg shadow-blue-900/5;
+    max-height: 24rem;
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+  }
+}
+
+.mobile-nav__inner {
+  @apply py-6 flex flex-col gap-6;
+}
+
+.mobile-nav__navigation {
+  @apply flex flex-col gap-6;
+}
+
+.mobile-nav__list {
+  @apply flex flex-col gap-3 list-none m-0 p-0;
+}
+
+.mobile-nav__item {
+  @apply list-none;
+}
+
+.mobile-nav__link {
+  @apply block font-mono text-base font-medium text-blue-800 hover:text-blue-600 transition-colors no-underline py-1 inline-flex items-center;
+
+  &[class*="--disabled"] {
+    @apply text-blue-300 cursor-not-allowed pointer-events-none;
+  }
+}
+
+/* Mobile Language Switcher */
+.mobile-nav__lang-switcher {
+  @apply flex items-center gap-2 py-1;
+}
+
+.mobile-nav__lang {
+  @apply font-mono text-sm text-blue-400 no-underline hover:text-blue-600 transition-colors px-2 py-1;
+
+  &[class*="--active"] {
+    @apply text-blue-800 font-semibold;
+  }
+}
+
+.mobile-nav__lang-separator {
+  @apply text-blue-300 text-sm;
+}
+
+.mobile-nav__actions {
+  @apply pt-4 border-t border-blue-200/50 flex flex-col;
+}
+
+.mobile-nav__cta {
+  @apply w-full text-center no-underline py-2.5;
+}
+
+.mobile-nav__backdrop {
+  @apply fixed inset-0 bg-blue-950/20 backdrop-blur-[2px] -z-10 md:hidden transition-opacity duration-300 pointer-events-none opacity-0;
+
+  &[class*="--open"] {
+    @apply pointer-events-auto opacity-100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .mobile-nav,
+  .mobile-nav__backdrop {
+    transition: none !important;
+  }
 }

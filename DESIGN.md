@@ -16,7 +16,7 @@ src/styles/
 ├── elements/                      # Foundational atoms, standalone HTML tags & micro-controls
 │   ├── _buttons.css               # .btn, .btn--primary, .btn--outline, .btn--small, .btn--disabled
 │   ├── _inputs.css                # .form-group, .input__label, .input__control, .input__control--error
-│   └── _badges.css                # .badge, .badge--tag, .badge--tag-mobile, .badge--wip
+│   └── _badges.css                # .badge, .badge--tag, .badge--tag-mobile, .badge--wip, .badge--coming-soon
 ├── layout/                        # Scaffolding, grid shells, headers & footers
 │   ├── _container.css             # .fluid-container, .site-wrapper
 │   ├── _navigation.css            # .site-header, .site-header__backdrop, .nav-brand, .site-nav
@@ -26,17 +26,44 @@ src/styles/
     └── _projects-slider.css       # .projects-slider, .projects-slider__main, .projects-slider__meta
 ```
 
+### 1.2 i18n & Internationalization
+
+The site uses **Astro 7 native i18n** with **Polish (PL) as the default locale**.
+
+```text
+src/data/
+├── i18n.ts                        # Translation dictionary (PL + EN) + t() helper
+├── heroHeadline.ts                # Locale-aware hero headline dictionary
+└── projects.ts                    # Locale-aware project data
+
+src/pages/
+├── index.astro                    # PL homepage (default, no prefix)
+├── devlog.astro                   # PL devlog (default, no prefix)
+└── en/
+    ├── index.astro                # EN homepage (/en/)
+    └── devlog.astro               # EN devlog (/en/devlog)
+```
+
+**Key conventions:**
+- Default locale is `pl` — URLs are unprefixed (`/`, `/devlog`)
+- English pages are prefixed with `/en/` (`/en/`, `/en/devlog`)
+- All translatable strings live in `src/data/i18n.ts` using the `t(key, locale)` helper
+- Components accept a `locale` prop and use `t()` for all user-facing text
+- The Navigation component dynamically highlights the active language and generates correct alternate URLs
+- `define:vars` is used to inject locale-aware data into client-side scripts
+
 #### Where to Find & Edit Styles:
 | What are you modifying? | File Path | Example BEM Classes |
 | :--- | :--- | :--- |
 | **Buttons & Clickable Controls** | [`src/styles/elements/_buttons.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/elements/_buttons.css) | `.btn`, `.btn--primary`, `.btn--outline`, `.btn--small` |
 | **Form Inputs, Textareas, Labels** | [`src/styles/elements/_inputs.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/elements/_inputs.css) | `.form-group`, `.input__label`, `.input__control`, `.input__control--textarea` |
-| **Badges, Tags, Status Pills** | [`src/styles/elements/_badges.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/elements/_badges.css) | `.badge`, `.badge--tag`, `.badge--wip` |
+| **Badges, Tags, Status Pills** | [`src/styles/elements/_badges.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/elements/_badges.css) | `.badge`, `.badge--tag`, `.badge--wip`, `.badge--coming-soon` |
 | **Page Layout & Outer Gutter** | [`src/styles/layout/_container.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/layout/_container.css) | `.fluid-container`, `.site-wrapper` |
-| **Header, Brand Logo, Nav Links** | [`src/styles/layout/_navigation.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/layout/_navigation.css) | `.site-header`, `.nav-brand`, `.site-nav__link` |
+| **Header, Brand Logo, Nav Links** | [`src/styles/layout/_navigation.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/layout/_navigation.css) | `.site-header`, `.site-header__toggle`, `.nav-brand`, `.site-nav__link`, `.site-nav__link--disabled`, `.site-nav__lang-switcher`, `.site-nav__lang`, `.mobile-nav`, `.mobile-nav__backdrop` |
 | **Footer, Social Links, Marquee** | [`src/styles/layout/_footer.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/layout/_footer.css) | `.site-footer`, `.site-footer__social-link`, `.emblem-track` |
 | **Hero Section & Project Swipers** | [`src/styles/components/_hero.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_hero.css) | `.hero-desktop`, `.hero-mobile`, `.hero-slide`, `.hero-blob` |
 | **Secondary / Projects Slider** | [`src/styles/components/_projects-slider.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_projects-slider.css) | `.projects-slider`, `.projects-slider__title`, `.projects-slider__meta` |
+| **Contact Section & Prose Form** | [`src/styles/components/_contact.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_contact.css) | `.contact`, `.contact__sentence`, `.contact__topic-select`, `.contact__topic-dropdown`, `.contact__field` |
 
 ---
 
@@ -274,10 +301,12 @@ $$\text{radius} = 50\% \times (1 - \text{progress})$$
 ## 4. Motion Design & Accessibility (a11y)
 
 ### 4.1 Kinetic Typography & Layout Fitting
-* **Dynamic Binary Fit**: Headings with class `.fit-target` execute `adjustTextToLines(el, targetLines = 2, minPx = 24, maxPx = 160)`:
-  - Uses binary search to calculate the optimal `--fit-font-size` in pixels that fits the headline exactly within two lines without clipping.
+* **Dynamic Binary Fit & Slide-Based Heading Resize**: Headings with class `.fit-target` dynamically calculate `--fit-font-size`:
+  - On mobile breakpoint (`< 1024px`) and on initial desktop slide (slide 0): `calcTextToLines(el, targetLines = 2, minPx = 24, maxPx = 160)` fits the headline exactly within two lines across the container width. Heading resize across slides is disabled on mobile.
+  - On desktop (`>= 1024px`) for subsequent slides (slide 1+): `calcTextToWhitespace(el)` resizes the text to maximally fill the visually available whitespace on the screen (both horizontal width and vertical clearance above `.hero-desktop__main`), smoothly animated with GSAP.
   - Recalculates on viewport resize via `ResizeObserver` throttled by `requestAnimationFrame`.
 * **GSAP ScrambleText**: Prepared timeline hook using `gsap.timeline()` and `ScrambleTextPlugin` for rotating action verbs and project domains.
+* **Dynamic Hero Headline**: The desktop `<h1>` uses three animated slots (Action, Object, Effect) with GSAP. Every 2 seconds, exactly one slot changes according to an 18-step closed loop. Each slot has a `current` (visible) and `incoming` (absolute, hidden) element. GSAP animates `opacity` and `y` (10px) on the incoming slot, then swaps the current text. Respects `prefers-reduced-motion: reduce` by skipping animations.
 
 ### 4.2 Reduced Motion Support
 The site respects user operating system preferences for reduced motion (`prefers-reduced-motion: reduce`):
@@ -309,6 +338,7 @@ The site respects user operating system preferences for reduced motion (`prefers
 | **MainLayout** | [`src/layouts/MainLayout.astro`](file:///Users/wez/Projects/sultanowski.com/src/layouts/MainLayout.astro) | [`src/styles/layout/_container.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/layout/_container.css) |
 | **Navigation** | [`src/components/Navigation.astro`](file:///Users/wez/Projects/sultanowski.com/src/components/Navigation.astro) | [`src/styles/layout/_navigation.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/layout/_navigation.css) |
 | **Hero (Index)** | [`src/pages/index.astro`](file:///Users/wez/Projects/sultanowski.com/src/pages/index.astro) | [`src/styles/components/_hero.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_hero.css) |
+| **Hero Headline (Dynamic)** | [`src/data/heroHeadline.ts`](file:///Users/wez/Projects/sultanowski.com/src/data/heroHeadline.ts) | [`src/styles/components/_hero.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_hero.css) (`.hero-headline__word`, `.hero-headline__slot`) |
 | **Footer** | [`src/components/Footer.astro`](file:///Users/wez/Projects/sultanowski.com/src/components/Footer.astro) | [`src/styles/layout/_footer.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/layout/_footer.css) |
 | **ContactForm** | [`src/components/ContactForm.astro`](file:///Users/wez/Projects/sultanowski.com/src/components/ContactForm.astro) | [`src/styles/components/_contact.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_contact.css) |
 | **ProjectsSlider** | [`src/components/ProjectsSlider.astro`](file:///Users/wez/Projects/sultanowski.com/src/components/ProjectsSlider.astro) | [`src/styles/components/_projects-slider.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_projects-slider.css) |
