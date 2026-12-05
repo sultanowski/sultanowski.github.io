@@ -7,9 +7,9 @@
 @theme inline {
   --bg-color: #f7f9ff;
 
-  --font-inter: "Inter";
-  --font-intertight: "Inter Tight";
-  --font-mono: "JetBrains Mono";
+  --font-inter: "Inter Variable";
+  --font-intertight: "Inter Tight Variable";
+  --font-mono: "JetBrains Mono Variable";
   --font-color: #0044ff;
 
   --animate-marquee: marquee 60s ease-in-out infinite;

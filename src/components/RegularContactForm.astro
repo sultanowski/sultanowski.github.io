@@ -205,6 +205,8 @@ const labels = {
                     placeholder={labels.phonePrefixSearchPlaceholder}
                     aria-label={labels.phonePrefixSearchAria}
                     autocomplete="off"
+                    role="combobox"
+                    aria-autocomplete="list"
                     aria-controls="cf-phone-prefix-options"
                   />
                   <div id="cf-phone-prefix-options" class="contact__regular-phone-prefix-options" role="listbox" aria-label={labels.phonePrefixAria}>
@@ -259,6 +261,8 @@ const labels = {
                   placeholder={labels.topicSearchPlaceholder}
                   aria-label={labels.topicSearchAria}
                   autocomplete="off"
+                  role="combobox"
+                  aria-autocomplete="list"
                   aria-haspopup="listbox"
                   aria-expanded="false"
                   aria-controls="cf-topic-options"
@@ -363,8 +367,6 @@ const labels = {
         <a
           class="btn btn--outline contact__booking-link"
           href="tel:+48792300594"
-          target="_blank"
-          rel="noopener noreferrer"
         >
           Zadzwoń do mnie
           <Voicemail />

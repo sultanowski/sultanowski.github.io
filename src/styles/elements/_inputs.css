@@ -10,7 +10,7 @@
   left: 0.875rem;
   transform: translateY(-50%);
   transition: top 160ms ease, transform 160ms ease, font-size 160ms ease, color 160ms ease;
-  @apply font-mono text-sm uppercase text-blue-800/60 tracking-wider bg-white px-1 pointer-events-none;
+  @apply font-mono text-sm uppercase text-blue-800 tracking-wider bg-white px-1 pointer-events-none;
 
   &[class*="--static"] {
     position: static;
@@ -110,7 +110,7 @@
 }
 
 .input__helper {
-  @apply font-mono text-base text-blue-800/70;
+  @apply font-mono text-base text-blue-800;
 
   &[class*="--error"] {
     @apply text-red-600;

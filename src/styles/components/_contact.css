@@ -16,7 +16,7 @@
 }
 
 .contact__summary {
-  @apply max-w-2xl text-base md:text-lg leading-relaxed text-blue-800/80;
+  @apply max-w-2xl text-base md:text-lg leading-relaxed text-blue-800;
 }
 
 .contact__sentence {
@@ -185,7 +185,7 @@
 }
 
 .contact__topic-popover-label {
-  @apply font-mono text-base uppercase tracking-wider text-blue-800/60;
+  @apply font-mono text-base uppercase tracking-wider text-blue-800;
 }
 
 .contact__service-group {
@@ -206,7 +206,7 @@
 }
 
 .contact__topic-no-results {
-  @apply m-0 font-mono text-base text-blue-800/60;
+  @apply m-0 font-mono text-base text-blue-800;
 
   &[hidden] {
     @apply hidden;
@@ -245,7 +245,7 @@
 }
 
 .contact__hint {
-  @apply font-mono text-base text-blue-800/50;
+  @apply font-mono text-base text-blue-800;
 }
 
 .contact__status {
@@ -329,7 +329,7 @@
 }
 
 .contact__regular-channel-tab {
-  @apply flex-1 min-h-[40px] border-0 px-2 bg-transparent text-blue-800/60 font-mono font-medium text-sm whitespace-nowrap text-center cursor-pointer transition-colors flex items-center justify-center;
+  @apply flex-1 min-h-[40px] border-0 px-2 bg-transparent text-blue-800 font-mono font-medium text-sm whitespace-nowrap text-center cursor-pointer transition-colors flex items-center justify-center;
 }
 
 .contact__regular-channel-radio:checked + .contact__regular-channel-tab {
@@ -395,7 +395,7 @@
   @apply w-full min-h-[40px] px-3 bg-white border border-blue-200/80 text-sm text-blue-800 font-inter outline-none;
 
   &::placeholder {
-    @apply text-blue-800/50;
+    @apply text-blue-800/80;
   }
 
   &:focus-visible {
@@ -550,7 +550,7 @@
   @apply outline-none;
 
   &::placeholder {
-    @apply text-blue-800/50;
+    @apply text-blue-800/80;
   }
 }
 
@@ -559,7 +559,7 @@
 }
 
 .contact__regular-topic-no-results {
-  @apply m-0 font-mono text-base text-blue-800/60;
+  @apply m-0 font-mono text-base text-blue-800;
 
   &[hidden] {
     @apply hidden;
@@ -660,7 +660,7 @@
 }
 
 .contact__booking-description {
-  @apply text-base leading-relaxed text-blue-800/80;
+  @apply text-base leading-relaxed text-blue-800;
 }
 
 .contact__booking-link {

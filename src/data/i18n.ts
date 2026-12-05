@@ -13,6 +13,7 @@ const i18n: Record<Locale, Record<string, string>> = {
     "nav.devlog.aria": "Wkrótce dostępne",
     "nav.aria.main": "Główna nawigacja",
     "nav.aria.mobile": "Nawigacja mobilna",
+    "nav.brand.aria": "Strona główna Dariusza Sułtanowskiego",
     "nav.menu": "Menu",
 
     // Hero headline
@@ -158,6 +159,7 @@ const i18n: Record<Locale, Record<string, string>> = {
     "nav.devlog.aria": "Coming soon",
     "nav.aria.main": "Main navigation",
     "nav.aria.mobile": "Mobile navigation",
+    "nav.brand.aria": "Dariusz Sułtanowski homepage",
     "nav.menu": "Menu",
 
     // Hero headline

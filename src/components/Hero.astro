@@ -94,9 +94,19 @@ const scrollTrackHeight = `height: calc(100vh + ${(projects.length - 1) * 80}vh)
         <div class="hero-desktop__preview">
           <div class="swiper hero-image-swiper" role="region" aria-roledescription="carousel" aria-label={heroImagesAria}>
             <div class="swiper-wrapper">
-              {projects.map((project) => (
+              {projects.map((project, index) => (
                 <div class="swiper-slide hero-image-slide">
-                  <Image src={project.img} alt={`${heroPreview} ${project.title}`} class="hero-image-slide__img" loading="lazy" />
+                  <Image
+                    src={project.img}
+                    alt={`${heroPreview} ${project.title}`}
+                    class="hero-image-slide__img"
+                    format="webp"
+                    widths={[640, 960, 1280]}
+                    sizes="(min-width: 1024px) 40rem, 100vw"
+                    loading={index === 0 ? "eager" : "lazy"}
+                    fetchpriority={index === 0 ? "high" : "auto"}
+                    decoding="async"
+                  />
                 </div>
               ))}
             </div>
@@ -136,7 +146,16 @@ const scrollTrackHeight = `height: calc(100vh + ${(projects.length - 1) * 80}vh)
               <div class="swiper-wrapper">
                 {projects.map((project) => (
                   <div class="swiper-slide hero-mobile-image-slide">
-                    <Image src={project.img} alt={`${heroPreview} ${project.title}`} class="hero-mobile-image-slide__img" loading="lazy" />
+                    <Image
+                      src={project.img}
+                      alt={`${heroPreview} ${project.title}`}
+                      class="hero-mobile-image-slide__img"
+                      format="webp"
+                      widths={[480, 768, 1024]}
+                      sizes="(max-width: 1023px) calc(100vw - 2rem), 40rem"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                 ))}
               </div>

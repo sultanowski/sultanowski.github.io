@@ -27,7 +27,7 @@ const cookieSettingsLabel = t("footer.cookieSettings", locale);
   <div class="fluid-container site-footer__container">
     <div class="site-footer__main">
       <div class="site-footer__identity">
-        <a href={locale === "en" ? "/en/" : "/"} class="site-footer__brand">
+        <a href={locale === "en" ? "/en/" : "/"} class="site-footer__brand" aria-label={`${siteTitle} — ${locale === "en" ? "homepage" : "strona główna"}`}>
           <LogoEmblem width={48} height={48} />
           <div class="site-footer__brand-details">
             <span class="site-footer__brand-title">{siteTitle}</span>
@@ -35,13 +35,13 @@ const cookieSettingsLabel = t("footer.cookieSettings", locale);
           </div>
         </a>
         <div class="site-footer__contacts">
-          <span class="site-footer__contact-item">t: <a href={`tel:${site.person.telephone.replace(/[^+0-9]/g, '')}`} class="site-footer__contact-link" aria-label={`${callAria} (${site.person.telephone})`}>{site.person.telephone}</a></span>
-          <span class="site-footer__contact-item">e: <a href={`mailto:${site.person.email}`} class="site-footer__contact-link" aria-label={`${emailAria} (${site.person.email})`}>{site.person.email}</a></span>
+          <span class="site-footer__contact-item">t: <a href={`tel:${site.person.telephone.replace(/[^+0-9]/g, '')}`} class="site-footer__contact-link" aria-label={`${site.person.telephone} — ${callAria}`}>{site.person.telephone}</a></span>
+          <span class="site-footer__contact-item">e: <a href={`mailto:${site.person.email}`} class="site-footer__contact-link" aria-label={`${site.person.email} — ${emailAria}`}>{site.person.email}</a></span>
         </div>
         <div class="site-footer__social">
           { 
             social.map((media) => (
-              <a href={media.url} target="_blank" class="site-footer__social-link" aria-label={media.label}>{media.shortLabel}</a>
+              <a href={media.url} target="_blank" class="site-footer__social-link" aria-label={`${media.shortLabel} ${media.label}`}>{media.shortLabel}</a>
             ))
           }
         </div>

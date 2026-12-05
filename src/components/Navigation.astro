@@ -28,6 +28,7 @@ const navAriaMain = t("nav.aria.main", locale);
 const navAriaMobile = t("nav.aria.mobile", locale);
 const menuLabel = t("nav.menu", locale);
 const siteSubtitle = t("site.subtitle", locale);
+const brandAria = t("nav.brand.aria", locale);
 
 const locales: { code: Locale; label: string }[] = [
   { code: "pl", label: "PL" },
@@ -39,7 +40,7 @@ const locales: { code: Locale; label: string }[] = [
   <div class="site-header__backdrop" />
   <div class="fluid-container site-header__inner">
     <div class="site-header__brand-wrapper">
-      <a href="/" class="nav-brand">
+      <a href="/" class="nav-brand" aria-label={`Dariusz Sułtanowski — ${brandAria}`}>
         <LogoEmblem class="nav-brand__emblem" width={40} height={40} />
         <div class="nav-brand__details">
           <span class="nav-brand__title">Dariusz Sułtanowski</span>
@@ -66,7 +67,7 @@ const locales: { code: Locale; label: string }[] = [
               <a
                 href={getLocaleUrl(loc.code)}
                 class={`site-nav__lang${loc.code === locale ? " site-nav__lang--active" : ""}`}
-                aria-label={loc.code === "pl" ? "Polski" : "English"}
+                aria-label={`${loc.label} — ${loc.code === "pl" ? "Polski" : "English"}`}
                 hreflang={loc.code}
               >
                 {loc.label}
@@ -113,7 +114,7 @@ const locales: { code: Locale; label: string }[] = [
                   <a
                     href={getLocaleUrl(loc.code)}
                     class={`mobile-nav__lang${loc.code === locale ? " mobile-nav__lang--active" : ""}`}
-                    aria-label={loc.code === "pl" ? "Polski" : "English"}
+                    aria-label={`${loc.label} — ${loc.code === "pl" ? "Polski" : "English"}`}
                     hreflang={loc.code}
                   >
                     {loc.label}
