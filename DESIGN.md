@@ -24,7 +24,9 @@ src/styles/
 └── components/                    # High-level feature sections & interactive components
     ├── _hero.css                  # .hero-desktop, .hero-mobile, .hero__heading, .hero-slide, .hero-blob
     ├── _projects-slider.css       # .projects-slider, .projects-slider__main, .projects-slider__meta
-    └── _legal-page.css            # .legal-page, .legal-page__section, .legal-page__notice
+    ├── _contact.css               # .contact, .contact__regular-grid, .contact__regular-topic-pill, .contact__booking
+    ├── _legal-page.css            # .legal-page, .legal-page__section, .legal-page__summary
+    └── _status-page.css           # .status-page, .status-page__code, .status-page__action
 ```
 
 ### 1.2 i18n & Internationalization
@@ -61,15 +63,16 @@ src/pages/
 | What are you modifying? | File Path | Example BEM Classes |
 | :--- | :--- | :--- |
 | **Buttons & Clickable Controls** | [`src/styles/elements/_buttons.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/elements/_buttons.css) | `.btn`, `.btn--primary`, `.btn--outline`, `.btn--small` |
-| **Form Inputs, Textareas, Labels** | [`src/styles/elements/_inputs.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/elements/_inputs.css) | `.form-group`, `.input__label`, `.input__control`, `.input__control--textarea` |
+| **Form Inputs, Textareas, Labels** | [`src/styles/elements/_inputs.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/elements/_inputs.css) | `.form-group`, `.input__label`, `.input__label--static`, `.input__control`, `.input__control--textarea` (Material-style floating labels) |
 | **Badges, Tags, Status Pills** | [`src/styles/elements/_badges.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/elements/_badges.css) | `.badge`, `.badge--tag`, `.badge--wip`, `.badge--coming-soon` |
 | **Page Layout & Outer Gutter** | [`src/styles/layout/_container.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/layout/_container.css) | `.fluid-container`, `.site-wrapper` |
 | **Header, Brand Logo, Nav Links** | [`src/styles/layout/_navigation.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/layout/_navigation.css) | `.site-header`, `.site-header__toggle`, `.nav-brand`, `.site-nav__link`, `.site-nav__link--disabled`, `.site-nav__lang-switcher`, `.site-nav__lang`, `.mobile-nav`, `.mobile-nav__backdrop` |
 | **Footer, Social Links, Marquee** | [`src/styles/layout/_footer.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/layout/_footer.css) | `.site-footer`, `.site-footer__social-link`, `.emblem-track` |
 | **Hero Section & Project Swipers** | [`src/styles/components/_hero.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_hero.css) | `.hero-desktop`, `.hero-mobile`, `.hero-slide`, `.hero-blob` |
 | **Secondary / Projects Slider** | [`src/styles/components/_projects-slider.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_projects-slider.css) | `.projects-slider`, `.projects-slider__title`, `.projects-slider__meta` |
-| **Contact Section & Prose Form** | [`src/styles/components/_contact.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_contact.css) | `.contact`, `.contact__sentence`, `.contact__topic-select`, `.contact__topic-dropdown`, `.contact__field` |
-| **Legal Documents** | [`src/styles/components/_legal-page.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_legal-page.css) | `.legal-page`, `.legal-page__section`, `.legal-page__notice` |
+| **Contact Section & Regular Form** | [`src/styles/components/_contact.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_contact.css) | `.contact`, `.contact__regular-grid`, `.contact__regular-form`, `.contact__regular-topic-control`, `.contact__regular-topic-input`, `.contact__regular-topic-search`, `.contact__regular-topic-popover`, `.contact__regular-topic-pill`, `.contact__regular-topic-option`, `.contact__regular-topic-no-results`, `.contact__booking`, `.contact__booking-link` |
+| **Legal Documents** | [`src/styles/components/_legal-page.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_legal-page.css) | `.legal-page`, `.legal-page__section`, `.legal-page__summary` |
+| **Status Pages** | [`src/styles/components/_status-page.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_status-page.css) | `.status-page`, `.status-page__code`, `.status-page__action` |
 
 ---
 
@@ -157,18 +160,18 @@ Append the new partial under `/* 3. Components */`:
 
   <form class="contact__form" method="POST">
     <div class="form-group">
+      <input id="name" name="name" type="text" class="input__control" placeholder=" " required />
       <label for="name" class="input__label">Imię i nazwisko</label>
-      <input id="name" name="name" type="text" class="input__control" placeholder="Jan Kowalski" required />
     </div>
 
     <div class="form-group">
+      <input id="email" name="email" type="email" class="input__control" placeholder=" " required />
       <label for="email" class="input__label">Adres e-mail</label>
-      <input id="email" name="email" type="email" class="input__control" placeholder="jan@example.com" required />
     </div>
 
     <div class="form-group">
+      <textarea id="message" name="message" class="input__control input__control--textarea" placeholder=" "></textarea>
       <label for="message" class="input__label">Wiadomość</label>
-      <textarea id="message" name="message" class="input__control input__control--textarea" placeholder="Opisz swój projekt..."></textarea>
     </div>
 
     <div class="contact__actions">
@@ -347,4 +350,5 @@ The site respects user operating system preferences for reduced motion (`prefers
 | **Hero Headline (Dynamic)** | [`src/data/heroHeadline.ts`](file:///Users/wez/Projects/sultanowski.com/src/data/heroHeadline.ts) | [`src/styles/components/_hero.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_hero.css) (`.hero-headline__word`, `.hero-headline__slot`) |
 | **Footer** | [`src/components/Footer.astro`](file:///Users/wez/Projects/sultanowski.com/src/components/Footer.astro) | [`src/styles/layout/_footer.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/layout/_footer.css) |
 | **ContactForm** | [`src/components/ContactForm.astro`](file:///Users/wez/Projects/sultanowski.com/src/components/ContactForm.astro) | [`src/styles/components/_contact.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_contact.css) |
+| **RegularContactForm** | [`src/components/RegularContactForm.astro`](file:///Users/wez/Projects/sultanowski.com/src/components/RegularContactForm.astro) | [`src/styles/elements/_inputs.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/elements/_inputs.css), [`src/styles/components/_contact.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_contact.css) |
 | **ProjectsSlider** | [`src/components/ProjectsSlider.astro`](file:///Users/wez/Projects/sultanowski.com/src/components/ProjectsSlider.astro) | [`src/styles/components/_projects-slider.css`](file:///Users/wez/Projects/sultanowski.com/src/styles/components/_projects-slider.css) |

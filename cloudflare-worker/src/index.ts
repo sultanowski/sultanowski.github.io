@@ -36,7 +36,7 @@ export default {
 
     try {
       const body = await request.json() as Record<string, any>;
-      const { name, company, service, channel, email, phone } = body;
+      const { name, company, service, topic, channel, email, phone, message } = body;
 
       const contactValue = channel === "phone" ? phone : email;
 
@@ -69,6 +69,8 @@ export default {
             SERVICE: String(service || "Inne"),
             CHANNEL: channel === "phone" ? "telefon" : "e-mail",
             CONTACT: String(contactValue || ""),
+            TOPIC: String(topic || service || "Inne"),
+            MESSAGE: String(message || "Brak"),
           },
         },
       });

@@ -1,0 +1,22 @@
+---
+import { t, type Locale } from "../data/i18n";
+
+interface Props {
+  locale?: Locale;
+  code: "404";
+}
+
+const { locale = "pl", code } = Astro.props;
+---
+
+<section class="status-page" aria-labelledby="status-title">
+  <div class="status-page__content">
+    <p class="status-page__eyebrow">{t(`status.${code}.eyebrow`, locale)}</p>
+    <div class="status-page__code" aria-hidden="true">{code}</div>
+    <h1 class="status-page__title" id="status-title">{t(`status.${code}.title`, locale)}</h1>
+    <p class="status-page__description">{t(`status.${code}.description`, locale)}</p>
+    <a class="btn btn--primary status-page__action" href={locale === "en" ? "/en/" : "/"}>
+      {t(`status.${code}.home`, locale)}
+    </a>
+  </div>
+</section>

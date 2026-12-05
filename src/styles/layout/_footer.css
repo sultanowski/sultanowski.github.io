@@ -1,6 +1,3 @@
-/* ==========================================================================
-   Layout: Footer & Marquee
-   ========================================================================== */
 
 .site-footer {
   @apply bg-white;
@@ -27,11 +24,11 @@
 }
 
 .site-footer__brand-title {
-  @apply text-lg font-semibold;
+  @apply text-base font-semibold;
 }
 
 .site-footer__brand-subtitle {
-  @apply text-sm;
+  @apply text-base;
 }
 
 .site-footer__contacts {
@@ -59,11 +56,11 @@
 }
 
 .site-footer__legal-heading {
-  @apply font-mono text-xs uppercase tracking-wider mb-1;
+  @apply font-mono text-base uppercase tracking-wider mb-1;
 }
 
 .site-footer__legal-link {
-  @apply text-sm underline underline-offset-2 hover:text-blue-600 transition-colors;
+  @apply text-base underline underline-offset-2 hover:text-blue-600 transition-colors;
 }
 
 .site-footer__bottom {
@@ -75,11 +72,11 @@
 }
 
 .site-footer__copyright {
-  @apply text-sm text-blue-800;
+  @apply text-base text-blue-800;
 }
 
 .site-footer__marquee-wrapper {
-  @apply w-screen overflow-hidden fl-max-h-12/40;
+  @apply w-screen max-w-full overflow-hidden fl-max-h-12/40;
 }
 
 .emblem-track {

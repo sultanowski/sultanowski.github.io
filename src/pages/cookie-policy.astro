@@ -1,0 +1,24 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { Content, frontmatter as legal } from "../content/legal/cookie-policy.pl.md";
+---
+
+<MainLayout
+  locale="pl"
+  title="Polityka cookie — Dariusz Sułtanowski"
+  description="Informacje o plikach cookie, zgodach i Google Tag Manager w serwisie sultanowski.com."
+  canonicalPath="/cookie-policy"
+  schema="legal"
+  breadcrumb={[{ name: "Strona główna", url: "/" }, { name: "Polityka cookie", url: "/cookie-policy" }]}
+>
+  <article class="fluid-container legal-page" aria-labelledby="legal-title">
+    <header class="legal-page__header">
+      <h1 class="legal-page__title" id="legal-title">{legal.title}</h1>
+      <p class="legal-page__summary">{legal.summary}</p>
+    </header>
+
+    <div class="legal-page__content">
+      <Content />
+    </div>
+  </article>
+</MainLayout>

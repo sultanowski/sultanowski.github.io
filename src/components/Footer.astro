@@ -1,6 +1,7 @@
 ---
 import LogoEmblem from '../assets/logo-emblem.svg';
 import { t, type Locale } from '../data/i18n';
+import { site } from '../data/site';
 
 interface Props {
   locale?: Locale;
@@ -8,13 +9,8 @@ interface Props {
 
 const { locale = "pl" } = Astro.props;
 
-const social = [
-  { label: "Facebook", shortLabel: "FB", url: "https://www.facebook.com/people/Dariusz-Su%C5%82tanowski-Design-Development/61574584755116/" },
-  { label: "Instagram", shortLabel: "IG", url: "https://www.instagram.com/sultanowski_com" },
-  { label: "LinkedIn", shortLabel: "LI", url: "https://www.linkedin.com/in/sultanowski" },
-  { label: "Behance", shortLabel: "BE", url: "https://www.behance.net/sultanowski" },
-  { label: "GitHub", shortLabel: "GH", url: "https://www.github.com/sultanowski" },
-];
+const social = site.socialProfiles;
+const localePrefix = locale === "en" ? "/en" : "";
 
 const siteTitle = t("site.title", locale);
 const siteSubtitle = t("site.subtitle", locale);
@@ -23,13 +19,15 @@ const emailAria = t("footer.email.aria", locale);
 const legalHeading = t("footer.legal.heading", locale);
 const privacyLink = t("footer.privacy", locale);
 const termsLink = t("footer.terms", locale);
+const cookiePolicyLink = t("footer.cookiePolicy", locale);
+const cookieSettingsLabel = t("footer.cookieSettings", locale);
 ---
 
 <footer class="site-footer">
   <div class="fluid-container site-footer__container">
     <div class="site-footer__main">
       <div class="site-footer__identity">
-        <a href="/" class="site-footer__brand">
+        <a href={locale === "en" ? "/en/" : "/"} class="site-footer__brand">
           <LogoEmblem width={48} height={48} />
           <div class="site-footer__brand-details">
             <span class="site-footer__brand-title">{siteTitle}</span>
@@ -37,8 +35,8 @@ const termsLink = t("footer.terms", locale);
           </div>
         </a>
         <div class="site-footer__contacts">
-          <span class="site-footer__contact-item">t: <a href="tel:+48792300594" class="site-footer__contact-link" aria-label={`${callAria} (+48 792 300 594)`}>+48 792 300 594</a></span>
-          <span class="site-footer__contact-item">e: <a href="mailto:d@sultanowski.com" class="site-footer__contact-link" aria-label={`${emailAria} (d@sultanowski.com)`}>d@sultanowski.com</a></span>
+          <span class="site-footer__contact-item">t: <a href={`tel:${site.person.telephone.replace(/[^+0-9]/g, '')}`} class="site-footer__contact-link" aria-label={`${callAria} (${site.person.telephone})`}>{site.person.telephone}</a></span>
+          <span class="site-footer__contact-item">e: <a href={`mailto:${site.person.email}`} class="site-footer__contact-link" aria-label={`${emailAria} (${site.person.email})`}>{site.person.email}</a></span>
         </div>
         <div class="site-footer__social">
           { 
@@ -50,8 +48,11 @@ const termsLink = t("footer.terms", locale);
       </div>
       <nav class="site-footer__legal" aria-label={legalHeading}>
         <h2 class="site-footer__legal-heading">{legalHeading}</h2>
-        <a href="/privacy-policy" class="site-footer__legal-link">{privacyLink}</a>
-        <a href="/terms-of-service" class="site-footer__legal-link">{termsLink}</a>
+        <a href={`${localePrefix}/privacy-policy`} class="site-footer__legal-link">{privacyLink}</a>
+        <a href={`${localePrefix}/terms-of-service`} class="site-footer__legal-link">{termsLink}</a>
+        <a href={`${localePrefix}/cookie-policy`} class="site-footer__legal-link">{cookiePolicyLink}</a>
+        <button type="button" class="site-footer__legal-link" data-cookie-settings>{cookieSettingsLabel}</button>
+        <a href="/llms.txt" class="site-footer__legal-link">llms.txt</a>
       </nav>
     </div>
     <div class="site-footer__bottom">
@@ -72,3 +73,11 @@ const termsLink = t("footer.terms", locale);
     </div>
   </div>
 </footer>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-cookie-settings]").forEach((button) => {
+    button.addEventListener("click", () => {
+      window.CookieConsent?.openManager();
+    });
+  });
+</script>

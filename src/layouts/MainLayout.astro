@@ -2,22 +2,173 @@
 import '../styles/global.css';
 import Navigation from "../components/Navigation.astro";
 import Footer from "../components/Footer.astro";
+import CookieBanner from "../components/CookieBanner.astro";
+import CookieManager from "../components/CookieManager.astro";
 import { t, type Locale } from "../data/i18n";
+import { site } from "../data/site";
+import { getProjects } from "../data/projects";
+
+const gtmId = (import.meta.env.PUBLIC_GTM_ID as string | undefined)?.trim() || null;
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
 
 interface Props {
   locale?: Locale;
   title?: string;
   description?: string;
+  canonicalPath?: string;
+  image?: string;
+  type?: "website" | "profile" | "article";
+  schema?: "homepage" | "legal" | "page";
+  breadcrumb?: BreadcrumbItem[];
   noindex?: boolean;
   showChrome?: boolean;
 }
 
-const { locale = "pl", title, description, noindex = false, showChrome = true } = Astro.props;
+const {
+  locale = "pl",
+  title,
+  description,
+  canonicalPath,
+  image = "/og-default.png",
+  type = "website",
+  schema,
+  breadcrumb = [],
+  noindex = false,
+  showChrome = true,
+} = Astro.props;
+
 const pageTitle = title ?? t("site.title", locale);
-const pageDescription = description ?? t("site.description", locale);
+const pageDescription = description ?? site.description[locale];
+const requestPath = canonicalPath ?? Astro.url.pathname;
+const normalizedPath = requestPath === "/"
+  ? "/"
+  : requestPath.replace(/\/+$/, "") || "/";
+const localePath = locale === "en"
+  ? (normalizedPath === "/en" ? "/en/" : normalizedPath)
+  : normalizedPath;
+const canonicalPathWithSlash = noindex
+  ? localePath
+  : localePath === "/" || localePath.endsWith("/")
+    ? localePath
+    : `${localePath}/`;
+const canonicalUrl = `${site.origin}${canonicalPathWithSlash === "/" ? "/" : canonicalPathWithSlash}`;
+
+const englishUrl = canonicalPathWithSlash === "/"
+  ? `${site.origin}/en/`
+  : canonicalPathWithSlash.startsWith("/en/")
+    ? canonicalUrl
+    : `${site.origin}/en${canonicalPathWithSlash}`;
+const polishUrl = canonicalPathWithSlash === "/en/"
+  ? `${site.origin}/`
+  : canonicalPathWithSlash.startsWith("/en/")
+    ? `${site.origin}${canonicalPathWithSlash.replace(/^\/en/, "") || "/"}`
+    : canonicalUrl;
+
+const socialImage = image.startsWith("http") ? image : `${site.origin}${image.startsWith("/") ? image : `/${image}`}`;
+const personId = `${site.origin}/#person`;
+const websiteId = `${site.origin}/#website`;
+const webPageId = `${canonicalUrl}#webpage`;
+
+const person = {
+  "@type": "Person",
+  "@id": personId,
+  name: site.person.name,
+  givenName: site.person.givenName,
+  familyName: site.person.familyName,
+  jobTitle: site.person.jobTitle,
+  url: site.origin,
+  email: `mailto:${site.person.email}`,
+  telephone: site.person.telephone,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.person.address.streetAddress,
+    postalCode: site.person.address.postalCode,
+    addressLocality: site.person.address.addressLocality,
+    addressCountry: site.person.address.addressCountry,
+  },
+  sameAs: site.socialProfiles.map((profile) => profile.url),
+};
+
+const website = {
+  "@type": "WebSite",
+  "@id": websiteId,
+  url: site.origin,
+  name: locale === "pl" ? "Dariusz Sułtanowski — projektowanie i development" : "Dariusz Sułtanowski — Design and Development",
+  description: pageDescription,
+  inLanguage: locale === "pl" ? "pl-PL" : "en",
+  publisher: { "@id": personId },
+  author: { "@id": personId },
+};
+
+const graph: Record<string, unknown>[] = [];
+
+if (schema === "homepage") {
+  const projects = getProjects(locale);
+  graph.push(
+    person,
+    website,
+    {
+      "@type": ["WebPage", "ProfilePage"],
+      "@id": webPageId,
+      url: canonicalUrl,
+      name: pageTitle,
+      description: pageDescription,
+      inLanguage: locale === "pl" ? "pl-PL" : "en",
+      isPartOf: { "@id": websiteId },
+      mainEntity: { "@id": personId },
+      about: { "@id": personId },
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${canonicalUrl}#projects`,
+      name: locale === "pl" ? "Wybrane projekty" : "Selected projects",
+      numberOfItems: projects.length,
+      itemListElement: projects.map((project, index) => ({
+        "@type": "CreativeWork",
+        position: index + 1,
+        name: project.title,
+        description: project.description,
+        keywords: project.tags,
+        url: project.url,
+      })),
+    },
+  );
+} else if (schema === "legal" || schema === "page") {
+  graph.push(
+    person,
+    website,
+    {
+      "@type": "WebPage",
+      "@id": webPageId,
+      url: canonicalUrl,
+      name: pageTitle,
+      description: pageDescription,
+      inLanguage: locale === "pl" ? "pl-PL" : "en",
+      isPartOf: { "@id": websiteId },
+      about: { "@id": personId },
+    },
+  );
+
+  if (breadcrumb.length > 0) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      itemListElement: breadcrumb.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        item: item.url.startsWith("http") ? item.url : `${site.origin}${item.url}`,
+      })),
+    });
+  }
+}
 ---
 
-<html lang={locale}>
+<html lang={locale === "pl" ? "pl" : "en"}>
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -25,19 +176,75 @@ const pageDescription = description ?? t("site.description", locale);
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={pageDescription} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="alternate" hreflang="pl" href={polishUrl} />}
+    {!noindex && <link rel="alternate" hreflang="en" href={englishUrl} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={polishUrl} />}
+    <meta property="og:locale" content={locale === "pl" ? "pl_PL" : "en_US"} />
+    {locale === "pl" && <meta property="og:locale:alternate" content="en_US" />}
+    {locale === "en" && <meta property="og:locale:alternate" content="pl_PL" />}
+    <meta property="og:type" content={type === "profile" ? "profile" : type === "article" ? "article" : "website"} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={socialImage} />
     <title>{pageTitle}</title>
+    {graph.length > 0 && <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph })} />}
+    <script is:inline define:vars={{ gtmId }}>
+      (() => {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function (...args) {
+          window.dataLayer.push(args);
+        };
+
+        window.gtag("consent", "default", {
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+          analytics_storage: "denied",
+          functionality_storage: "denied",
+          personalization_storage: "denied",
+          security_storage: "granted",
+        });
+
+        if (gtmId) {
+          window.dataLayer.push({
+            "gtm.start": new Date().getTime(),
+            event: "gtm.js",
+          });
+
+          const gtmScript = document.createElement("script");
+          gtmScript.async = true;
+          gtmScript.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`;
+          document.head.appendChild(gtmScript);
+        }
+      })();
+    </script>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,600;0,14..32,700;1,14..32,400;1,14..32,600;1,14..32,700&family=Inter+Tight:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
 	</head>
 	<body>
+    <a class="skip-link" href="#main-content">
+      {locale === "pl" ? "Przejdź do treści" : "Skip to content"}
+    </a>
     <div class="site-wrapper">
       {showChrome && <Navigation locale={locale} />}
-      <main>
+      <main id="main-content" tabindex="-1">
         <slot />
       </main>
       {showChrome && <Footer locale={locale} />}
     </div>
+    <CookieBanner locale={locale} />
+    <CookieManager locale={locale} />
+    <script>
+      import "../scripts/cookie-consent";
+    </script>
 	</body>
 </html>

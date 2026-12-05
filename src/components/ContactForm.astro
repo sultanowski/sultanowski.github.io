@@ -92,45 +92,47 @@ const errorMsg = t("contact.error", locale);
 
         <span class="contact__word">{sentence1Interested}</span>
 
-        <!-- Topic selector — click to reveal pill buttons -->
+        <!-- Topic selector — selected tags/search and regular dropdown options -->
         <span class="contact__topic-select" id="cf-topic-select">
-          <button
-            type="button"
-            id="cf-topic-trigger"
-            class="contact__topic-trigger"
-            data-placeholder="true"
-            aria-haspopup="listbox"
-            aria-expanded="false"
-            aria-controls="cf-topic-popover"
-            aria-label={topicAria}
-          >
-            <span class="contact__topic-shuffler" id="cf-topic-shuffler" aria-hidden="false">
-              {topics.map((tp, idx) => (
-                <span
-                  class={`contact__topic-shuffler-item ${idx === 0 ? "contact__topic-shuffler-item--active" : ""}`}
-                  data-index={idx}
-                >
-                  {tp.label}
-                </span>
-              ))}
-            </span>
-            <span class="contact__topic-selected" id="cf-topic-selected" hidden></span>
-            <svg
-              class="contact__topic-chevron"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-              aria-hidden="true"
+          <span class="contact__topic-control" id="cf-topic-control">
+            <span class="contact__topic-tags" id="cf-topic-tags" aria-label={topicAria}></span>
+            <input
+              type="search"
+              id="cf-topic-search"
+              class="contact__topic-search"
+              placeholder={t("contact.topic.placeholder", locale)}
+              aria-label={topicAria}
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="cf-topic-popover"
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="cf-topic-trigger"
+              class="contact__topic-trigger"
+              aria-label={topicAria}
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="cf-topic-popover"
+              tabindex="-1"
             >
-              <path
-                fill-rule="evenodd"
-                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-                clip-rule="evenodd"
-              />
-            </svg>
-          </button>
+              <svg
+                class="contact__topic-chevron"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </button>
+          </span>
 
-          <!-- Popover with pill toggle buttons -->
           <div
             class="contact__topic-popover"
             id="cf-topic-popover"
@@ -139,23 +141,27 @@ const errorMsg = t("contact.error", locale);
             aria-label={topicListAria}
           >
             <span class="contact__topic-popover-label">{topicMultiSelect}</span>
-            <div class="contact__service-group" role="group">
+            <div class="contact__service-group">
               {topics.map((tp) => (
                 <button
                   type="button"
                   class="contact__service-btn"
+                  role="option"
+                  aria-selected="false"
                   data-value={tp.value}
                   data-label={tp.label}
-                  aria-pressed="false"
                 >
                   {tp.label}
                 </button>
               ))}
             </div>
+            <p class="contact__topic-no-results" id="cf-topic-no-results" role="status" hidden>
+              {t("contact.topic.noResults", locale)}
+            </p>
           </div>
         </span>
-        <input type="hidden" name="service" id="cf-service" value={topics[0].label} />
-        <input type="hidden" name="topic" id="cf-topic" value={topics[0].label} />
+        <input type="hidden" name="service" id="cf-service" value="" />
+        <input type="hidden" name="topic" id="cf-topic" value="" />
 
         <span class="contact__word">.</span>
       </p>
@@ -174,11 +180,11 @@ const errorMsg = t("contact.error", locale);
 
         <span class="contact__word">&nbsp;</span>
 
-        <!-- Contact field (phone/email dynamic) -->
-        <span class="contact__field-wrapper">
-          <label for="cf-contact" class="contact__field-label" id="cf-contact-label">{emailLabel}</label>
+        <!-- Email contact field -->
+        <span class="contact__field-wrapper" id="cf-email-wrapper">
+          <label for="cf-email" class="contact__field-label">{emailLabel}</label>
           <input
-            id="cf-contact"
+            id="cf-email"
             name="email"
             type="email"
             class="contact__field"
@@ -187,6 +193,42 @@ const errorMsg = t("contact.error", locale);
             required
             aria-required="true"
           />
+        </span>
+
+        <!-- Phone contact field -->
+        <span class="contact__field-wrapper contact__field-wrapper--phone" id="cf-phone-wrapper" hidden>
+          <label for="cf-phone" class="contact__field-label">{phoneLabel}</label>
+          <span class="contact__phone-control">
+            <button
+              type="button"
+              id="cf-phone-prefix"
+              class="contact__phone-prefix"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="cf-phone-prefix-list"
+            >
+              +48
+            </button>
+            <div class="contact__phone-prefix-list" id="cf-phone-prefix-list" role="listbox" aria-label="Kody kierunkowe">
+              <button type="button" role="option" aria-selected="true" data-prefix="+48">Polska +48</button>
+              <button type="button" role="option" aria-selected="false" data-prefix="+49">Deutschland +49</button>
+              <button type="button" role="option" aria-selected="false" data-prefix="+1">USA / Canada +1</button>
+              <button type="button" role="option" aria-selected="false" data-prefix="+44">United Kingdom +44</button>
+              <button type="button" role="option" aria-selected="false" data-prefix="+33">France +33</button>
+              <button type="button" role="option" aria-selected="false" data-prefix="+420">Czechia +420</button>
+              <button type="button" role="option" aria-selected="false" data-prefix="+421">Slovensko +421</button>
+            </div>
+            <input
+              id="cf-phone"
+              name="phone"
+              type="tel"
+              class="contact__field contact__field--phone"
+              placeholder="792 300 594"
+              autocomplete="tel"
+              aria-required="true"
+              disabled
+            />
+          </span>
         </span>
 
         <span class="contact__word">{sentence2End}</span>
@@ -205,83 +247,85 @@ const errorMsg = t("contact.error", locale);
 </section>
 
 <script>
-  // ── Multi-select topic pills with popover ───────────────────────────────
-  const topicSelect    = document.getElementById("cf-topic-select");
-  const topicTrigger   = document.getElementById("cf-topic-trigger") as HTMLButtonElement;
-  const topicPopover   = document.getElementById("cf-topic-popover") as HTMLElement;
-  const topicShuffler  = document.getElementById("cf-topic-shuffler") as HTMLElement;
-  const topicSelected  = document.getElementById("cf-topic-selected") as HTMLElement;
-  const topicChevron   = topicTrigger?.querySelector(".contact__topic-chevron") as HTMLElement;
-  const serviceBtns    = document.querySelectorAll<HTMLButtonElement>(".contact__service-btn");
-  const serviceInput   = document.getElementById("cf-service") as HTMLInputElement;
-  const topicInput     = document.getElementById("cf-topic") as HTMLInputElement;
-  const shufflerItems  = document.querySelectorAll<HTMLElement>(".contact__topic-shuffler-item");
+  import { z } from "zod";
 
-  const selectedTopics: string[] = [];
-  let shuffleIndex = 0;
-  let shuffleInterval: ReturnType<typeof setInterval> | null = null;
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // ── Multi-select topic tags with searchable dropdown ────────────────────
+  const topicSelect = document.getElementById("cf-topic-select") as HTMLElement;
+  const topicControl = document.getElementById("cf-topic-control") as HTMLElement;
+  const topicTrigger = document.getElementById("cf-topic-trigger") as HTMLButtonElement;
+  const topicPopover = document.getElementById("cf-topic-popover") as HTMLElement;
+  const topicChevron = topicTrigger?.querySelector(".contact__topic-chevron") as HTMLElement;
+  const topicSearch = document.getElementById("cf-topic-search") as HTMLInputElement;
+  const topicTags = document.getElementById("cf-topic-tags") as HTMLElement;
+  const topicNoResults = document.getElementById("cf-topic-no-results") as HTMLElement;
+  const serviceBtns = Array.from(document.querySelectorAll<HTMLButtonElement>(".contact__service-btn"));
+  const serviceInput = document.getElementById("cf-service") as HTMLInputElement;
+  const topicInput = document.getElementById("cf-topic") as HTMLInputElement;
+  const selectedTopics = new Map<string, string>();
 
-  function setShuffledItem(idx: number) {
-    shufflerItems.forEach((item, i) => {
-      if (i === idx) {
-        item.classList.add("contact__topic-shuffler-item--active");
-      } else {
-        item.classList.remove("contact__topic-shuffler-item--active");
-      }
+  function normalizeSearch(value: string) {
+    return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+
+  function filterTopicOptions() {
+    const query = normalizeSearch(topicSearch.value);
+    let visibleCount = 0;
+
+    serviceBtns.forEach((btn) => {
+      const label = normalizeSearch(btn.dataset.label || btn.textContent?.trim() || "");
+      const matches = query.length === 0 || label.includes(query);
+      btn.hidden = !matches;
+      if (matches) visibleCount += 1;
     });
-    if (selectedTopics.length === 0) {
-      const activeLabel = shufflerItems[idx]?.textContent?.trim() || "";
-      if (serviceInput) serviceInput.value = activeLabel;
-      if (topicInput) topicInput.value = activeLabel;
-    }
-  }
 
-  function startShuffle() {
-    if (prefersReducedMotion || shuffleInterval || selectedTopics.length > 0) return;
-    shuffleInterval = setInterval(() => {
-      shuffleIndex = (shuffleIndex + 1) % shufflerItems.length;
-      setShuffledItem(shuffleIndex);
-    }, 2400);
-  }
-
-  function stopShuffle() {
-    if (shuffleInterval) {
-      clearInterval(shuffleInterval);
-      shuffleInterval = null;
-    }
+    topicNoResults.hidden = visibleCount !== 0;
   }
 
   function updateTopicDisplay() {
-    if (selectedTopics.length > 0) {
-      topicShuffler.hidden = true;
-      topicShuffler.setAttribute("aria-hidden", "true");
-      topicSelected.hidden = false;
-      topicTrigger.removeAttribute("data-placeholder");
-      const formatted = selectedTopics.join(", ");
-      topicSelected.textContent = formatted;
-      if (serviceInput) serviceInput.value = formatted;
-      if (topicInput) topicInput.value = formatted;
-    } else {
-      topicSelected.hidden = true;
-      topicSelected.textContent = "";
-      topicShuffler.hidden = false;
-      topicShuffler.setAttribute("aria-hidden", "false");
-      topicTrigger.setAttribute("data-placeholder", "true");
-      const activeLabel = shufflerItems[shuffleIndex]?.textContent?.trim() || "";
-      if (serviceInput) serviceInput.value = activeLabel;
-      if (topicInput) topicInput.value = activeLabel;
-    }
+    if (!topicTags || !topicInput || !serviceInput) return;
+    topicTags.replaceChildren();
+
+    selectedTopics.forEach((label, value) => {
+      const tag = document.createElement("span");
+      tag.className = "contact__topic-tag";
+
+      const tagLabel = document.createElement("span");
+      tagLabel.textContent = label;
+
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.className = "contact__topic-tag-remove";
+      removeButton.dataset.value = value;
+      removeButton.setAttribute("aria-label", `Usuń ${label}`);
+      removeButton.textContent = "×";
+
+      tag.append(tagLabel, removeButton);
+      topicTags.append(tag);
+    });
+
+    const formatted = Array.from(selectedTopics.values()).join(", ");
+    topicInput.value = formatted;
+    serviceInput.value = formatted;
+
+    serviceBtns.forEach((btn) => {
+      const selected = selectedTopics.has(btn.dataset.value || "");
+      btn.setAttribute("aria-selected", String(selected));
+      btn.setAttribute("aria-pressed", String(selected));
+    });
+
     requestAnimationFrame(fitAll);
   }
 
   function openPopover() {
-    stopShuffle();
     topicPopover.setAttribute("data-open", "true");
+    topicSearch.setAttribute("aria-expanded", "true");
     topicTrigger.setAttribute("aria-expanded", "true");
-    if (topicChevron) topicChevron.setAttribute("data-expanded", "true");
+    topicChevron?.setAttribute("data-expanded", "true");
+    topicControl.setAttribute("data-open", "true");
+    filterTopicOptions();
 
     requestAnimationFrame(() => {
+      topicSearch.focus();
       const rect = topicPopover.getBoundingClientRect();
       if (rect.right > window.innerWidth - 12) {
         topicPopover.style.left = "auto";
@@ -295,107 +339,189 @@ const errorMsg = t("contact.error", locale);
 
   function closePopover() {
     topicPopover.removeAttribute("data-open");
+    topicSearch.setAttribute("aria-expanded", "false");
     topicTrigger.setAttribute("aria-expanded", "false");
-    if (topicChevron) topicChevron.removeAttribute("data-expanded");
-
-    if (selectedTopics.length === 0) {
-      startShuffle();
-    }
+    topicChevron?.removeAttribute("data-expanded");
+    topicControl.removeAttribute("data-open");
+    topicSearch.value = "";
+    filterTopicOptions();
   }
 
   function togglePopover() {
-    const isOpen = topicPopover.getAttribute("data-open") === "true";
-    if (isOpen) {
+    if (topicPopover.getAttribute("data-open") === "true") {
       closePopover();
     } else {
       openPopover();
     }
   }
 
-  topicTrigger?.addEventListener("click", (e) => {
-    e.stopPropagation();
+  topicSearch.addEventListener("focus", openPopover);
+  topicSearch.addEventListener("input", filterTopicOptions);
+  topicSearch.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      serviceBtns.find((btn) => !btn.hidden)?.focus();
+    }
+  });
+  topicTrigger.addEventListener("click", (event) => {
+    event.stopPropagation();
     togglePopover();
   });
 
-  document.addEventListener("click", (e) => {
-    if (!topicSelect?.contains(e.target as Node)) {
-      closePopover();
-    }
+  document.addEventListener("click", (event) => {
+    if (!topicSelect.contains(event.target as Node)) closePopover();
   });
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && topicPopover.getAttribute("data-open") === "true") {
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && topicPopover.getAttribute("data-open") === "true") {
       closePopover();
-      topicTrigger.focus();
+      topicSearch.focus();
     }
   });
 
   serviceBtns.forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const value = btn.dataset.value || "";
       const label = btn.dataset.label || btn.textContent?.trim() || "";
-      const isPressed = btn.getAttribute("aria-pressed") === "true";
 
-      if (isPressed) {
-        btn.setAttribute("aria-pressed", "false");
-        const idx = selectedTopics.indexOf(label);
-        if (idx !== -1) selectedTopics.splice(idx, 1);
+      if (selectedTopics.has(value)) {
+        selectedTopics.delete(value);
       } else {
-        btn.setAttribute("aria-pressed", "true");
-        if (!selectedTopics.includes(label)) {
-          selectedTopics.push(label);
-        }
+        selectedTopics.set(value, label);
       }
 
       updateTopicDisplay();
+      topicSearch.focus();
+    });
+
+    btn.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      event.preventDefault();
+      const visible = serviceBtns.filter((item) => !item.hidden);
+      const index = visible.indexOf(btn);
+      const offset = event.key === "ArrowDown" ? 1 : -1;
+      visible[(index + offset + visible.length) % visible.length]?.focus();
     });
   });
 
-  startShuffle();
+  topicTags.addEventListener("click", (event) => {
+    const removeButton = (event.target as HTMLElement).closest<HTMLButtonElement>(".contact__topic-tag-remove");
+    if (!removeButton) return;
+    event.stopPropagation();
+    selectedTopics.delete(removeButton.dataset.value || "");
+    updateTopicDisplay();
+  });
 
-  // ── Channel (email / phone) tab switch ──────────────────────────────────
-  const channelTabs   = document.querySelectorAll<HTMLButtonElement>(".contact__channel-tab");
-  const channelInput  = document.getElementById("cf-channel") as HTMLInputElement;
-  const contactInput  = document.getElementById("cf-contact") as HTMLInputElement;
-  const contactLabel  = document.getElementById("cf-contact-label") as HTMLElement;
+  // ── Channel (email / phone) switch and phone formatting ─────────────────
+  const channelTabs = document.querySelectorAll<HTMLButtonElement>(".contact__channel-tab");
+  const channelInput = document.getElementById("cf-channel") as HTMLInputElement;
+  const emailWrapper = document.getElementById("cf-email-wrapper") as HTMLElement;
+  const phoneWrapper = document.getElementById("cf-phone-wrapper") as HTMLElement;
+  const emailInput = document.getElementById("cf-email") as HTMLInputElement;
+  const phoneInput = document.getElementById("cf-phone") as HTMLInputElement;
+  const phonePrefixButton = document.getElementById("cf-phone-prefix") as HTMLButtonElement;
+  const phonePrefixList = document.getElementById("cf-phone-prefix-list") as HTMLElement;
+  const phonePrefixOptions = Array.from(phonePrefixList.querySelectorAll<HTMLButtonElement>("[data-prefix]"));
 
-  const storedContact = {
-    email: "",
-    phone: "",
-  };
+  let phonePrefix = "+48";
+
+  function getPhoneDigits(value: string) {
+    return value.replace(/\D/g, "");
+  }
+
+  function formatPhoneLocal(prefix: string, value: string) {
+    const digits = getPhoneDigits(value);
+    if (prefix === "+1") {
+      return digits.replace(/^(\d{0,3})(\d{0,3})(\d{0,4}).*$/, (_, a, b, c) => [a, b, c].filter(Boolean).join(" ")).trim();
+    }
+    if (prefix === "+48" || prefix === "+49") {
+      if (digits.length <= 3) return digits;
+      if (digits.length <= 6) return `${digits.slice(0, 3)} ${digits.slice(3)}`;
+      if (digits.length <= 9) return `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`;
+      return `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6, 9)} ${digits.slice(9)}`.trim();
+    }
+    const groups: string[] = [];
+    for (let i = 0; i < digits.length; i += 3) groups.push(digits.slice(i, i + 3));
+    return groups.join(" ");
+  }
+
+  function setPhonePrefix(prefix: string) {
+    phonePrefix = prefix;
+    phonePrefixButton.textContent = prefix;
+    phonePrefixOptions.forEach((option) => {
+      option.setAttribute("aria-selected", String(option.dataset.prefix === prefix));
+    });
+  }
+
+  function detectTypedPhonePrefix(value: string) {
+    const match = value.match(/^\+(\d+)/);
+    if (!match) return;
+
+    const prefixes = phonePrefixOptions
+      .map((option) => option.dataset.prefix || "")
+      .filter(Boolean)
+      .sort((a, b) => b.length - a.length);
+
+    const typedPrefix = prefixes.find((prefix) => value.startsWith(prefix));
+    if (typedPrefix) {
+      setPhonePrefix(typedPrefix);
+      phoneInput.value = formatPhoneLocal(typedPrefix, value.slice(typedPrefix.length));
+    }
+  }
+
+  phoneInput.addEventListener("input", () => {
+    if (phoneInput.value.startsWith("+")) detectTypedPhonePrefix(phoneInput.value);
+    else phoneInput.value = formatPhoneLocal(phonePrefix, phoneInput.value);
+    syncInputWidth(phoneInput);
+  });
+
+  phonePrefixButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const isOpen = phonePrefixList.getAttribute("data-open") === "true";
+    phonePrefixList.toggleAttribute("data-open", !isOpen);
+    phonePrefixButton.setAttribute("aria-expanded", String(!isOpen));
+  });
+
+  phonePrefixOptions.forEach((option) => {
+    option.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setPhonePrefix(option.dataset.prefix || "+48");
+      phonePrefixList.removeAttribute("data-open");
+      phonePrefixButton.setAttribute("aria-expanded", "false");
+      phoneInput.focus();
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!phonePrefixList.contains(event.target as Node) && !phonePrefixButton.contains(event.target as Node)) {
+      phonePrefixList.removeAttribute("data-open");
+      phonePrefixButton.setAttribute("aria-expanded", "false");
+    }
+  });
 
   channelTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
-      const channel = tab.dataset.channel;
-      channelTabs.forEach((t) => t.setAttribute("aria-selected", "false"));
+      const channel = tab.dataset.channel || "email";
+      channelTabs.forEach((item) => item.setAttribute("aria-selected", "false"));
       tab.setAttribute("aria-selected", "true");
+      channelInput.value = channel;
 
       const isEmail = channel === "email";
-      channelInput.value = channel ?? "email";
+      emailWrapper.hidden = !isEmail;
+      phoneWrapper.hidden = isEmail;
+      emailInput.disabled = !isEmail;
+      phoneInput.disabled = isEmail;
+      emailInput.required = isEmail;
+      phoneInput.required = !isEmail;
 
       if (isEmail) {
-        storedContact.phone = contactInput.value;
-        contactInput.value = storedContact.email;
-        contactInput.type = "email";
-        contactInput.name = "email";
-        contactInput.placeholder = form.dataset.emailPlaceholder || "jan@firma.pl";
-        contactInput.autocomplete = "email";
-        contactInput.classList.remove("contact__field--phone");
-        contactLabel.textContent = form.dataset.emailLabel || "adres e-mail";
+        emailInput.focus();
       } else {
-        storedContact.email = contactInput.value;
-        contactInput.value = storedContact.phone;
-        contactInput.type = "tel";
-        contactInput.name = "phone";
-        contactInput.placeholder = form.dataset.phonePlaceholder || "+48 123 456 789";
-        contactInput.autocomplete = "tel";
-        contactInput.classList.add("contact__field--phone");
-        contactLabel.textContent = form.dataset.phoneLabel || "numer telefonu";
+        phoneInput.focus();
       }
 
-      syncInputWidth(contactInput);
       requestAnimationFrame(fitAll);
-      contactInput.focus();
     });
   });
 
@@ -478,6 +604,32 @@ const errorMsg = t("contact.error", locale);
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+
+    const channel = channelInput.value || "email";
+    emailInput.setCustomValidity("");
+    phoneInput.setCustomValidity("");
+
+    if (channel === "email") {
+      const emailResult = z.string().trim().email().safeParse(emailInput.value);
+      if (!emailResult.success) {
+        emailInput.setCustomValidity("Podaj poprawny adres e-mail.");
+        emailInput.reportValidity();
+        return;
+      }
+      emailInput.value = emailResult.data;
+    } else {
+      const localDigits = getPhoneDigits(phoneInput.value);
+      const fullPhone = `${phonePrefix}${localDigits}`;
+      const isValidPhone = /^\+[1-9]\d{7,14}$/.test(fullPhone);
+
+      if (!isValidPhone) {
+        phoneInput.setCustomValidity("Podaj poprawny numer telefonu.");
+        phoneInput.reportValidity();
+        return;
+      }
+      phoneInput.value = formatPhoneLocal(phonePrefix, localDigits);
+    }
+
     if (!form.checkValidity()) {
       form.reportValidity();
       return;
@@ -486,19 +638,20 @@ const errorMsg = t("contact.error", locale);
     const submitBtn = form.querySelector<HTMLButtonElement>("[type='submit']");
     if (submitBtn) submitBtn.setAttribute("aria-disabled", "true");
 
-    const data = new FormData(form);
-    const payload = Object.fromEntries(data.entries());
-
-    // Map channels, email & phone
-    const channel = channelInput.value || "email";
+    const payload = Object.fromEntries(new FormData(form).entries());
     payload.channel = channel;
+
     if (channel === "phone") {
-      payload.phone = contactInput.value;
-      payload.email = storedContact.email;
+      const localDigits = getPhoneDigits(phoneInput.value);
+      payload.phone = `${phonePrefix}${localDigits}`;
+      payload.email = "";
     } else {
-      payload.email = contactInput.value;
-      payload.phone = storedContact.phone;
+      payload.email = emailInput.value;
+      payload.phone = "";
     }
+
+    payload.service = serviceInput.value;
+    payload.topic = topicInput.value;
 
     try {
       const res = await fetch("https://sultanowski-contact-api.sultanowski-d.workers.dev", {
@@ -509,19 +662,17 @@ const errorMsg = t("contact.error", locale);
 
       if (res.ok) {
         status.dataset.status = "success";
-        status.textContent    = form.dataset.success || "Wiadomość wysłana! Odezwę się wkrótce.";
+        status.textContent = form.dataset.success || "Wiadomość wysłana! Odezwę się wkrótce.";
         form.reset();
 
-        // Reset topic selection & restart shuffle
-        selectedTopics.length = 0;
-        serviceBtns.forEach((btn) => btn.setAttribute("aria-pressed", "false"));
+        selectedTopics.clear();
         updateTopicDisplay();
-        startShuffle();
+        closePopover();
+        setPhonePrefix("+48");
+        phoneInput.value = "";
 
-        // Reset channel to email
         if (channelTabs[0]) channelTabs[0].click();
 
-        // Re-sync widths after reset
         document.querySelectorAll<HTMLInputElement>(".contact__field")
           .forEach((inp) => syncInputWidth(inp));
         requestAnimationFrame(fitAll);
@@ -530,7 +681,7 @@ const errorMsg = t("contact.error", locale);
       }
     } catch {
       status.dataset.status = "error";
-      status.textContent    = form.dataset.error || "Coś poszło nie tak. Napisz bezpośrednio na d@sultanowski.com.";
+      status.textContent = form.dataset.error || "Coś poszło nie tak. Napisz bezpośrednio na d@sultanowski.com.";
     } finally {
       if (submitBtn) submitBtn.removeAttribute("aria-disabled");
     }

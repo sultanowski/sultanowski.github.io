@@ -1,13 +1,20 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
+import { frontmatter as legal } from "../../content/legal/terms-of-service.en.md";
 ---
 
-<MainLayout locale="en" title="Terms of Service — Dariusz Sułtanowski" description="Draft terms of service for sultanowski.com.">
+<MainLayout
+  locale="en"
+  title="Terms of Service — Dariusz Sułtanowski"
+  description="Draft terms of service for sultanowski.com."
+  canonicalPath="/en/terms-of-service"
+  schema="legal"
+  breadcrumb={[{ name: "Home", url: "/en/" }, { name: "Terms of Service", url: "/en/terms-of-service" }]}
+>
   <article class="fluid-container legal-page" aria-labelledby="legal-title">
     <header class="legal-page__header">
-      <p class="legal-page__eyebrow">Legal document · draft</p>
-      <h1 class="legal-page__title" id="legal-title">Terms of Service</h1>
-      <p class="legal-page__notice">The current draft is available in Polish only. It is a working document and must be adapted to the actual services and reviewed before publication. <a href="/terms-of-service">Read the Polish draft</a>.</p>
+      <h1 class="legal-page__title" id="legal-title">{legal.title}</h1>
+      <p class="legal-page__summary">{legal.summary}</p>
     </header>
   </article>
 </MainLayout>

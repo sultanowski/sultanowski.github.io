@@ -1,23 +1,20 @@
-/* ==========================================================================
-   Elements: Badges & Tags
-   ========================================================================== */
 
 .badge {
   @apply inline-flex items-center font-mono font-medium;
 
   &[class*="--tag"] {
-    @apply bg-blue-600 text-white text-xs px-2.5 py-1;
+    @apply bg-blue-600 text-white text-base px-2.5 py-1;
   }
 
   &[class*="--tag-mobile"] {
-    @apply bg-blue-600 text-white text-xs px-2 py-0.5;
+    @apply bg-blue-600 text-white text-base px-2 py-0.5;
   }
 
   &[class*="--wip"] {
-    @apply bg-orange-500 text-orange-100 text-xs p-2;
+    @apply bg-orange-500 text-orange-100 text-base p-2;
   }
 
   &[class*="--coming-soon"] {
-    @apply bg-amber-400 text-amber-900 text-[10px] px-2 py-0.5 ml-2 uppercase tracking-wide;
+    @apply bg-amber-400 text-amber-900 text-[0.75rem] px-2 py-0.5 ml-2 uppercase tracking-wide;
   }
 }

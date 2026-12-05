@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /404
+Disallow: /en/404
+Disallow: /styleguide
+Disallow: /devlog
+Disallow: /en/devlog
+
+Sitemap: https://www.sultanowski.com/sitemap-index.xml

@@ -1,0 +1,90 @@
+---
+import { t, type Locale } from "../data/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "pl" } = Astro.props;
+const policyPath = locale === "en" ? "/en/cookie-policy" : "/cookie-policy";
+---
+
+<aside
+  id="cookie-banner"
+  class="cookie-banner"
+  role="region"
+  aria-label={t("cookie.banner.title", locale)}
+  data-accept-message={t("cookie.manager.saved", locale)}
+  data-reject-message={t("cookie.manager.saved", locale)}
+  hidden
+>
+  <div class="fluid-container cookie-banner__container">
+    <div class="cookie-banner__content">
+      <div class="cookie-banner__copy">
+        <h2 class="cookie-banner__title">{t("cookie.banner.title", locale)}</h2>
+        <p class="cookie-banner__description">
+          {t("cookie.banner.description", locale)}
+          <a class="cookie-banner__policy-link" href={policyPath}>{t("cookie.banner.policy", locale)}</a>
+        </p>
+      </div>
+      <div class="cookie-banner__actions" aria-label={t("cookie.banner.actions", locale)}>
+        <button type="button" class="btn btn--outline cookie-banner__button" data-cookie-action="reject">
+          {t("cookie.banner.reject", locale)}
+        </button>
+        <button type="button" class="btn btn--outline cookie-banner__button" data-cookie-action="manage">
+          {t("cookie.banner.manage", locale)}
+        </button>
+        <button type="button" class="btn btn--primary cookie-banner__button" data-cookie-action="accept">
+          {t("cookie.banner.accept", locale)}
+        </button>
+      </div>
+    </div>
+  </div>
+  <p class="cookie-banner__live" role="status" aria-live="polite"></p>
+</aside>
+
+<script>
+  const banner = document.querySelector<HTMLElement>("#cookie-banner");
+
+  if (banner) {
+    const liveRegion = banner.querySelector<HTMLElement>(".cookie-banner__live");
+
+    const waitForConsent = (attempt = 0) => {
+      if (window.CookieConsent) {
+        if (!window.CookieConsent.hasChoice()) {
+          banner.hidden = false;
+        }
+        return;
+      }
+
+      if (attempt < 20) {
+        window.setTimeout(() => waitForConsent(attempt + 1), 25);
+      }
+    };
+
+    const hideBanner = (message: string) => {
+      banner.hidden = true;
+      if (liveRegion) liveRegion.textContent = message;
+    };
+
+    banner.querySelector("[data-cookie-action='accept']")?.addEventListener("click", () => {
+      window.CookieConsent?.acceptAll();
+      hideBanner(banner.dataset.acceptMessage || "Consent saved.");
+    });
+
+    banner.querySelector("[data-cookie-action='reject']")?.addEventListener("click", () => {
+      window.CookieConsent?.rejectAll();
+      hideBanner(banner.dataset.rejectMessage || "Consent saved.");
+    });
+
+    banner.querySelector("[data-cookie-action='manage']")?.addEventListener("click", () => {
+      window.CookieConsent?.openManager();
+    });
+
+    window.addEventListener("cookieconsent:change", () => {
+      banner.hidden = true;
+    });
+
+    waitForConsent();
+  }
+</script>

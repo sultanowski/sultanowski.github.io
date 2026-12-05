@@ -1,0 +1,152 @@
+---
+import { t, type Locale } from "../data/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "pl" } = Astro.props;
+---
+
+<div id="cookie-manager" class="cookie-manager" role="presentation" aria-hidden="true">
+  <div class="cookie-manager__backdrop" data-cookie-manager-close aria-hidden="true"></div>
+  <section
+    class="cookie-manager__dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cookie-manager-title"
+  >
+    <header class="cookie-manager__header">
+      <h2 id="cookie-manager-title" class="cookie-manager__title">{t("cookie.manager.title", locale)}</h2>
+      <button type="button" class="cookie-manager__close" data-cookie-manager-close aria-label={t("cookie.manager.close", locale)}>×</button>
+    </header>
+
+    <div class="cookie-manager__body">
+      <p class="cookie-manager__description">{t("cookie.manager.description", locale)}</p>
+
+      <div class="cookie-manager__categories">
+        <div class="cookie-manager__category">
+          <div class="cookie-manager__category-copy">
+            <h3 class="cookie-manager__category-title">{t("cookie.manager.necessary.title", locale)}</h3>
+            <p class="cookie-manager__category-description">{t("cookie.manager.necessary.description", locale)}</p>
+          </div>
+          <input class="cookie-manager__toggle" type="checkbox" checked disabled aria-label={t("cookie.manager.necessary.title", locale)} />
+        </div>
+
+        <div class="cookie-manager__category">
+          <div class="cookie-manager__category-copy">
+            <h3 class="cookie-manager__category-title">{t("cookie.manager.preferences.title", locale)}</h3>
+            <p class="cookie-manager__category-description">{t("cookie.manager.preferences.description", locale)}</p>
+          </div>
+          <input class="cookie-manager__toggle" type="checkbox" data-cookie-category="preferences" aria-label={t("cookie.manager.preferences.title", locale)} />
+        </div>
+
+        <div class="cookie-manager__category">
+          <div class="cookie-manager__category-copy">
+            <h3 class="cookie-manager__category-title">{t("cookie.manager.analytics.title", locale)}</h3>
+            <p class="cookie-manager__category-description">{t("cookie.manager.analytics.description", locale)}</p>
+          </div>
+          <input class="cookie-manager__toggle" type="checkbox" data-cookie-category="analytics" aria-label={t("cookie.manager.analytics.title", locale)} />
+        </div>
+
+        <div class="cookie-manager__category">
+          <div class="cookie-manager__category-copy">
+            <h3 class="cookie-manager__category-title">{t("cookie.manager.marketing.title", locale)}</h3>
+            <p class="cookie-manager__category-description">{t("cookie.manager.marketing.description", locale)}</p>
+          </div>
+          <input class="cookie-manager__toggle" type="checkbox" data-cookie-category="marketing" aria-label={t("cookie.manager.marketing.title", locale)} />
+        </div>
+      </div>
+    </div>
+
+    <footer class="cookie-manager__footer">
+      <button type="button" class="btn btn--outline" data-cookie-manager-cancel>{t("cookie.manager.cancel", locale)}</button>
+      <button type="button" class="btn btn--primary" data-cookie-manager-save>{t("cookie.manager.save", locale)}</button>
+    </footer>
+  </section>
+  <p class="cookie-manager__live" role="status" aria-live="polite" data-cookie-manager-live data-saved-message={t("cookie.manager.saved", locale)}></p>
+</div>
+
+<script>
+  const manager = document.querySelector<HTMLElement>("#cookie-manager");
+
+  if (manager) {
+    const dialog = manager.querySelector<HTMLElement>(".cookie-manager__dialog");
+    const closeButton = manager.querySelector<HTMLButtonElement>(".cookie-manager__close");
+    const liveRegion = manager.querySelector<HTMLElement>("[data-cookie-manager-live]");
+    const preferencesToggle = manager.querySelector<HTMLInputElement>("[data-cookie-category='preferences']");
+    const analyticsToggle = manager.querySelector<HTMLInputElement>("[data-cookie-category='analytics']");
+    const marketingToggle = manager.querySelector<HTMLInputElement>("[data-cookie-category='marketing']");
+    let previousFocus: HTMLElement | null = null;
+
+    const restoreChoices = () => {
+      const preferences = window.CookieConsent?.getPreferences();
+      if (preferencesToggle) preferencesToggle.checked = preferences?.preferences ?? false;
+      if (analyticsToggle) analyticsToggle.checked = preferences?.analytics ?? false;
+      if (marketingToggle) marketingToggle.checked = preferences?.marketing ?? false;
+    };
+
+    const openManager = () => {
+      previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      restoreChoices();
+      manager.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      window.requestAnimationFrame(() => closeButton?.focus());
+    };
+
+    const closeManager = (restoreFocus = true) => {
+      manager.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      restoreChoices();
+      if (restoreFocus) previousFocus?.focus();
+    };
+
+    const getFocusable = () => Array.from(dialog?.querySelectorAll<HTMLElement>(
+      "button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex='-1'])"
+    ) ?? []);
+
+    manager.querySelectorAll("[data-cookie-manager-close]").forEach((element) => {
+      element.addEventListener("click", () => closeManager());
+    });
+
+    manager.querySelector("[data-cookie-manager-cancel]")?.addEventListener("click", () => closeManager());
+
+    manager.querySelector("[data-cookie-manager-save]")?.addEventListener("click", () => {
+      window.CookieConsent?.savePreferences({
+        preferences: preferencesToggle?.checked ?? false,
+        analytics: analyticsToggle?.checked ?? false,
+        marketing: marketingToggle?.checked ?? false,
+      });
+
+      if (liveRegion) liveRegion.textContent = liveRegion.dataset.savedMessage || "Cookie settings saved.";
+      closeManager(false);
+      previousFocus?.focus();
+    });
+
+    manager.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeManager();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusable = getFocusable();
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    window.addEventListener("cookieconsent:open", openManager);
+  }
+</script>

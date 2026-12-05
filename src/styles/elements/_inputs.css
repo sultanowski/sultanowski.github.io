@@ -1,33 +1,130 @@
-/* ==========================================================================
-   Elements: Inputs & Form Controls
-   ========================================================================== */
 
 .form-group {
-  @apply flex flex-col gap-2 w-full;
+  @apply relative w-full;
 }
 
 .input__label {
-  @apply font-mono text-xs uppercase text-blue-800 tracking-wider;
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 0.875rem;
+  transform: translateY(-50%);
+  transition: top 160ms ease, transform 160ms ease, font-size 160ms ease, color 160ms ease;
+  @apply font-mono text-sm uppercase text-blue-800/60 tracking-wider bg-white px-1 pointer-events-none;
+
+  &[class*="--static"] {
+    position: static;
+    display: block;
+    transform: none;
+    margin-bottom: 0.5rem;
+  }
 }
 
 .input__control {
-  @apply w-full px-4 py-3 bg-white border border-blue-200/80 text-blue-800 font-inter text-sm transition-colors;
+  @apply w-full min-h-[48px] px-4 bg-white border border-blue-200/80 text-blue-800 font-inter text-base transition-colors;
   @apply focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600;
-  @apply placeholder:text-blue-800/40;
+  height: 48px;
+  line-height: 48px;
+
+  &::placeholder {
+    color: transparent;
+  }
+
+  &:focus + .input__label,
+  &:not(:placeholder-shown) + .input__label,
+  &:-webkit-autofill + .input__label {
+    top: 0;
+    transform: translateY(-50%);
+    @apply text-blue-600;
+    font-size: 0.625rem;
+    line-height: 1;
+  }
 
   &[class*="--textarea"] {
-    @apply min-h-[120px] resize-y;
+    @apply min-h-[120px] pt-5 resize-y;
+    height: auto;
+    line-height: 1.5;
+
+    & + .input__label {
+      top: 1.25rem;
+      transform: none;
+    }
+
+    &:focus + .input__label,
+    &:not(:placeholder-shown) + .input__label,
+    &:-webkit-autofill + .input__label {
+      top: 0;
+      transform: translateY(-50%);
+    }
   }
 
   &[class*="--error"] {
     @apply border-red-500 focus:border-red-600 focus:ring-red-600;
   }
+
+  &[class*="--warning"] {
+    @apply border-amber-500 focus:border-amber-600 focus:ring-amber-600;
+  }
+
+  &[class*="--success"] {
+    @apply border-green-600 focus:border-green-700 focus:ring-green-700;
+  }
+
+  &[data-empty="true"]:not(:focus) + .input__label {
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.875rem;
+  }
+
+  &[class*="--textarea"][data-empty="true"]:not(:focus) + .input__label {
+    top: 1.25rem;
+    transform: none;
+  }
+}
+
+.form-group[data-state="error"] .input__control,
+.form-group[data-state="error"] .input__control--textarea {
+  @apply border-red-500 focus:border-red-600 focus:ring-red-600;
+}
+
+.form-group[data-state="warning"] .input__control,
+.form-group[data-state="warning"] .input__control--textarea {
+  @apply border-amber-500 focus:border-amber-600 focus:ring-amber-600;
+}
+
+.form-group[data-state="success"] .input__control,
+.form-group[data-state="success"] .input__control--textarea {
+  @apply border-green-600 focus:border-green-700 focus:ring-green-700;
+}
+
+.form-group[data-state="error"] > .input__label {
+  @apply text-red-600;
+}
+
+.form-group[data-state="warning"] > .input__label {
+  @apply text-amber-600;
+}
+
+.form-group[data-state="success"] > .input__label {
+  @apply text-green-600;
 }
 
 .input__helper {
-  @apply font-mono text-xs text-blue-800/70;
+  @apply font-mono text-base text-blue-800/70;
 
   &[class*="--error"] {
     @apply text-red-600;
+  }
+
+  &[class*="--warning"] {
+    @apply text-amber-600;
+  }
+
+  &[class*="--success"] {
+    @apply text-green-600;
+  }
+
+  &:empty {
+    @apply hidden;
   }
 }

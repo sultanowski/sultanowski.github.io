@@ -1,0 +1,1067 @@
+---
+import { t, type Locale } from "../data/i18n";
+import { getCountries, getCountryCallingCode } from "libphonenumber-js";
+import { Voicemail, Calendar, MailSend } from "@lucide/astro"
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "pl" } = Astro.props;
+
+const calendarUrl = "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ24xm4SVG1dSt8YFEvtyKZIEKBOsq94JSDrTIOn9GF8TkdKsrhcjnjypW4QzGBAbgJpiH8oO8lR";
+
+const topics = [
+  { value: "website", label: t("contact.topics.www", locale) },
+  { value: "graphic", label: t("contact.topics.graphic", locale) },
+  { value: "automation", label: t("contact.topics.automation", locale) },
+  { value: "other", label: t("contact.topics.other", locale) },
+];
+
+const regionNames = new Intl.DisplayNames([locale === "en" ? "en" : "pl"], { type: "region" });
+const prefixesByCallingCode = new Map<string, { prefix: string; country: string; label: string }>();
+
+for (const country of getCountries()) {
+  const prefix = `+${getCountryCallingCode(country)}`;
+  if (!prefixesByCallingCode.has(prefix)) {
+    prefixesByCallingCode.set(prefix, {
+      prefix,
+      country,
+      label: regionNames.of(country) || country,
+    });
+  }
+}
+
+const phonePrefixOptions = Array.from(prefixesByCallingCode.values()).sort((a, b) =>
+  a.prefix.localeCompare(b.prefix, undefined, { numeric: true }),
+);
+
+const labels = {
+  section: t("contact.section.aria", locale),
+  heading: t("contact.heading", locale),
+  summary: t("contact.summary", locale),
+  form: t("contact.form.aria", locale),
+  consentShort: t("contact.consent.short", locale),
+  consentExpand: t("contact.consent.expand", locale),
+  consent: t("contact.consent", locale),
+  consentRequired: t("contact.consent.required", locale),
+  name: t("contact.regular.name", locale),
+  namePlaceholder: t("contact.regular.namePlaceholder", locale),
+  company: t("contact.regular.company", locale),
+  companyPlaceholder: t("contact.regular.companyPlaceholder", locale),
+  email: t("contact.emailLabel", locale),
+  emailPlaceholder: t("contact.emailPlaceholder", locale),
+  phone: t("contact.phoneLabel", locale),
+  phonePlaceholder: t("contact.phonePlaceholder", locale),
+  channelAria: t("contact.channel.aria", locale),
+  channelEmail: t("contact.channel.email", locale),
+  channelPhone: t("contact.channel.phone", locale),
+  invalidEmail: locale === "en" ? "Enter a valid email address." : "Podaj poprawny adres e-mail.",
+  invalidPhone: locale === "en" ? "Enter a valid phone number." : "Podaj poprawny numer telefonu.",
+  validEmail: locale === "en" ? "Email address looks good." : "Adres e-mail wygląda poprawnie.",
+  warningEmail: locale === "en" ? "Keep typing to complete the address." : "Dokończ wpisywanie adresu e-mail.",
+  validPhone: locale === "en" ? "Phone number looks good." : "Numer telefonu wygląda poprawnie.",
+  warningPhone: locale === "en" ? "Keep typing to complete the number." : "Dokończ wpisywanie numeru telefonu.",
+  requiredName: locale === "en" ? "Enter your name." : "Podaj imię i nazwisko.",
+  warningName: locale === "en" ? "Name seems incomplete." : "Nazwa wydaje się niepełna.",
+  requiredMessage: locale === "en" ? "Enter a message." : "Napisz wiadomość.",
+  warningMessage: locale === "en" ? "Add a little more detail." : "Dodaj trochę więcej szczegółów.",
+  phonePrefixAria: locale === "en" ? "Country calling code" : "Kod kierunkowy kraju",
+  phonePrefixSearchPlaceholder: t("contact.phonePrefix.search.placeholder", locale),
+  phonePrefixSearchAria: t("contact.phonePrefix.search.aria", locale),
+  phonePrefixNoResults: t("contact.phonePrefix.noResults", locale),
+  topic: t("contact.regular.topic", locale),
+  topicPlaceholder: t("contact.topic.placeholder", locale),
+  topicAria: t("contact.topic.aria", locale),
+  topicListAria: t("contact.topic.list.aria", locale),
+  topicMultiSelect: t("contact.topic.multiSelect", locale),
+  topicRemove: t("contact.topic.remove", locale),
+  topicSearchPlaceholder: t("contact.topic.search.placeholder", locale),
+  topicSearchAria: t("contact.topic.search.aria", locale),
+  topicNoResults: t("contact.topic.noResults", locale),
+  message: t("contact.regular.message", locale),
+  messagePlaceholder: t("contact.regular.messagePlaceholder", locale),
+  submit: t("contact.submit", locale),
+  hint: t("contact.hint", locale),
+  success: t("contact.success", locale),
+  error: t("contact.error", locale),
+  bookingTitle: t("contact.booking.title", locale),
+  bookingDescription: t("contact.booking.description", locale),
+  bookingLink: t("contact.booking.link", locale),
+  topicWebsite: t("contact.topics.www", locale),
+  topicGraphic: t("contact.topics.graphic", locale),
+  topicAutomation: t("contact.topics.automation", locale),
+  topicOther: t("contact.topics.other", locale),
+};
+---
+
+<section id="contact" class="contact" aria-labelledby="contact-heading">
+  <div class="contact__inner fluid-container">
+    <header class="contact__header">
+      <h2 id="contact-heading" class="contact__heading">{labels.heading}</h2>
+      <p class="contact__summary">{labels.summary}</p>
+    </header>
+
+    <div class="contact__regular-grid">
+      <form
+        id="contact-form"
+        class="contact__regular-form"
+        novalidate
+        aria-label={labels.form}
+        data-success={labels.success}
+        data-error={labels.error}
+        data-topic-remove={labels.topicRemove}
+        data-invalid-email={labels.invalidEmail}
+        data-invalid-phone={labels.invalidPhone}
+        data-valid-email={labels.validEmail}
+        data-warning-email={labels.warningEmail}
+        data-valid-phone={labels.validPhone}
+        data-warning-phone={labels.warningPhone}
+        data-required-name={labels.requiredName}
+        data-warning-name={labels.warningName}
+        data-required-message={labels.requiredMessage}
+        data-warning-message={labels.warningMessage}
+        data-required-consent={labels.consentRequired}
+      >
+        <div class="contact__regular-fields">
+        <div class="contact__regular-base">
+          <div class="form-group">
+            <input
+              id="cf-name"
+              name="name"
+              type="text"
+              class="input__control"
+              placeholder=" "
+              autocomplete="name"
+              required
+              aria-describedby="cf-name-helper"
+            />
+            <label for="cf-name" class="input__label">{labels.name}</label>
+            <p id="cf-name-helper" class="input__helper" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <input
+              id="cf-company"
+              name="company"
+              type="text"
+              class="input__control"
+              placeholder=" "
+              autocomplete="organization"
+            />
+            <label for="cf-company" class="input__label">{labels.company}</label>
+          </div>
+          </div>
+
+          <div class="contact__regular-contact">
+            <div class="contact__regular-channel">
+              <fieldset class="contact__regular-channel-switch">
+                <legend class="sr-only">{labels.channelAria}</legend>
+                <label class="contact__regular-channel-option">
+                  <input id="cf-channel-email" class="contact__regular-channel-radio" type="radio" name="channel" value="email" checked />
+                  <span class="contact__regular-channel-tab">{labels.channelEmail}</span>
+                </label>
+                <label class="contact__regular-channel-option">
+                  <input id="cf-channel-phone" class="contact__regular-channel-radio" type="radio" name="channel" value="phone" />
+                  <span class="contact__regular-channel-tab">{labels.channelPhone}</span>
+                </label>
+              </fieldset>
+            </div>
+
+            <div id="cf-email-field" class="form-group contact__regular-email" aria-labelledby="cf-channel-email">
+              <input
+                id="cf-email"
+                name="email"
+                type="email"
+                class="input__control"
+                placeholder=" "
+                autocomplete="email"
+                required
+                aria-describedby="cf-email-helper"
+              />
+              <label for="cf-email" class="input__label">{labels.email}</label>
+              <p id="cf-email-helper" class="input__helper" aria-live="polite"></p>
+            </div>
+
+            <div id="cf-phone-field" class="form-group contact__regular-phone" aria-labelledby="cf-channel-phone" hidden>
+              <span id="cf-phone-label" class="input__label">{labels.phone}</span>
+              <div class="contact__regular-phone-control">
+                <button
+                  type="button"
+                  id="cf-phone-prefix"
+                  class="contact__regular-phone-prefix"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="cf-phone-prefix-options"
+                  aria-label={labels.phonePrefixAria}
+                >
+                  +48
+                </button>
+                <div id="cf-phone-prefix-list" class="contact__regular-phone-prefix-list">
+                  <input
+                    type="search"
+                    id="cf-phone-prefix-search"
+                    class="contact__regular-phone-prefix-search"
+                    placeholder={labels.phonePrefixSearchPlaceholder}
+                    aria-label={labels.phonePrefixSearchAria}
+                    autocomplete="off"
+                    aria-controls="cf-phone-prefix-options"
+                  />
+                  <div id="cf-phone-prefix-options" class="contact__regular-phone-prefix-options" role="listbox" aria-label={labels.phonePrefixAria}>
+                    {phonePrefixOptions.map((option) => (
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={option.prefix === "+48" ? "true" : "false"}
+                        tabindex="-1"
+                        data-prefix={option.prefix}
+                        data-country={option.country}
+                      >
+                        {option.label} {option.prefix}
+                      </button>
+                    ))}
+                  </div>
+                  <p id="cf-phone-prefix-no-results" class="contact__regular-phone-prefix-no-results" role="status" hidden>
+                    {labels.phonePrefixNoResults}
+                  </p>
+                </div>
+                <input
+                  id="cf-phone"
+                  name="phone"
+                  type="tel"
+                  class="input__control contact__regular-phone-input"
+                  placeholder="792 300 594"
+                  autocomplete="tel"
+                  aria-labelledby="cf-phone-label"
+                  aria-describedby="cf-phone-helper"
+                  aria-required="true"
+                  disabled
+                />
+              </div>
+              <p id="cf-phone-helper" class="input__helper" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div id="cf-topic-field" class="form-group contact__regular-topic">
+            <span id="cf-topic-label" class="input__label">{labels.topic}</span>
+            <div class="contact__regular-topic-control" id="cf-topic-control">
+              <div class="contact__regular-topic-input" id="cf-topic-input">
+                <div
+                  id="cf-topic-pills"
+                  class="contact__regular-topic-pills"
+                  aria-label={labels.topic}
+                ></div>
+
+                <input
+                  type="search"
+                  id="cf-topic-search"
+                  class="contact__regular-topic-search"
+                  placeholder={labels.topicSearchPlaceholder}
+                  aria-label={labels.topicSearchAria}
+                  autocomplete="off"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="cf-topic-options"
+                  aria-describedby="cf-topic-helper"
+                />
+
+                <button
+                  type="button"
+                  id="cf-topic-trigger"
+                  class="contact__regular-topic-trigger"
+                  aria-label={labels.topicAria}
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="cf-topic-options"
+                  tabindex="-1"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16">
+                    <path d="M5.5 7.5 10 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+
+              <div
+                id="cf-topic-popover"
+                class="contact__regular-topic-popover"
+                role="listbox"
+                aria-multiselectable="true"
+                aria-label={labels.topicListAria}
+              >
+                <div id="cf-topic-options" class="contact__regular-topic-options">
+                  {topics.map((topic) => (
+                    <button
+                      type="button"
+                      class="contact__regular-topic-option"
+                      role="option"
+                      aria-selected="false"
+                      tabindex="-1"
+                      data-value={topic.value}
+                      data-label={topic.label}
+                    >
+                      {topic.label}
+                    </button>
+                  ))}
+                </div>
+                <p id="cf-topic-no-results" class="contact__regular-topic-no-results" role="status" hidden>
+                  {labels.topicNoResults}
+                </p>
+              </div>
+
+              <input type="hidden" name="service" id="cf-service" value="" />
+              <input type="hidden" name="topic" id="cf-topic" value="" />
+            </div>
+            <p id="cf-topic-helper" class="input__helper" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group contact__regular-message">
+            <textarea
+              id="cf-message"
+              name="message"
+              class="input__control input__control--textarea"
+              placeholder=" "
+              required
+              aria-describedby="cf-message-helper"
+            ></textarea>
+            <label for="cf-message" class="input__label">{labels.message}</label>
+            <p id="cf-message-helper" class="input__helper" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div id="cf-consent-field" class="contact__regular-consent">
+          <label class="contact__regular-consent-control" for="cf-consent">
+            <input
+              id="cf-consent"
+              name="consent"
+              type="checkbox"
+              value="granted"
+              required
+              aria-describedby="cf-consent-helper"
+            />
+            <span class="contact__regular-consent-copy">{labels.consentShort}</span>
+          </label>
+          <details class="contact__regular-consent-details">
+            <summary>{labels.consentExpand}</summary>
+            <p class="contact__regular-consent-info">{labels.consent}</p>
+          </details>
+          <p id="cf-consent-helper" class="input__helper" aria-live="polite"></p>
+        </div>
+
+        <div class="contact__regular-actions">
+          <button type="submit" class="btn btn--primary">{labels.submit} <MailSend /></button>
+          <p class="contact__hint">{labels.hint}</p>
+          <span id="cf-status" class="contact__status" role="alert"></span>
+        </div>
+      </form>
+
+      <aside class="contact__booking" aria-labelledby="contact-booking-title">
+        <div class="contact__booking-top">
+          <h2 id="contact-booking-title" class="contact__booking-title">{labels.bookingTitle}</h2>
+          <p class="contact__booking-description">{labels.bookingDescription}</p>
+        </div>
+        <div class="contact__booking-bottom">
+        <a
+          class="btn btn--outline contact__booking-link"
+          href="tel:+48792300594"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Zadzwoń do mnie
+          <Voicemail />
+        </a>
+        <a
+          class="btn btn--outline contact__booking-link"
+          href={calendarUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {labels.bookingLink}
+          <Calendar />
+        </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { z } from "zod";
+  import { AsYouType, parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js";
+
+  const formattedPhoneSchema = z.string().transform((value, ctx) => {
+    const parsed = parsePhoneNumberFromString(value, { defaultCountry: "PL" });
+
+    if (!parsed?.isValid()) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Invalid phone number",
+      });
+      return z.NEVER;
+    }
+
+    return parsed.format("E.164");
+  });
+
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const status = document.getElementById("cf-status") as HTMLElement | null;
+
+  type FieldState = "neutral" | "warning" | "error" | "success";
+
+  function setFieldState(
+    field: HTMLElement | null,
+    control: HTMLElement | null,
+    helper: HTMLElement | null,
+    state: FieldState,
+    message = "",
+  ) {
+    if (field) {
+      if (state === "neutral") field.removeAttribute("data-state");
+      else field.dataset.state = state;
+    }
+
+    if (control) {
+      if (state === "error") control.setAttribute("aria-invalid", "true");
+      else control.removeAttribute("aria-invalid");
+
+      if (helper?.id) control.setAttribute("aria-describedby", helper.id);
+    }
+
+    if (helper) {
+      helper.textContent = message;
+      helper.classList.remove("input__helper--warning", "input__helper--error", "input__helper--success");
+      if (state !== "neutral") helper.classList.add(`input__helper--${state}`);
+    }
+  }
+
+  const floatingControls = Array.from(document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(".input__control"));
+  floatingControls.forEach((control) => {
+    const syncEmptyState = () => {
+      if (control.value.trim().length === 0) control.dataset.empty = "true";
+      else delete control.dataset.empty;
+    };
+
+    control.addEventListener("focus", () => delete control.dataset.empty);
+    control.addEventListener("input", syncEmptyState);
+    control.addEventListener("blur", syncEmptyState);
+    syncEmptyState();
+  });
+
+  const nameInput = document.getElementById("cf-name") as HTMLInputElement | null;
+  const nameField = nameInput?.closest<HTMLElement>(".form-group") || null;
+  const nameHelper = document.getElementById("cf-name-helper") as HTMLElement | null;
+  const messageInput = document.getElementById("cf-message") as HTMLTextAreaElement | null;
+  const messageField = messageInput?.closest<HTMLElement>(".form-group") || null;
+  const messageHelper = document.getElementById("cf-message-helper") as HTMLElement | null;
+  const consentInput = document.getElementById("cf-consent") as HTMLInputElement | null;
+  const consentField = consentInput?.closest<HTMLElement>(".contact__regular-consent") || null;
+  const consentHelper = document.getElementById("cf-consent-helper") as HTMLElement | null;
+
+  function resetFieldStates() {
+    setFieldState(nameField, nameInput, nameHelper, "neutral");
+    setFieldState(emailField, emailInput, document.getElementById("cf-email-helper"), "neutral");
+    setFieldState(phoneField, phoneInput, document.getElementById("cf-phone-helper"), "neutral");
+    setFieldState(topicField, topicSearch, document.getElementById("cf-topic-helper"), "neutral");
+    setFieldState(messageField, messageInput, messageHelper, "neutral");
+    consentInput?.setCustomValidity("");
+    setFieldState(consentField, consentInput, consentHelper, "neutral");
+  }
+
+  // ── Topic multi-select ──────────────────────────────────────────────────
+  const topicField = document.getElementById("cf-topic-field") as HTMLElement | null;
+  const topicControl = document.getElementById("cf-topic-control") as HTMLElement | null;
+  const topicTrigger = document.getElementById("cf-topic-trigger") as HTMLButtonElement | null;
+  const topicPopover = document.getElementById("cf-topic-popover") as HTMLElement | null;
+  const topicPills = document.getElementById("cf-topic-pills") as HTMLElement | null;
+  const topicInput = document.getElementById("cf-topic") as HTMLInputElement | null;
+  const serviceInput = document.getElementById("cf-service") as HTMLInputElement | null;
+  const topicSearch = document.getElementById("cf-topic-search") as HTMLInputElement | null;
+  const topicNoResults = document.getElementById("cf-topic-no-results") as HTMLElement | null;
+  const topicRemoveLabel = form?.dataset.topicRemove || "Usuń";
+  const topicOptions = Array.from(document.querySelectorAll<HTMLButtonElement>(".contact__regular-topic-option"));
+  const selectedTopics = new Map<string, string>();
+
+  function normalizeTopicSearch(value: string) {
+    return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+
+  function filterTopicOptions() {
+    const query = normalizeTopicSearch(topicSearch?.value || "");
+    let visibleCount = 0;
+
+    topicOptions.forEach((option) => {
+      const label = normalizeTopicSearch(option.dataset.label || option.textContent?.trim() || "");
+      const matches = query.length === 0 || label.includes(query);
+      option.hidden = !matches;
+      if (matches) visibleCount += 1;
+    });
+
+    if (topicNoResults) topicNoResults.hidden = visibleCount !== 0;
+  }
+
+  function updateTopicSelection() {
+    if (!topicPills || !topicInput || !serviceInput) return;
+
+    topicPills.replaceChildren();
+
+    selectedTopics.forEach((label, value) => {
+      const pill = document.createElement("span");
+      pill.className = "badge badge--tag contact__regular-topic-pill";
+
+      const pillLabel = document.createElement("span");
+      pillLabel.textContent = label;
+
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.className = "contact__regular-topic-remove";
+      removeButton.setAttribute("aria-label", `${topicRemoveLabel} ${label}`);
+      removeButton.dataset.value = value;
+      removeButton.textContent = "×";
+
+      pill.append(pillLabel, removeButton);
+      topicPills.append(pill);
+    });
+
+    const formatted = Array.from(selectedTopics.values()).join(", ");
+    topicInput.value = formatted;
+    serviceInput.value = formatted;
+
+    if (selectedTopics.size > 0) {
+      topicField?.setAttribute("data-active", "true");
+      setFieldState(topicField, topicSearch, document.getElementById("cf-topic-helper"), "neutral");
+    } else if (topicPopover?.getAttribute("data-open") !== "true") {
+      topicField?.removeAttribute("data-active");
+      setFieldState(topicField, topicSearch, document.getElementById("cf-topic-helper"), "neutral");
+    }
+
+    topicOptions.forEach((option) => {
+      option.setAttribute("aria-selected", String(selectedTopics.has(option.dataset.value || "")));
+    });
+  }
+
+  function closeTopicPopover() {
+    topicPopover?.removeAttribute("data-open");
+    topicTrigger?.setAttribute("aria-expanded", "false");
+    topicSearch?.setAttribute("aria-expanded", "false");
+    topicControl?.removeAttribute("data-open");
+    if (topicSearch) topicSearch.value = "";
+    filterTopicOptions();
+    if (selectedTopics.size === 0 && document.activeElement !== topicTrigger) {
+      topicField?.removeAttribute("data-active");
+    }
+  }
+
+  function openTopicPopover() {
+    if (!topicPopover || !topicTrigger) return;
+    if (topicSearch) topicSearch.value = "";
+    filterTopicOptions();
+    topicPopover.setAttribute("data-open", "true");
+    topicControl?.setAttribute("data-open", "true");
+    topicField?.setAttribute("data-active", "true");
+    topicTrigger.setAttribute("aria-expanded", "true");
+    topicSearch?.setAttribute("aria-expanded", "true");
+  }
+
+  topicSearch?.addEventListener("click", openTopicPopover);
+  topicSearch?.addEventListener("input", filterTopicOptions);
+  topicSearch?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      openTopicPopover();
+      topicOptions.find((option) => !option.hidden)?.focus();
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      openTopicPopover();
+      const visibleOptions = topicOptions.filter((option) => !option.hidden);
+      visibleOptions.at(-1)?.focus();
+    } else if (event.key === "Escape" && topicPopover?.getAttribute("data-open") === "true") {
+      event.preventDefault();
+      closeTopicPopover();
+      topicSearch?.focus();
+    }
+  });
+
+  topicTrigger?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (topicPopover?.getAttribute("data-open") === "true") closeTopicPopover();
+    else {
+      openTopicPopover();
+      topicSearch?.focus();
+    }
+  });
+
+  topicOptions.forEach((option) => {
+    option.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const value = option.dataset.value || "";
+      const label = option.dataset.label || option.textContent?.trim() || "";
+      if (selectedTopics.has(value)) selectedTopics.delete(value);
+      else selectedTopics.set(value, label);
+      updateTopicSelection();
+      topicSearch?.focus();
+    });
+
+    option.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeTopicPopover();
+        topicSearch?.focus();
+      } else if (event.key === "Home" || event.key === "End") {
+        event.preventDefault();
+        const visibleOptions = topicOptions.filter((item) => !item.hidden);
+        (event.key === "Home" ? visibleOptions[0] : visibleOptions.at(-1))?.focus();
+      } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const visibleOptions = topicOptions.filter((item) => !item.hidden);
+        const visibleIndex = visibleOptions.indexOf(option);
+        const offset = event.key === "ArrowDown" ? 1 : -1;
+        visibleOptions[(visibleIndex + offset + visibleOptions.length) % visibleOptions.length]?.focus();
+      }
+    });
+  });
+
+  topicPills?.addEventListener("click", (event) => {
+    const removeButton = (event.target as HTMLElement).closest<HTMLButtonElement>(".contact__regular-topic-remove");
+    if (!removeButton) return;
+    event.stopPropagation();
+    selectedTopics.delete(removeButton.dataset.value || "");
+    updateTopicSelection();
+    topicSearch?.focus();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!topicControl?.contains(event.target as Node)) closeTopicPopover();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && topicPopover?.getAttribute("data-open") === "true") {
+      closeTopicPopover();
+      topicSearch?.focus();
+    }
+  });
+
+  // ── Email / phone switch ────────────────────────────────────────────────
+  const channelRadios = Array.from(document.querySelectorAll<HTMLInputElement>(".contact__regular-channel-radio"));
+  const emailField = document.getElementById("cf-email-field") as HTMLElement | null;
+  const phoneField = document.getElementById("cf-phone-field") as HTMLElement | null;
+  const emailInput = document.getElementById("cf-email") as HTMLInputElement | null;
+  const phoneInput = document.getElementById("cf-phone") as HTMLInputElement | null;
+  const phonePrefixButton = document.getElementById("cf-phone-prefix") as HTMLButtonElement | null;
+  const phonePrefixList = document.getElementById("cf-phone-prefix-list") as HTMLElement | null;
+  const phonePrefixSearch = document.getElementById("cf-phone-prefix-search") as HTMLInputElement | null;
+  const phonePrefixNoResults = document.getElementById("cf-phone-prefix-no-results") as HTMLElement | null;
+  const phonePrefixOptions = Array.from(document.querySelectorAll<HTMLButtonElement>(".contact__regular-phone-prefix-options [data-prefix]"));
+
+  let phonePrefix = "+48";
+  let phonePrefixCountry: CountryCode = "PL";
+
+  function getPhoneDigits(value: string) {
+    return value.replace(/\D/g, "");
+  }
+
+  function formatPhoneLocal(prefix: string, value: string) {
+    const digits = getPhoneDigits(value);
+    const country = phonePrefixCountry;
+    return new AsYouType(country).input(digits).trim();
+  }
+
+  function setPhonePrefix(prefix: string, country = "PL") {
+    phonePrefix = prefix;
+    phonePrefixCountry = country as CountryCode;
+    if (phonePrefixButton) phonePrefixButton.textContent = prefix;
+    phonePrefixOptions.forEach((option) => {
+      option.setAttribute("aria-selected", String(option.dataset.prefix === prefix));
+    });
+  }
+
+  function updatePhoneState() {
+    if (!phoneInput) return;
+    phoneInput.setCustomValidity("");
+    const digits = getPhoneDigits(phoneInput.value);
+    if (!digits) {
+      setFieldState(phoneField, phoneInput, document.getElementById("cf-phone-helper"), "neutral");
+      return;
+    }
+
+    const fullPhone = `${phonePrefix}${digits}`;
+    const phoneResult = formattedPhoneSchema.safeParse(fullPhone);
+    if (phoneResult.success) {
+      setFieldState(phoneField, phoneInput, document.getElementById("cf-phone-helper"), "success", form?.dataset.validPhone || "");
+    } else {
+      setFieldState(phoneField, phoneInput, document.getElementById("cf-phone-helper"), "warning", form?.dataset.warningPhone || "");
+    }
+  }
+
+  function detectTypedPhonePrefix(value: string) {
+    const matchingOption = phonePrefixOptions
+      .slice()
+      .sort((a, b) => (b.dataset.prefix || "").length - (a.dataset.prefix || "").length)
+      .find((option) => value.startsWith(option.dataset.prefix || ""));
+    if (matchingOption?.dataset.prefix) {
+      setPhonePrefix(matchingOption.dataset.prefix, matchingOption.dataset.country || "PL");
+      if (phoneInput) {
+        phoneInput.value = formatPhoneLocal(matchingOption.dataset.prefix, value.slice(matchingOption.dataset.prefix.length));
+      }
+    }
+  }
+
+  phoneInput?.addEventListener("input", () => {
+    if (!phoneInput) return;
+    phoneInput.setCustomValidity("");
+    if (phoneInput.value.startsWith("+")) detectTypedPhonePrefix(phoneInput.value);
+    else phoneInput.value = formatPhoneLocal(phonePrefix, phoneInput.value);
+    updatePhoneState();
+  });
+
+  phoneInput?.addEventListener("blur", () => {
+    if (!phoneInput) return;
+    const digits = getPhoneDigits(phoneInput.value);
+    const fullPhone = `${phonePrefix}${digits}`;
+    if (!digits) {
+      phoneInput.setCustomValidity(form?.dataset.invalidPhone || "Podaj poprawny numer telefonu.");
+      setFieldState(phoneField, phoneInput, document.getElementById("cf-phone-helper"), "error", form?.dataset.invalidPhone || "Podaj poprawny numer telefonu.");
+    } else if (!formattedPhoneSchema.safeParse(fullPhone).success) {
+      phoneInput.setCustomValidity(form?.dataset.invalidPhone || "Podaj poprawny numer telefonu.");
+      setFieldState(phoneField, phoneInput, document.getElementById("cf-phone-helper"), "error", form?.dataset.invalidPhone || "Podaj poprawny numer telefonu.");
+    }
+  });
+
+  function normalizePhonePrefixSearch(value: string) {
+    return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+
+  function filterPhonePrefixOptions() {
+    const query = normalizePhonePrefixSearch(phonePrefixSearch?.value || "");
+    let visibleCount = 0;
+
+    phonePrefixOptions.forEach((option) => {
+      const searchableText = normalizePhonePrefixSearch(`${option.textContent?.trim() || ""} ${option.dataset.prefix || ""}`);
+      const matches = query.length === 0 || searchableText.includes(query);
+      option.hidden = !matches;
+      if (matches) visibleCount += 1;
+    });
+
+    if (phonePrefixNoResults) phonePrefixNoResults.hidden = visibleCount !== 0;
+  }
+
+  function closePhonePrefix(restoreFocus = false) {
+    phonePrefixList?.removeAttribute("data-open");
+    phonePrefixButton?.setAttribute("aria-expanded", "false");
+    phonePrefixOptions.forEach((option) => option.setAttribute("tabindex", "-1"));
+    if (phonePrefixSearch) phonePrefixSearch.value = "";
+    filterPhonePrefixOptions();
+    if (restoreFocus) phonePrefixButton?.focus();
+  }
+
+  function openPhonePrefix(moveFocus = true) {
+    if (!phonePrefixList || !phonePrefixButton) return;
+    if (phonePrefixSearch) phonePrefixSearch.value = "";
+    filterPhonePrefixOptions();
+    phonePrefixList.setAttribute("data-open", "true");
+    phonePrefixButton.setAttribute("aria-expanded", "true");
+    phonePrefixOptions.forEach((option) => option.setAttribute("tabindex", "-1"));
+    const selected = phonePrefixOptions.find((option) => option.dataset.prefix === phonePrefix && !option.hidden) || phonePrefixOptions.find((option) => !option.hidden);
+    if (selected) selected.setAttribute("tabindex", "0");
+    if (moveFocus) phonePrefixSearch?.focus();
+  }
+
+  phonePrefixButton?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const isOpen = phonePrefixList?.getAttribute("data-open") === "true";
+    if (isOpen) closePhonePrefix(true);
+    else openPhonePrefix(true);
+  });
+
+  phonePrefixButton?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      openPhonePrefix(true);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      openPhonePrefix(false);
+      const visibleOptions = phonePrefixOptions.filter((option) => !option.hidden);
+      visibleOptions.at(-1)?.focus();
+    } else if (event.key === "Escape" && phonePrefixList?.getAttribute("data-open") === "true") {
+      event.preventDefault();
+      closePhonePrefix(true);
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      openPhonePrefix(false);
+      const visibleOptions = phonePrefixOptions.filter((option) => !option.hidden);
+      (event.key === "Home" ? visibleOptions[0] : visibleOptions.at(-1))?.focus();
+    }
+  });
+
+  phonePrefixSearch?.addEventListener("input", filterPhonePrefixOptions);
+  phonePrefixSearch?.addEventListener("keydown", (event) => {
+    const visibleOptions = () => phonePrefixOptions.filter((option) => !option.hidden);
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      visibleOptions()[0]?.focus();
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      visibleOptions().at(-1)?.focus();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      closePhonePrefix(true);
+    } else if (event.key === "Enter") {
+      const firstVisible = visibleOptions()[0];
+      if (firstVisible) {
+        event.preventDefault();
+        setPhonePrefix(firstVisible.dataset.prefix || "+48", firstVisible.dataset.country || "PL");
+        if (phoneInput?.value) updatePhoneState();
+        closePhonePrefix();
+        phoneInput?.focus();
+      }
+    }
+  });
+
+  phonePrefixOptions.forEach((option) => {
+    option.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setPhonePrefix(option.dataset.prefix || "+48", option.dataset.country || "PL");
+      if (phoneInput?.value) updatePhoneState();
+      closePhonePrefix();
+      phoneInput?.focus();
+    });
+
+    option.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closePhonePrefix(true);
+      } else if (event.key === "Home" || event.key === "End") {
+        event.preventDefault();
+        const visibleOptions = phonePrefixOptions.filter((item) => !item.hidden);
+        (event.key === "Home" ? visibleOptions[0] : visibleOptions.at(-1))?.focus();
+      } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const visibleOptions = phonePrefixOptions.filter((item) => !item.hidden);
+        const visibleIndex = visibleOptions.indexOf(option);
+        const offset = event.key === "ArrowDown" ? 1 : -1;
+        visibleOptions[(visibleIndex + offset + visibleOptions.length) % visibleOptions.length]?.focus();
+      } else if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        setPhonePrefix(option.dataset.prefix || "+48", option.dataset.country || "PL");
+        if (phoneInput?.value) updatePhoneState();
+        closePhonePrefix();
+        phoneInput?.focus();
+      }
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!phonePrefixList?.contains(event.target as Node) && !phonePrefixButton?.contains(event.target as Node)) {
+      closePhonePrefix();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && phonePrefixList?.getAttribute("data-open") === "true") {
+      event.preventDefault();
+      closePhonePrefix(true);
+    }
+  });
+
+  function activateChannel(channel: "email" | "phone", focusPanel = false) {
+    const isEmail = channel === "email";
+    channelRadios.forEach((radio) => {
+      radio.checked = radio.value === channel;
+    });
+
+    if (emailField) emailField.hidden = !isEmail;
+    if (phoneField) phoneField.hidden = isEmail;
+    if (emailInput) {
+      emailInput.disabled = !isEmail;
+      emailInput.required = isEmail;
+    }
+    if (phoneInput) {
+      phoneInput.disabled = isEmail;
+      phoneInput.required = !isEmail;
+    }
+
+    if (focusPanel) {
+      if (isEmail) emailInput?.focus();
+      else phoneInput?.focus();
+    }
+  }
+
+  channelRadios.forEach((radio) => {
+    radio.addEventListener("change", () => {
+      if (radio.checked) activateChannel(radio.value === "phone" ? "phone" : "email", true);
+    });
+  });
+
+  nameInput?.addEventListener("input", () => {
+    if (!nameInput) return;
+    nameInput.setCustomValidity("");
+    const length = nameInput.value.trim().length;
+    if (length === 0) setFieldState(nameField, nameInput, nameHelper, "neutral");
+    else if (length < 2) setFieldState(nameField, nameInput, nameHelper, "warning", form?.dataset.warningName || "");
+    else setFieldState(nameField, nameInput, nameHelper, "neutral");
+  });
+
+  nameInput?.addEventListener("blur", () => {
+    if (!nameInput) return;
+    if (nameInput.value.trim().length === 0) {
+      nameInput.setCustomValidity(form?.dataset.requiredName || "Podaj imię i nazwisko.");
+      setFieldState(nameField, nameInput, nameHelper, "error", form?.dataset.requiredName || "Podaj imię i nazwisko.");
+    }
+  });
+
+  emailInput?.addEventListener("input", () => {
+    if (!emailInput) return;
+    emailInput.setCustomValidity("");
+    const value = emailInput.value.trim();
+    if (!value) setFieldState(emailField, emailInput, document.getElementById("cf-email-helper"), "neutral");
+    else if (z.string().trim().email().safeParse(value).success) {
+      setFieldState(emailField, emailInput, document.getElementById("cf-email-helper"), "success", form?.dataset.validEmail || "");
+    } else {
+      setFieldState(emailField, emailInput, document.getElementById("cf-email-helper"), "warning", form?.dataset.warningEmail || "");
+    }
+  });
+
+  emailInput?.addEventListener("blur", () => {
+    if (!emailInput) return;
+    const value = emailInput.value.trim();
+    if (value && !z.string().trim().email().safeParse(value).success) {
+      setFieldState(emailField, emailInput, document.getElementById("cf-email-helper"), "error", form?.dataset.invalidEmail || "Podaj poprawny adres e-mail.");
+    }
+  });
+
+  messageInput?.addEventListener("input", () => {
+    if (!messageInput) return;
+    messageInput.setCustomValidity("");
+    const length = messageInput.value.trim().length;
+    if (length === 0) setFieldState(messageField, messageInput, messageHelper, "neutral");
+    else if (length < 10) setFieldState(messageField, messageInput, messageHelper, "warning", form?.dataset.warningMessage || "");
+    else setFieldState(messageField, messageInput, messageHelper, "neutral");
+  });
+
+  consentInput?.addEventListener("change", () => {
+    if (!consentInput) return;
+    consentInput.setCustomValidity("");
+    setFieldState(
+      consentField,
+      consentInput,
+      consentHelper,
+      consentInput.checked ? "success" : "neutral",
+    );
+  });
+
+  messageInput?.addEventListener("blur", () => {
+    if (!messageInput) return;
+    if (messageInput.value.trim().length === 0) {
+      messageInput.setCustomValidity(form?.dataset.requiredMessage || "Napisz wiadomość.");
+      setFieldState(messageField, messageInput, messageHelper, "error", form?.dataset.requiredMessage || "Napisz wiadomość.");
+    }
+  });
+
+  // ── Form submission ─────────────────────────────────────────────────────
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const channel = channelRadios.find((radio) => radio.checked)?.value === "phone" ? "phone" : "email";
+    emailInput?.setCustomValidity("");
+    phoneInput?.setCustomValidity("");
+
+    if (nameInput && nameInput.value.trim().length === 0) {
+      nameInput.setCustomValidity(form?.dataset.requiredName || "Podaj imię i nazwisko.");
+      setFieldState(nameField, nameInput, nameHelper, "error", form?.dataset.requiredName || "Podaj imię i nazwisko.");
+    } else if (nameInput) {
+      setFieldState(nameField, nameInput, nameHelper, "neutral");
+    }
+
+    if (consentInput && !consentInput.checked) {
+      consentInput.setCustomValidity(form?.dataset.requiredConsent || "Consent required.");
+      setFieldState(consentField, consentInput, consentHelper, "error", form?.dataset.requiredConsent || "Consent required.");
+    } else {
+      consentInput?.setCustomValidity("");
+      setFieldState(consentField, consentInput, consentHelper, consentInput?.checked ? "success" : "neutral");
+    }
+
+    if (messageInput && messageInput.value.trim().length === 0) {
+      messageInput.setCustomValidity(form?.dataset.requiredMessage || "Napisz wiadomość.");
+      setFieldState(messageField, messageInput, messageHelper, "error", form?.dataset.requiredMessage || "Napisz wiadomość.");
+    } else if (messageInput) {
+      setFieldState(messageField, messageInput, messageHelper, "neutral");
+    }
+
+    let e164Phone = "";
+
+    if (channel === "email" && emailInput) {
+      const emailResult = z.string().trim().email().safeParse(emailInput.value);
+      if (!emailResult.success) {
+        emailInput.setCustomValidity(form?.dataset.invalidEmail || "Podaj poprawny adres e-mail.");
+        setFieldState(emailField, emailInput, document.getElementById("cf-email-helper"), "error", form?.dataset.invalidEmail || "Podaj poprawny adres e-mail.");
+        emailInput.reportValidity();
+        return;
+      }
+      emailInput.value = emailResult.data;
+      setFieldState(emailField, emailInput, document.getElementById("cf-email-helper"), "success", form?.dataset.validEmail || "");
+    } else if (channel === "phone" && phoneInput) {
+      const fullPhone = `${phonePrefix}${getPhoneDigits(phoneInput.value)}`;
+      const phoneResult = formattedPhoneSchema.safeParse(fullPhone);
+      if (!phoneResult.success) {
+        phoneInput.setCustomValidity(form?.dataset.invalidPhone || "Podaj poprawny numer telefonu.");
+        setFieldState(phoneField, phoneInput, document.getElementById("cf-phone-helper"), "error", form?.dataset.invalidPhone || "Podaj poprawny numer telefonu.");
+        phoneInput.reportValidity();
+        return;
+      }
+      e164Phone = phoneResult.data;
+      phoneInput.value = formatPhoneLocal(phonePrefix, getPhoneDigits(phoneInput.value));
+      setFieldState(phoneField, phoneInput, document.getElementById("cf-phone-helper"), "success", form?.dataset.validPhone || "");
+    }
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const submitButton = form.querySelector<HTMLButtonElement>("[type='submit']");
+    submitButton?.setAttribute("aria-disabled", "true");
+
+    const payload = Object.fromEntries(new FormData(form).entries()) as Record<string, unknown>;
+    payload.channel = channel;
+    payload.topic = topicInput?.value || "";
+    payload.service = serviceInput?.value || payload.topic;
+
+    if (channel === "phone" && phoneInput) {
+      payload.phone = e164Phone;
+      payload.email = "";
+    } else if (emailInput) {
+      payload.email = emailInput.value;
+      payload.phone = "";
+    }
+
+    try {
+      const response = await fetch("https://sultanowski-contact-api.sultanowski-d.workers.dev", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+      if (status) {
+        status.dataset.status = "success";
+        status.textContent = form.dataset.success || "Wiadomość wysłana!";
+      }
+
+      form.reset();
+      resetFieldStates();
+      selectedTopics.clear();
+      updateTopicSelection();
+      closeTopicPopover();
+      setPhonePrefix("+48", "PL");
+      if (phoneInput) phoneInput.value = "";
+      activateChannel("email");
+    } catch {
+      if (status) {
+        status.dataset.status = "error";
+        status.textContent = form.dataset.error || "Coś poszło nie tak.";
+      }
+    } finally {
+      submitButton?.removeAttribute("aria-disabled");
+    }
+  });
+</script>

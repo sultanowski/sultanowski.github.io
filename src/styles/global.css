@@ -30,7 +30,24 @@ body {
 }
 
 body {
-  @apply font-inter bg-blue-100 text-(--font-color);
+  @apply font-inter text-base bg-blue-100 text-(--font-color);
+}
+
+.skip-link {
+  @apply fixed left-4 top-4 z-[10000] -translate-y-24 rounded-sm bg-white px-4 py-3 text-blue-800 shadow-lg no-underline;
+  transition: transform 120ms ease;
+}
+
+.skip-link:focus {
+  @apply translate-y-0 outline-2 outline-offset-2 outline-blue-600;
+}
+
+.skip-link:focus-visible {
+  @apply translate-y-0;
+}
+
+main[tabindex="-1"]:focus {
+  outline: none;
 }
 
 h1,
@@ -42,18 +59,16 @@ h6 {
   @apply font-intertight;
 }
 
-/* 1. Elements */
 @import "./elements/_buttons.css";
 @import "./elements/_inputs.css";
 @import "./elements/_badges.css";
 
-/* 2. Layout */
 @import "./layout/_container.css";
 @import "./layout/_navigation.css";
 @import "./layout/_footer.css";
 
-/* 3. Components */
 @import "./components/_hero.css";
-@import "./components/_projects-slider.css";
 @import "./components/_contact.css";
 @import "./components/_legal-page.css";
+@import "./components/_status-page.css";
+@import "./components/_cookie-consent.css";

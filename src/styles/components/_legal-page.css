@@ -1,58 +1,73 @@
-/* ==========================================================================
-   Components: Legal Pages
-   ========================================================================== */
 
 .legal-page {
-  @apply fl-py-12/24 max-w-4xl;
+  @apply w-full max-w-none fl-pt-24/32 pb-12;
 }
 
 .legal-page__header {
   @apply fl-mb-12/24;
 }
 
-.legal-page__eyebrow {
-  @apply font-mono text-xs uppercase tracking-wider text-blue-600 mb-3;
-}
-
 .legal-page__title {
-  @apply fl-text-3xl/6xl font-semibold leading-tight text-blue-800 mb-8;
+  @apply fl-text-3xl/6xl font-semibold leading-tight text-blue-800 mb-4;
 }
 
-.legal-page__notice {
-  @apply bg-white border border-blue-200/60 p-5 leading-relaxed;
+.legal-page__summary {
+  @apply max-w-prose leading-relaxed text-blue-700;
 }
 
 .legal-page__content {
-  @apply flex flex-col gap-10;
+  @apply flex flex-col;
 }
 
+.legal-page__content h2,
 .legal-page__section h2 {
-  @apply fl-text-xl/2xl font-semibold text-blue-800 mb-4;
+  @apply fl-text-xl/2xl font-semibold text-blue-800 mb-4 mt-10;
 }
 
+.legal-page__content h2:first-child,
+.legal-page__section h2 {
+  @apply mt-0;
+}
+
+.legal-page__content ol,
+.legal-page__content ul,
 .legal-page__section ol,
 .legal-page__section ul {
   @apply pl-6 flex flex-col gap-3 leading-relaxed;
 }
 
+.legal-page__content ol,
 .legal-page__section ol {
   list-style: decimal;
 }
 
+.legal-page__content ul,
 .legal-page__section ul {
   list-style: disc;
 }
 
+.legal-page__content li::marker,
 .legal-page__section li::marker {
   @apply text-blue-600;
 }
 
+.legal-page__content li > ul,
+.legal-page__content li > ol,
 .legal-page__section li > ul,
 .legal-page__section li > ol {
   @apply mt-3;
 }
 
-.legal-page__section a,
-.legal-page__notice a {
+.legal-page__content p,
+.legal-page__section p {
+  @apply leading-relaxed;
+}
+
+.legal-page__content a,
+.legal-page__section a {
   @apply underline underline-offset-2 text-blue-800 hover:text-blue-600;
+}
+
+.legal-page__content code {
+  @apply font-mono text-sm bg-blue-50 px-1 py-0.5;
 }

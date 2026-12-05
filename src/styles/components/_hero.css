@@ -1,8 +1,4 @@
-/* ==========================================================================
-   Components: Hero Section (Desktop & Mobile)
-   ========================================================================== */
 
-/* --- Headings & Typography --- */
 .hero__heading-container {
   @apply z-0;
 }
@@ -28,32 +24,15 @@
   @apply inline-block;
 }
 
-/* --- Dynamic Headline Slots --- */
-
-.hero-headline__word {
-  @apply inline-block relative;
-  /* min-width is set dynamically by JS measureTextWidth on each word change */
-
-  &[class*="--accent"] {
-    @apply text-blue-600;
-  }
-
-  /* Lighter color for object and effect words (2nd and 3rd dynamic words) */
-  &[class*="--light"] {
-    @apply text-blue-500;
-  }
-}
 
 .hero-headline__word-text {
   @apply inline-block;
 }
 
-/* Mobile word slots */
 .word-slot {
   @apply relative inline-block;
 }
 
-/* --- Desktop Layout --- */
 .hero-desktop {
   @apply hidden lg:block relative;
 }
@@ -82,34 +61,29 @@
   @apply h-px flex-1 bg-blue-300/80;
 }
 
-.hero-desktop__blobs {
-  @apply absolute bottom-0 -left-[2.64rem] overflow-hidden fl-max-h-12/40 fl-mt-[-3rem]/[-10rem];
-}
 
-.hero-desktop__blob-track {
-  @apply flex w-screen;
-}
-
-.hero-blob {
-  @apply flex-1 h-[25vw] aspect-square rounded-r-full bg-blue-600;
-  transition: border-radius 80ms linear;
-}
-
-/* --- Slide Anatomy --- */
 .hero-slide {
   @apply flex flex-col gap-4;
 }
 
 .hero-slide__header {
-  @apply flex items-center justify-between gap-4;
+  @apply flex flex-col! items-start gap-4 text-left flex-wrap;
+
+  @media (min-width: 992px) {
+    @apply flex-row! justify-between;
+  }
 }
 
 .hero-slide__title {
-  @apply fl-text-2xl/4xl font-semibold;
+  @apply fl-text-2xl/4xl font-semibold text-nowrap;
 }
 
 .hero-slide__tags {
-  @apply flex flex-wrap justify-end gap-2;
+  @apply flex flex-wrap justify-start gap-2;
+
+  @media (min-width: 992px) {
+    @apply justify-end;
+  }
 }
 
 .hero-slide__description,
@@ -117,7 +91,6 @@
   @apply text-base/relaxed opacity-90;
 }
 
-/* --- Mobile Layout --- */
 .hero-mobile {
   @apply block lg:hidden relative pt-6 pb-0 fl-pt-24/32;
 }
@@ -139,7 +112,7 @@
 }
 
 .hero-mobile__notice-text {
-  @apply font-mono text-xs uppercase opacity-70 flex items-center gap-2;
+  @apply font-mono text-base uppercase opacity-70 flex items-center gap-2;
 }
 
 .hero-mobile__card {
@@ -172,7 +145,7 @@
 
 .hero-mobile__description,
 .hero-mobile__about {
-  @apply text-sm/relaxed opacity-90;
+  @apply text-base/relaxed opacity-90;
 }
 
 .hero-mobile__controls {
@@ -183,7 +156,6 @@
   @apply h-px flex-1 bg-blue-200;
 }
 
-/* --- Image Containers --- */
 .hero-image-slide {
   @apply h-[25rem] w-full flex items-center justify-center bg-blue-100/50;
 }
@@ -200,7 +172,6 @@
   @apply w-full h-full object-cover;
 }
 
-/* --- Swiper Overrides & Cross-Fade Blur Transitions --- */
 .hero-image-swiper {
   @apply h-full w-full border-blue-200/50 bg-blue-50;
   overflow: visible !important;

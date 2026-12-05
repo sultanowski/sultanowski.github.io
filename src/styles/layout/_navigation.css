@@ -1,12 +1,9 @@
-/* ==========================================================================
-   Layout: Navigation & Header
-   ========================================================================== */
 
 .site-header {
   @apply fixed top-0 z-[9999] w-full transition-colors duration-200;
 
   &[class*="--menu-open"] {
-    @apply bg-white/95 backdrop-blur-md;
+    @apply bg-white;
   }
 }
 
@@ -47,7 +44,7 @@
 }
 
 .nav-brand__subtitle {
-  @apply text-xs;
+  @apply text-base;
 }
 
 .site-nav {
@@ -63,7 +60,7 @@
 }
 
 .site-nav__link {
-  @apply font-mono text-sm text-blue-800 no-underline hover:text-blue-600 transition-colors inline-flex items-center;
+  @apply font-mono text-base text-blue-800 no-underline hover:text-blue-600 transition-colors inline-flex items-center;
 
   &[class*="--disabled"] {
     @apply text-blue-300 cursor-not-allowed pointer-events-none;
@@ -74,17 +71,13 @@
   @apply flex gap-6 list-none m-0 p-0;
 }
 
-.site-nav__cta {
-  @apply no-underline;
-}
 
-/* Language Switcher */
 .site-nav__lang-switcher {
   @apply flex items-center gap-1;
 }
 
 .site-nav__lang {
-  @apply font-mono text-xs text-blue-400 no-underline hover:text-blue-600 transition-colors px-1 py-0.5;
+  @apply font-mono text-base text-blue-400 no-underline hover:text-blue-600 transition-colors px-1 py-0.5;
 
   &[class*="--active"] {
     @apply text-blue-800 font-semibold;
@@ -92,22 +85,19 @@
 }
 
 .site-nav__lang-separator {
-  @apply text-blue-300 text-xs;
+  @apply text-blue-300 text-base;
 }
 
-/* ==========================================================================
-   Layout: Mobile Navigation
-   ========================================================================== */
 
 .mobile-nav {
-  @apply md:hidden w-full overflow-hidden transition-all duration-300 ease-in-out border-b border-transparent;
+  @apply md:hidden w-full overflow-hidden bg-white transition-all duration-300 ease-in-out border-b border-transparent;
   max-height: 0;
   opacity: 0;
   pointer-events: none;
   visibility: hidden;
 
   &[class*="--open"] {
-    @apply border-blue-200/60 shadow-lg shadow-blue-900/5;
+    @apply bg-white border-blue-200/60 shadow-lg shadow-blue-900/5;
     max-height: 24rem;
     opacity: 1;
     pointer-events: auto;
@@ -139,13 +129,12 @@
   }
 }
 
-/* Mobile Language Switcher */
 .mobile-nav__lang-switcher {
   @apply flex items-center gap-2 py-1;
 }
 
 .mobile-nav__lang {
-  @apply font-mono text-sm text-blue-400 no-underline hover:text-blue-600 transition-colors px-2 py-1;
+  @apply font-mono text-base text-blue-400 no-underline hover:text-blue-600 transition-colors px-2 py-1;
 
   &[class*="--active"] {
     @apply text-blue-800 font-semibold;
@@ -153,16 +142,9 @@
 }
 
 .mobile-nav__lang-separator {
-  @apply text-blue-300 text-sm;
+  @apply text-blue-300 text-base;
 }
 
-.mobile-nav__actions {
-  @apply pt-4 border-t border-blue-200/50 flex flex-col;
-}
-
-.mobile-nav__cta {
-  @apply w-full text-center no-underline py-2.5;
-}
 
 .mobile-nav__backdrop {
   @apply fixed inset-0 bg-blue-950/20 backdrop-blur-[2px] -z-10 md:hidden transition-opacity duration-300 pointer-events-none opacity-0;

@@ -1,8 +1,4 @@
-/* ==========================================================================
-   Components: Contact Section — Fill-in-the-Blanks Form
-   ========================================================================== */
 
-/* --- Section Shell --- */
 .contact {
   @apply relative bg-white;
 }
@@ -11,7 +7,18 @@
   @apply fl-pt-24/32 pb-12 flex flex-col justify-between;
 }
 
-/* --- Prose Sentence + Inline Fields --- */
+.contact__header {
+  @apply mb-8 md:mb-10 flex flex-col gap-2;
+}
+
+.contact__heading {
+  @apply font-intertight fl-text-3xl/5xl font-semibold leading-tight text-blue-800;
+}
+
+.contact__summary {
+  @apply max-w-2xl text-base md:text-lg leading-relaxed text-blue-800/80;
+}
+
 .contact__sentence {
   @apply font-intertight font-semibold leading-tight tracking-tight text-blue-800;
   font-size: var(--contact-font-size, clamp(1.5rem, 4vw, 3.5rem));
@@ -21,20 +28,15 @@
   @apply mt-1;
 }
 
-/* Each word/phrase chunk that is plain text */
 .contact__word {
   @apply inline;
 }
 
-.contact__word--accent {
-  @apply text-blue-600;
-}
 
 .contact__word--separator {
   @apply text-blue-300 font-normal select-none;
 }
 
-/* Inline text field: renders as a styled underline input inside prose */
 .contact__field-wrapper {
   @apply inline-flex flex-col items-start relative;
 }
@@ -65,62 +67,102 @@
   @apply text-blue-300;
 }
 
-.contact__field--error {
-  @apply border-red-500 text-red-600;
+
+.contact__field-wrapper[hidden],
+.contact__phone-prefix-list[hidden] {
+  display: none;
 }
 
-/* --- Topic Multi-Select: Trigger + Pill Popover --- */
+.contact__field-wrapper--phone {
+  @apply relative;
+}
+
+.contact__phone-control {
+  @apply inline-flex items-baseline gap-1 border-b-2 border-blue-600;
+}
+
+.contact__phone-prefix {
+  @apply inline-flex items-center justify-center bg-blue-600 text-white border-0 px-2 py-0.5 font-mono text-sm leading-tight cursor-pointer transition-colors;
+
+  &:hover,
+  &:focus-visible {
+    @apply bg-blue-700 outline-none;
+  }
+}
+
+.contact__phone-prefix-list {
+  @apply hidden absolute left-0 top-[calc(100%+8px)] min-w-[220px] flex-col gap-1 bg-white border border-blue-600 shadow-xl shadow-blue-900/10 z-50 p-2;
+
+  &[data-open="true"] {
+    @apply flex;
+  }
+}
+
+.contact__phone-prefix-list button {
+  @apply w-full text-left border-0 border-b border-blue-100 px-2 py-2 font-mono text-sm text-blue-800 cursor-pointer transition-colors;
+
+  &[aria-selected="true"] {
+    @apply bg-blue-600 text-white border-blue-600;
+  }
+
+  &:hover:not([aria-selected="true"]),
+  &:focus-visible:not([aria-selected="true"]) {
+    @apply bg-blue-50 outline-none;
+  }
+}
+
+.contact__field-wrapper--phone .contact__field {
+  border-bottom: 0;
+  min-width: 12ch;
+}
+
 .contact__topic-select {
   @apply inline-flex relative align-baseline;
 }
 
-.contact__topic-trigger {
-  @apply inline-flex items-baseline gap-1 bg-transparent border-0 border-b-2 border-blue-600 text-blue-600 font-intertight font-semibold leading-tight tracking-tight cursor-pointer;
-  @apply hover:text-blue-700 hover:border-blue-700 focus:outline-none focus:border-blue-800 transition-colors;
-  font-size: inherit;
-  line-height: inherit;
-  font-weight: inherit;
-  letter-spacing: inherit;
-  padding: 0 0.1em;
-  vertical-align: baseline;
-  text-align: left;
-}
+.contact__topic-control {
+  @apply inline-flex items-baseline flex-wrap gap-1 bg-transparent border-b-2 border-blue-600 text-blue-600 transition-colors;
 
-/* Zero layout shift shuffler container */
-.contact__topic-shuffler {
-  @apply inline-grid align-baseline text-left;
-  grid-template-columns: 1fr;
-  grid-template-rows: 1fr;
-}
-
-.contact__topic-shuffler-item {
-  grid-area: 1 / 1;
-  @apply opacity-0 invisible select-none pointer-events-none;
-  transition: opacity 400ms cubic-bezier(0.4, 0, 0.2, 1), visibility 400ms ease;
-  white-space: nowrap;
-
-  &[class*="--active"] {
-    @apply opacity-100 visible;
+  &[data-open="true"] {
+    @apply border-blue-800;
   }
 }
 
-/* Placeholder styling when no topic is selected */
-.contact__topic-trigger[data-placeholder="true"] {
-  @apply border-blue-300 text-blue-300;
+.contact__topic-tags {
+  @apply inline-flex flex-wrap gap-1 items-baseline;
 }
 
-.contact__topic-trigger[data-placeholder="true"] .contact__topic-chevron {
-  @apply text-blue-300;
+.contact__topic-tag {
+  @apply inline-flex items-center gap-1 bg-blue-600 text-white px-2 py-0.5 font-mono text-sm leading-tight;
 }
 
-.contact__topic-selected {
-  @apply inline text-blue-600 font-intertight font-semibold;
+.contact__topic-tag-remove {
+  @apply inline-flex items-center justify-center w-4 h-4 text-white/80 cursor-pointer leading-none;
+
+  &:hover,
+  &:focus-visible {
+    @apply text-white bg-white/20 outline-none;
+  }
+}
+
+.contact__topic-search {
+  @apply min-w-[10ch] max-w-[18ch] bg-transparent border-0 text-blue-600 font-intertight font-semibold leading-tight tracking-tight outline-none;
   font-size: inherit;
   line-height: inherit;
+  width: clamp(10ch, 15ch, 18ch);
+  padding: 0 0.1em;
+
+  &::placeholder {
+    @apply text-blue-300;
+  }
+}
+
+.contact__topic-trigger {
+  @apply inline-flex items-center justify-center bg-transparent border-0 text-blue-600 cursor-pointer p-0 self-center;
 }
 
 .contact__topic-chevron {
-  @apply inline-block text-blue-600 transition-transform duration-200 self-center;
+  @apply inline-block text-blue-600 transition-transform duration-200;
   width: 0.45em;
   height: 0.45em;
 
@@ -129,7 +171,6 @@
   }
 }
 
-/* Popover panel containing pill buttons */
 .contact__topic-popover {
   @apply hidden flex-col gap-3 bg-white border border-blue-600 shadow-xl shadow-blue-900/10 z-50 px-4 py-3;
   position: absolute;
@@ -144,27 +185,34 @@
 }
 
 .contact__topic-popover-label {
-  @apply font-mono text-[10px] uppercase tracking-wider text-blue-800/60;
+  @apply font-mono text-base uppercase tracking-wider text-blue-800/60;
 }
 
-/* Pill toggle buttons — the original "checkbox" style */
 .contact__service-group {
-  @apply inline-flex flex-wrap gap-x-2 gap-y-2 align-baseline;
+  @apply flex flex-col gap-1 align-baseline;
 }
 
 .contact__service-btn {
-  @apply inline-flex items-center font-mono font-medium text-xs uppercase tracking-wider border border-blue-600 text-blue-600 px-3 py-1.5 cursor-pointer transition-colors select-none leading-tight;
+  @apply w-full inline-flex items-center justify-between font-mono font-medium text-base text-left text-blue-800 border-0 border-b border-blue-100 px-2 py-2 cursor-pointer transition-colors select-none leading-tight;
 
   &[aria-pressed="true"] {
     @apply bg-blue-600 text-white border-blue-600;
   }
 
-  &:hover:not([aria-pressed="true"]) {
-    @apply bg-blue-50;
+  &:hover:not([aria-pressed="true"]),
+  &:focus-visible:not([aria-pressed="true"]) {
+    @apply bg-blue-50 outline-none;
   }
 }
 
-/* Contact channel toggles — inline indexed text */
+.contact__topic-no-results {
+  @apply m-0 font-mono text-base text-blue-800/60;
+
+  &[hidden] {
+    @apply hidden;
+  }
+}
+
 .contact__channel-group {
   @apply inline align-baseline;
 }
@@ -186,31 +234,22 @@
   }
 }
 
-/* Superscript index number next to each channel option */
-.contact__channel-index {
-  @apply font-mono text-blue-400 align-super;
-  font-size: 0.4em;
-  line-height: 0;
-}
 
-/* --- Action Row --- */
 .contact__actions {
   @apply flex items-center gap-6 mt-auto pt-16;
 }
 
-/* submit button */
 .contact__submit {
-  @apply inline-flex items-center justify-center font-mono font-medium transition-colors cursor-pointer text-sm;
+  @apply inline-flex items-center justify-center font-mono font-medium transition-colors cursor-pointer text-base;
   @apply bg-blue-600 text-white hover:bg-blue-700 px-4 py-2;
 }
 
 .contact__hint {
-  @apply font-mono text-xs text-blue-800/50;
+  @apply font-mono text-base text-blue-800/50;
 }
 
-/* --- Success / Error State --- */
 .contact__status {
-  @apply hidden font-mono text-sm;
+  @apply hidden font-mono text-base;
 
   &[data-status="success"] {
     @apply block text-blue-600;
@@ -221,7 +260,420 @@
   }
 }
 
-/* --- Decorative accent line above section --- */
+.contact__regular-grid {
+  @apply grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 lg:gap-12 items-start;
+}
+
+.contact__regular-form {
+  @apply col-span-2 flex flex-col gap-6 w-full;
+}
+
+.contact__regular-fields {
+  @apply grid grid-cols-1 md:grid-cols-4 gap-6;
+}
+
+.contact__regular-topic,
+.contact__regular-message,
+.contact__regular-base {
+  @apply col-span-4
+}
+
+.contact__regular-base {
+  @apply grid grid-cols-2 gap-6 w-full;
+}
+
+.contact__regular-contact {
+  @apply grid col-span-4 gap-6 w-full;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.contact__regular-channel {
+  @apply flex min-w-0;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.contact__regular-email,
+.contact__regular-phone {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.contact__regular-fields .input__helper {
+  margin-top: 0.375rem;
+  line-height: 1.25;
+}
+
+.contact__regular-phone[hidden] {
+  display: none;
+}
+
+.contact__regular-channel-switch {
+  @apply col-span-1 w-full h-full max-h-12.5 m-0 p-0 min-w-0 bg-white border border-blue-200/80 flex items-center gap-2;
+}
+
+.contact__regular-channel-option {
+  @apply flex flex-1 min-w-0 h-full;
+}
+
+.contact__regular-channel-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.contact__regular-channel-tab {
+  @apply flex-1 min-h-[40px] border-0 px-2 bg-transparent text-blue-800/60 font-mono font-medium text-sm whitespace-nowrap text-center cursor-pointer transition-colors flex items-center justify-center;
+}
+
+.contact__regular-channel-radio:checked + .contact__regular-channel-tab {
+  @apply bg-blue-600 text-white;
+}
+
+.contact__regular-channel-radio:not(:checked) + .contact__regular-channel-tab:hover,
+.contact__regular-channel-radio:focus-visible + .contact__regular-channel-tab {
+  @apply bg-blue-50 text-blue-600 outline-2 outline-offset-2 outline-blue-600;
+}
+
+.contact__regular-phone-control {
+  @apply relative min-h-[48px] px-2 bg-white border border-blue-200/80 flex items-center gap-2 transition-colors;
+
+  &:focus-within {
+    @apply outline-none border-blue-600 ring-1 ring-blue-600;
+  }
+}
+
+.contact__regular-phone[data-state="error"] .contact__regular-phone-control {
+  @apply border-red-500 ring-1 ring-red-600;
+}
+
+.contact__regular-phone[data-state="warning"] .contact__regular-phone-control {
+  @apply border-amber-500 ring-1 ring-amber-600;
+}
+
+.contact__regular-phone[data-state="success"] .contact__regular-phone-control {
+  @apply border-green-600 ring-1 ring-green-700;
+}
+
+.contact__regular-phone[data-state="error"] > .input__label {
+  @apply text-red-600;
+}
+
+.contact__regular-phone[data-state="warning"] > .input__label {
+  @apply text-amber-600;
+}
+
+.contact__regular-phone[data-state="success"] > .input__label {
+  @apply text-green-600;
+}
+
+.contact__regular-phone-prefix {
+  @apply shrink-0 inline-flex items-center justify-center min-h-[32px] bg-blue-600 text-white border-0 px-2 font-mono text-sm leading-tight cursor-pointer;
+
+  &:hover,
+  &:focus-visible {
+    @apply bg-blue-700 outline-none;
+  }
+}
+
+.contact__regular-phone-prefix-list {
+  @apply hidden absolute left-2 top-[calc(100%+0.25rem)] flex-col gap-2 bg-white border border-blue-600 shadow-xl shadow-blue-900/10 z-50 p-2;
+  width: min(320px, calc(100vw - 32px));
+
+  &[data-open="true"] {
+    @apply flex;
+  }
+}
+
+.contact__regular-phone-prefix-search {
+  @apply w-full min-h-[40px] px-3 bg-white border border-blue-200/80 text-sm text-blue-800 font-inter outline-none;
+
+  &::placeholder {
+    @apply text-blue-800/50;
+  }
+
+  &:focus-visible {
+    @apply border-blue-600 ring-1 ring-blue-600;
+  }
+}
+
+.contact__regular-phone-prefix-options {
+  @apply flex flex-col gap-1;
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.contact__regular-phone-prefix-options button {
+  @apply w-full text-left border-0 border-b border-blue-100 px-2 py-2 font-mono text-sm text-blue-800 cursor-pointer transition-colors;
+
+  &[hidden] {
+    @apply hidden;
+  }
+
+  &[aria-selected="true"] {
+    @apply bg-blue-600 text-white border-blue-600;
+  }
+
+  &:hover:not([aria-selected="true"]),
+  &:focus-visible:not([aria-selected="true"]) {
+    @apply bg-blue-50 outline-none;
+  }
+}
+
+.contact__regular-phone-prefix-no-results {
+  @apply m-0 px-2 py-3 font-mono text-sm text-blue-800/60;
+
+  &[hidden] {
+    @apply hidden;
+  }
+}
+
+.contact__regular-phone-input {
+  @apply flex-1 min-w-0 border-0 px-0;
+  height: 48px;
+  line-height: 48px;
+
+  &:focus {
+    @apply outline-none ring-0;
+  }
+}
+
+.contact__regular-phone > .input__label {
+  top: 0;
+  transform: translateY(-50%);
+  @apply text-blue-600;
+  font-size: 0.625rem;
+  line-height: 1;
+}
+
+.contact__regular-topic {
+  &[data-active="true"] > .input__label {
+    top: 0;
+    transform: translateY(-50%);
+    @apply text-blue-600;
+    font-size: 0.625rem;
+    line-height: 1;
+  }
+}
+
+.contact__regular-topic-control {
+  @apply relative flex flex-col;
+}
+
+.contact__regular-topic[data-state="error"] .contact__regular-topic-input {
+  @apply border-red-500 ring-1 ring-red-600;
+}
+
+.contact__regular-topic[data-state="warning"] .contact__regular-topic-input {
+  @apply border-amber-500 ring-1 ring-amber-600;
+}
+
+.contact__regular-topic[data-state="success"] .contact__regular-topic-input {
+  @apply border-green-600 ring-1 ring-green-700;
+}
+
+.contact__regular-topic[data-state="error"] > .input__label {
+  @apply text-red-600;
+}
+
+.contact__regular-topic[data-state="warning"] > .input__label {
+  @apply text-amber-600;
+}
+
+.contact__regular-topic[data-state="success"] > .input__label {
+  @apply text-green-600;
+}
+
+.contact__regular-topic-input {
+  @apply w-full min-h-[48px] px-4 py-2 bg-white border border-blue-200/80 flex flex-wrap items-center gap-2 text-blue-800 transition-colors;
+
+  &[data-open="true"],
+  &:focus-within {
+    @apply outline-none border-blue-600 ring-1 ring-blue-600;
+  }
+}
+
+.contact__regular-topic-pills {
+  @apply contents;
+
+  &:empty {
+    @apply hidden;
+  }
+}
+
+.contact__regular-topic-pill {
+  @apply gap-1.5 leading-tight;
+}
+
+.contact__regular-topic-remove {
+  @apply inline-flex items-center justify-center w-4 h-4 text-base leading-none text-white/80 cursor-pointer transition-colors;
+
+  &:hover,
+  &:focus-visible {
+    @apply bg-white/20 text-white outline-none;
+  }
+}
+
+.contact__regular-topic-trigger {
+  @apply min-h-[32px] flex items-center justify-between gap-3 text-left text-base text-blue-800 bg-transparent border-0 p-0 cursor-pointer focus:outline-none;
+
+  svg {
+    @apply shrink-0 transition-transform duration-200;
+  }
+
+  &[aria-expanded="true"] svg {
+    @apply rotate-180;
+  }
+}
+
+.contact__regular-topic-popover {
+  @apply hidden absolute left-0 right-0 top-[calc(100%+0.25rem)] flex-col gap-3 bg-white border border-blue-600 shadow-xl shadow-blue-900/10 z-50 px-4 py-3;
+  max-height: min(360px, calc(100vh - 140px));
+  overflow-y: auto;
+
+  &[data-open="true"] {
+    @apply flex;
+  }
+}
+
+
+.contact__regular-topic-search {
+  @apply flex-1 min-w-[140px] min-h-[32px] px-1 bg-transparent border-0 text-base text-blue-800 font-inter;
+  @apply outline-none;
+
+  &::placeholder {
+    @apply text-blue-800/50;
+  }
+}
+
+.contact__regular-topic-options {
+  @apply flex flex-col gap-1;
+}
+
+.contact__regular-topic-no-results {
+  @apply m-0 font-mono text-base text-blue-800/60;
+
+  &[hidden] {
+    @apply hidden;
+  }
+}
+
+.contact__regular-topic-option {
+  @apply w-full inline-flex items-center text-left border-0 border-b border-blue-100 text-blue-800 px-2 py-2 font-mono font-medium text-base cursor-pointer transition-colors;
+
+  &[hidden] {
+    @apply hidden;
+  }
+
+  &[aria-selected="true"] {
+    @apply bg-blue-600 text-white;
+  }
+  
+  &:last-child {
+    @apply border-b-0;
+  }
+
+  &:hover:not([aria-selected="true"]),
+  &:focus-visible:not([aria-selected="true"]) {
+    @apply bg-blue-50 outline-none;
+  }
+}
+
+.contact__regular-consent {
+  @apply flex flex-col gap-1;
+}
+
+.contact__regular-consent-control {
+  @apply flex items-start gap-3 text-sm leading-relaxed text-blue-800 cursor-pointer;
+}
+
+.contact__regular-consent-control input {
+  @apply mt-1 h-4 w-4 shrink-0 accent-blue-600 border border-blue-300 cursor-pointer;
+
+  &:focus-visible {
+    @apply outline-none ring-2 ring-blue-600 ring-offset-2;
+  }
+}
+
+.contact__regular-consent-copy {
+  @apply block;
+}
+
+.contact__regular-consent-details {
+  @apply ml-7;
+}
+
+.contact__regular-consent-details summary {
+  @apply w-fit text-sm font-medium text-blue-700 underline underline-offset-2 cursor-pointer list-none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:focus-visible {
+    @apply outline-none ring-2 ring-blue-600 ring-offset-2;
+  }
+}
+
+.contact__regular-consent-details[open] summary {
+  @apply mb-2;
+}
+
+.contact__regular-consent-info {
+  @apply m-0 mt-2 border border-blue-200/80 bg-blue-50 p-4 text-sm leading-relaxed text-blue-800;
+}
+
+.contact__regular-consent[data-state="error"] .contact__regular-consent-control input {
+  @apply ring-2 ring-red-600 ring-offset-1;
+}
+
+.contact__regular-consent[data-state="success"] .contact__regular-consent-copy {
+  @apply text-green-700;
+}
+
+.contact__regular-actions {
+  @apply flex flex-wrap items-center gap-4;
+}
+
+.contact__booking {
+  @apply h-full border border-blue-200/80 bg-white p-6 lg:p-8 flex flex-col justify-between gap-5;
+}
+
+.contact__booking-top {
+  @apply flex flex-col gap-2;
+}
+
+.contact__booking-bottom {
+  @apply flex flex-col gap-2;
+}
+
+.contact__booking-title {
+  @apply font-intertight text-2xl md:text-3xl font-semibold leading-tight text-blue-800;
+}
+
+.contact__booking-description {
+  @apply text-base leading-relaxed text-blue-800/80;
+}
+
+.contact__booking-link {
+  @apply w-full gap-2;
+}
+
+.contact__regular-actions .btn svg,
+.contact__booking-link svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke-width: 1.75;
+}
+
 .contact::before {
   content: "";
   @apply block w-full h-px bg-blue-200/60;
