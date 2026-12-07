@@ -1,0 +1,98 @@
+---
+import { t, type Locale } from "../../data/i18n";
+import type { DevlogEntry, DevlogKind } from "../../data/devlog";
+import DevlogHero from "./DevlogHero.astro";
+import DevlogFilters from "./DevlogFilters.astro";
+import DevlogCard from "./DevlogCard.astro";
+
+interface Props {
+  locale: Locale;
+  entries: DevlogEntry[];
+}
+
+const { locale, entries } = Astro.props;
+const featuredEntry = entries.find((entry) => entry.featured);
+const feedEntries = entries.filter((entry) => entry.id !== featuredEntry?.id);
+
+const counts: Record<DevlogKind | "all", number> = {
+  all: feedEntries.length,
+  blog: feedEntries.filter((entry) => entry.kind === "blog").length,
+  "case-study": feedEntries.filter((entry) => entry.kind === "case-study").length,
+  project: feedEntries.filter((entry) => entry.kind === "project").length,
+};
+---
+
+<div class="devlog-page">
+  <DevlogHero locale={locale} featuredEntry={featuredEntry} />
+
+  <section class="devlog-feed fluid-container" aria-labelledby="devlog-feed-heading">
+    <header class="devlog-feed__header">
+      <h2 id="devlog-feed-heading" class="devlog-feed__title">{t("devlog.feed.heading", locale)}</h2>
+      <p class="devlog-feed__count" data-devlog-count>{feedEntries.length}</p>
+    </header>
+
+    <DevlogFilters locale={locale} counts={counts} />
+
+    {feedEntries.length > 0 && (
+      <div class="devlog-feed__grid" data-devlog-feed>
+        {feedEntries.map((entry) => <DevlogCard locale={locale} entry={entry} />)}
+      </div>
+    )}
+
+    <div
+      class="devlog-empty"
+      role="status"
+      data-devlog-empty
+      hidden={feedEntries.length > 0}
+    >
+      <p class="devlog-empty__title">{t(feedEntries.length > 0 ? "devlog.empty.filtered" : "devlog.empty", locale)}</p>
+    </div>
+  </section>
+</div>
+
+<script define:vars={{ emptyFilteredLabel: t("devlog.empty.filtered", locale) }}>
+  const filterButtons = Array.from(document.querySelectorAll("[data-devlog-filter]"));
+  const cards = Array.from(document.querySelectorAll("[data-devlog-card]"));
+  const countNode = document.querySelector("[data-devlog-count]");
+  const emptyNode = document.querySelector("[data-devlog-empty]");
+  const emptyTitle = emptyNode?.querySelector(".devlog-empty__title");
+
+  function applyFilter(kind) {
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const visible = kind === "all" || card.dataset.kind === kind;
+      card.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
+
+    filterButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.devlogFilter === kind));
+    });
+
+    if (countNode) countNode.textContent = String(visibleCount);
+    if (emptyNode) {
+      emptyNode.hidden = visibleCount > 0;
+      if (emptyTitle) emptyTitle.textContent = emptyFilteredLabel;
+    }
+
+    const url = new URL(window.location.href);
+    if (kind === "all") {
+      url.searchParams.delete("kind");
+    } else {
+      url.searchParams.set("kind", kind);
+    }
+    window.history.replaceState({}, "", url);
+  }
+
+  const requestedKind = new URL(window.location.href).searchParams.get("kind");
+  const initialKind = ["all", "blog", "case-study", "project"].includes(requestedKind)
+    ? requestedKind
+    : "all";
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => applyFilter(button.dataset.devlogFilter));
+  });
+
+  applyFilter(initialKind);
+</script>

@@ -1,0 +1,44 @@
+---
+import { t, type Locale } from "../../data/i18n";
+import type { DevlogEntry } from "../../data/devlog";
+
+interface Props {
+  locale: Locale;
+  featuredEntry?: DevlogEntry;
+}
+
+const { locale, featuredEntry } = Astro.props;
+
+const kindKey = featuredEntry
+  ? `devlog.kind.${featuredEntry.kind === "case-study" ? "caseStudy" : featuredEntry.kind}`
+  : null;
+const kindLabel = kindKey ? t(kindKey, locale) : null;
+---
+
+<section class="devlog-hero fluid-container" aria-labelledby="devlog-heading">
+  <div class="devlog-hero__copy">
+    <h1 id="devlog-heading" class="devlog-hero__title">{t("devlog.heading", locale)}</h1>
+    <p class="devlog-hero__summary">{t("devlog.summary", locale)}</p>
+  </div>
+
+  {featuredEntry && (
+    <article class="devlog-hero__featured">
+      <p class="devlog-hero__featured-label">{t("devlog.featured", locale)}</p>
+      <div class="devlog-hero__featured-content">
+        {kindLabel && <p class="devlog-hero__kind">{kindLabel}</p>}
+        <h2 class="devlog-hero__featured-title">{featuredEntry.title}</h2>
+        <p class="devlog-hero__featured-excerpt">{featuredEntry.excerpt}</p>
+        <a
+          class="devlog-hero__link"
+          href={featuredEntry.href}
+          target={featuredEntry.external ? "_blank" : undefined}
+          rel={featuredEntry.external ? "noopener noreferrer" : undefined}
+          aria-label={`${t("devlog.open", locale)}: ${featuredEntry.title}${featuredEntry.external ? ` — ${t("devlog.external", locale)}` : ""}`}
+        >
+          {t("devlog.open", locale)}
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
+  )}
+</section>

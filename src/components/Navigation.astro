@@ -53,7 +53,11 @@ const locales: { code: Locale; label: string }[] = [
     <nav class="site-nav" aria-label={navAriaMain}>
       <ul class="site-nav__list">
         <li class="site-nav__item">
-          <span class="site-nav__link site-nav__link--disabled" aria-disabled="true" title={devlogAria}>
+          <span
+            class="site-nav__link site-nav__link--disabled"
+            aria-label={`${devlogAria} — ${devlogBadge}`}
+            aria-disabled="true"
+          >
             {devlogTitle}
             <span class="badge badge--coming-soon">{devlogBadge}</span>
           </span>
@@ -101,7 +105,11 @@ const locales: { code: Locale; label: string }[] = [
       <nav class="mobile-nav__navigation" aria-label={navAriaMobile}>
         <ul class="mobile-nav__list">
           <li class="mobile-nav__item">
-            <span class="mobile-nav__link mobile-nav__link--disabled" aria-disabled="true" title={devlogAria}>
+            <span
+              class="mobile-nav__link mobile-nav__link--disabled"
+              aria-label={`${devlogAria} — ${devlogBadge}`}
+              aria-disabled="true"
+            >
               {devlogTitle}
               <span class="badge badge--coming-soon">{devlogBadge}</span>
             </span>

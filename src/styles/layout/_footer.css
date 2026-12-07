@@ -61,6 +61,10 @@
 
 .site-footer__legal-link {
   @apply text-base underline underline-offset-2 hover:text-blue-600 transition-colors;
+
+  &[class*="--disabled"] {
+    @apply inline-flex items-center text-blue-300 no-underline pointer-events-none;
+  }
 }
 
 .site-footer__bottom {

@@ -71,4 +71,5 @@ h6 {
 @import "./components/_contact.css";
 @import "./components/_legal-page.css";
 @import "./components/_status-page.css";
+@import "./components/_devlog.css";
 @import "./components/_cookie-consent.css";

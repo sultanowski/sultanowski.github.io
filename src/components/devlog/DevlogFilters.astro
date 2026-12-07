@@ -1,0 +1,33 @@
+---
+import { t, type Locale } from "../../data/i18n";
+import type { DevlogKind } from "../../data/devlog";
+
+interface Props {
+  locale: Locale;
+  counts: Record<DevlogKind | "all", number>;
+}
+
+const { locale, counts } = Astro.props;
+const filters = [
+  { value: "all", label: t("devlog.filter.all", locale), count: counts.all },
+  { value: "blog", label: t("devlog.filter.blog", locale), count: counts.blog },
+  { value: "case-study", label: t("devlog.filter.caseStudy", locale), count: counts["case-study"] },
+  { value: "project", label: t("devlog.filter.project", locale), count: counts.project },
+];
+---
+
+<nav class="devlog-filters" aria-label={t("devlog.feed.heading", locale)}>
+  <div class="devlog-filters__list" role="list">
+    {filters.map((filter) => (
+      <button
+        type="button"
+        class="devlog-filters__button"
+        data-devlog-filter={filter.value}
+        aria-pressed={filter.value === "all" ? "true" : "false"}
+      >
+        <span>{filter.label}</span>
+        <span class="devlog-filters__count" aria-label={String(filter.count)}>{filter.count}</span>
+      </button>
+    ))}
+  </div>
+</nav>

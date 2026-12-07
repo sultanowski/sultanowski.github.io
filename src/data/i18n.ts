@@ -9,11 +9,11 @@ const i18n: Record<Locale, Record<string, string>> = {
 
     // Navigation
     "nav.devlog.title": "/dev/log",
-    "nav.devlog.badge": "Wkrótce",
-    "nav.devlog.aria": "Wkrótce dostępne",
-    "nav.aria.main": "Główna nawigacja",
-    "nav.aria.mobile": "Nawigacja mobilna",
-    "nav.brand.aria": "Strona główna Dariusza Sułtanowskiego",
+    "nav.devlog.badge": "WKRÓTCE",
+    "nav.devlog.aria": "/dev/log",
+    "nav.aria.main": "Menu",
+    "nav.aria.mobile": "Menu mobilne",
+    "nav.brand.aria": "Strona główna",
     "nav.menu": "Menu",
 
     // Hero headline
@@ -113,8 +113,27 @@ const i18n: Record<Locale, Record<string, string>> = {
     "footer.cookieSettings": "Ustawienia ciasteczek",
 
     // Devlog page
-    "devlog.heading": "Tworzę własne projekty, z których korzystam na codzień.",
-    "devlog.notice": "↓ sprawdź moje ostatnie projekty",
+    "devlog.heading": "/dev/log",
+    "devlog.summary": "Notatki o projektach, studyjniach przypadków i narzędziach tworzonych dla życia zawodowego i osobistego.",
+    "devlog.featured": "Wyróżnione",
+    "devlog.feed.heading": "Najnowsze wpisy",
+    "devlog.filter.all": "Wszystkie",
+    "devlog.filter.blog": "Blog",
+    "devlog.filter.caseStudy": "Studia przypadków",
+    "devlog.filter.project": "Projekty",
+    "devlog.empty": "Brak opublikowanych wpisów.",
+    "devlog.empty.filtered": "Brak wpisów w tej kategorii.",
+    "devlog.kind.blog": "Blog",
+    "devlog.kind.caseStudy": "Studium przypadku",
+    "devlog.kind.project": "Projekt osobisty",
+    "devlog.status.live": "Aktywny",
+    "devlog.status.inProgress": "W toku",
+    "devlog.status.archived": "Archiwalny",
+    "devlog.readingTime": "min czytania",
+    "devlog.open": "Otwórz wpis",
+    "devlog.external": "Otwiera w nowej karcie",
+    "devlog.tags": "Tagi",
+    "devlog.notice": "↓ sprawdź najnowsze wpisy",
     "devlog.projects": "Projekty",
 
     // Status pages
@@ -155,8 +174,8 @@ const i18n: Record<Locale, Record<string, string>> = {
 
     // Navigation
     "nav.devlog.title": "/dev/log",
-    "nav.devlog.badge": "Coming Soon",
-    "nav.devlog.aria": "Coming soon",
+    "nav.devlog.badge": "WKRÓTCE",
+    "nav.devlog.aria": "Devlog",
     "nav.aria.main": "Main navigation",
     "nav.aria.mobile": "Mobile navigation",
     "nav.brand.aria": "Dariusz Sułtanowski homepage",
@@ -259,8 +278,28 @@ const i18n: Record<Locale, Record<string, string>> = {
     "footer.cookieSettings": "Cookie Settings",
 
     // Devlog page
-    "devlog.heading": "I build my own projects that I use every day.",
-    "devlog.notice": "↓ check my latest projects",
+    "devlog.heading": "Devlog",
+    "devlog.summary": "Notes on projects, case studies, and tools built for professional and personal life.",
+    "devlog.eyebrow": "Notes and projects",
+    "devlog.featured": "Featured",
+    "devlog.feed.heading": "Latest entries",
+    "devlog.filter.all": "All",
+    "devlog.filter.blog": "Blog",
+    "devlog.filter.caseStudy": "Case studies",
+    "devlog.filter.project": "Projects",
+    "devlog.empty": "No published entries yet.",
+    "devlog.empty.filtered": "No entries in this category.",
+    "devlog.kind.blog": "Blog",
+    "devlog.kind.caseStudy": "Case study",
+    "devlog.kind.project": "Personal project",
+    "devlog.status.live": "Live",
+    "devlog.status.inProgress": "In progress",
+    "devlog.status.archived": "Archived",
+    "devlog.readingTime": "min read",
+    "devlog.open": "Open entry",
+    "devlog.external": "Opens in a new tab",
+    "devlog.tags": "Tags",
+    "devlog.notice": "↓ check the latest entries",
     "devlog.projects": "Projects",
 
     // Status pages

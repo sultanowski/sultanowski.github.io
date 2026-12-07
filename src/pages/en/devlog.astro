@@ -1,51 +1,31 @@
 ---
-// English version of the devlog page
 import MainLayout from "../../layouts/MainLayout.astro";
+import DevlogPage from "../../components/devlog/DevlogPage.astro";
+import { getDevlogEntries } from "../../data/devlog";
 import { t } from "../../data/i18n";
 
 const locale = "en";
-
-const devlogHeading = t("devlog.heading", locale);
-const devlogNotice = t("devlog.notice", locale);
-const devlogProjects = t("devlog.projects", locale);
-const heroSectionAria = t("hero.section.aria", locale);
+const entries = getDevlogEntries(locale);
 ---
 
 <MainLayout
   locale={locale}
   title="Devlog — Dariusz Sułtanowski"
-  description="Notes and in-progress work from the design and development process."
+  description="Notes on projects, case studies, and tools built for professional and personal life."
   canonicalPath="/en/devlog"
-  noindex={true}
+  schema="page"
+  breadcrumb={[{ name: "Devlog", url: "/en/devlog" }]}
+  noindex={entries.length === 0}
 >
-  <section id="hero-desktop" class="fluid-container hidden lg:block relative hero-desktop-scroll-track" aria-label={heroSectionAria}>
-    <div class="sticky top-0 h-screen w-full flex flex-col justify-between fl-pt-24/32 pb-12">
-      <div class="z-0 hero-heading-container">
-        <h1 data-hero-heading-fit class="[font-size:var(--fit-font-size,inherit)] font-semibold leading-none tracking-tight pointer-events-auto text-blue-800">
-          {devlogHeading}
-        </h1>
-      </div>
+  {entries.length === 0 ? (
+    <div class="devlog-gate">
+      <section class="devlog-gate__inner fluid-container" aria-labelledby="devlog-heading">
+        <span class="badge badge--coming-soon">{t("nav.devlog.badge", locale)}</span>
+        <h1 id="devlog-heading" class="devlog-gate__title">{t("devlog.heading", locale)}</h1>
+        <p class="devlog-gate__summary">{t("devlog.summary", locale)}</p>
+      </section>
     </div>
-  </section>
-
-  <section id="hero-mobile" class="block lg:hidden relative pt-6 pb-0 fl-pt-24/32" aria-label={heroSectionAria}>
-    <div class="sticky top-26 md:top-24 z-0 hero-heading-container">
-      <h1 data-hero-heading-fit class="[font-size:var(--fit-font-size,inherit)] font-semibold leading-none tracking-tight pointer-events-auto text-blue-800">
-        {devlogHeading}
-      </h1>
-    </div>
-
-    <div class="relative z-10 hero-mobile-scroll-track">
-      <div class="sticky top-12 md:top-20 flex flex-col justify-center min-h-[calc(100vh-1rem)] pb-8">
-        <div class="bg-gradient-to-b from-blue-50/0 via-blue-50/95 to-blue-50 pt-16 pb-4">
-          <p class="font-mono text-base uppercase opacity-70 flex items-center gap-2">
-            {devlogNotice}
-          </p>
-        </div>
-        <article class="bg-white flex flex-col border border-blue-200/60 overflow-hidden">
-          {devlogProjects}
-        </article>
-      </div>
-    </div>
-  </section>
+  ) : (
+    <DevlogPage locale={locale} entries={entries} />
+  )}
 </MainLayout>

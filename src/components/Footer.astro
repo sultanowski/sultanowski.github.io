@@ -21,6 +21,9 @@ const privacyLink = t("footer.privacy", locale);
 const termsLink = t("footer.terms", locale);
 const cookiePolicyLink = t("footer.cookiePolicy", locale);
 const cookieSettingsLabel = t("footer.cookieSettings", locale);
+const devlogTitle = t("nav.devlog.title", locale);
+const devlogBadge = t("nav.devlog.badge", locale);
+const devlogAria = t("nav.devlog.aria", locale);
 ---
 
 <footer class="site-footer">
@@ -51,6 +54,14 @@ const cookieSettingsLabel = t("footer.cookieSettings", locale);
         <a href={`${localePrefix}/privacy-policy`} class="site-footer__legal-link">{privacyLink}</a>
         <a href={`${localePrefix}/terms-of-service`} class="site-footer__legal-link">{termsLink}</a>
         <a href={`${localePrefix}/cookie-policy`} class="site-footer__legal-link">{cookiePolicyLink}</a>
+        <span
+          class="site-footer__legal-link site-footer__legal-link--disabled"
+          aria-label={`${devlogAria} — ${devlogBadge}`}
+          aria-disabled="true"
+        >
+          {devlogTitle}
+          <span class="badge badge--coming-soon">{devlogBadge}</span>
+        </span>
         <button type="button" class="site-footer__legal-link" data-cookie-settings>{cookieSettingsLabel}</button>
         <a href="/llms.txt" class="site-footer__legal-link">llms.txt</a>
       </nav>

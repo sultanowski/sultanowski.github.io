@@ -1,0 +1,198 @@
+/* ==========================================================================
+   Components: Devlog Editorial Hub
+   ========================================================================== */
+
+.devlog-page {
+  @apply pb-12 md:pb-20;
+}
+
+.devlog-gate {
+  @apply pb-12 pt-24 md:pb-20 md:pt-32;
+}
+
+.devlog-gate__inner {
+  @apply flex min-h-72 flex-col items-start justify-center border-t-4 border-blue-600 bg-white px-5 py-10 md:px-10 md:py-14;
+}
+
+.devlog-gate__title {
+  @apply mt-6 text-6xl leading-[0.86] font-semibold tracking-tight text-blue-800 sm:text-7xl lg:text-8xl;
+}
+
+.devlog-gate__summary {
+  @apply mt-6 max-w-2xl text-base leading-relaxed text-blue-800/80 md:text-lg;
+}
+
+.devlog-hero {
+  @apply pt-24 pb-10 md:pt-32 md:pb-14 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,28rem)] lg:items-end;
+}
+
+.devlog-hero__copy {
+  @apply max-w-4xl;
+}
+
+.devlog-hero__eyebrow {
+  @apply mb-4 font-mono text-xs font-medium uppercase tracking-[0.16em] text-blue-600;
+}
+
+.devlog-hero__title {
+  @apply text-6xl leading-[0.86] font-semibold tracking-tight text-blue-800 sm:text-7xl lg:text-8xl;
+}
+
+.devlog-hero__summary {
+  @apply mt-6 max-w-2xl text-base leading-relaxed text-blue-800/80 md:text-lg;
+}
+
+.devlog-hero__featured {
+  @apply border-t-4 border-blue-600 bg-white px-5 py-6 md:px-8 md:py-8;
+}
+
+.devlog-hero__featured-label {
+  @apply font-mono text-xs font-medium uppercase tracking-[0.14em] text-blue-600;
+}
+
+.devlog-hero__featured-content {
+  @apply mt-8;
+}
+
+.devlog-hero__kind {
+  @apply mb-3 font-mono text-xs font-medium uppercase text-blue-600;
+}
+
+.devlog-hero__featured-title {
+  @apply text-2xl leading-tight font-semibold text-blue-800 md:text-3xl;
+}
+
+.devlog-hero__featured-excerpt {
+  @apply mt-3 line-clamp-3 text-sm leading-relaxed text-blue-800/75 md:text-base;
+}
+
+.devlog-hero__link {
+  @apply mt-6 inline-flex items-center gap-3 font-mono text-sm font-medium no-underline text-blue-800 hover:text-blue-600;
+}
+
+.devlog-hero__link span {
+  @apply transition-transform;
+}
+
+.devlog-hero__link:hover span {
+  @apply translate-x-1;
+}
+
+.devlog-feed {
+  @apply border-t border-blue-300/70 pt-8 md:pt-10;
+}
+
+.devlog-feed__header {
+  @apply mb-6 flex items-end justify-between gap-4;
+}
+
+.devlog-feed__title {
+  @apply text-2xl leading-tight font-semibold tracking-tight text-blue-800 md:text-3xl;
+}
+
+.devlog-feed__count {
+  @apply font-mono text-sm text-blue-600;
+}
+
+.devlog-filters {
+  @apply mb-6 overflow-x-auto pb-2;
+}
+
+.devlog-filters__list {
+  @apply flex min-w-max items-center gap-2;
+}
+
+.devlog-filters__button {
+  @apply inline-flex items-center gap-2 border border-blue-200/80 bg-white px-3 py-2 font-mono text-xs font-medium text-blue-800 transition-colors hover:border-blue-600 hover:text-blue-600;
+}
+
+.devlog-filters__button[aria-pressed="true"] {
+  @apply border-blue-600 bg-blue-600 text-white;
+}
+
+.devlog-filters__count {
+  @apply text-[0.7rem] opacity-70;
+}
+
+.devlog-feed__grid {
+  @apply grid gap-px border border-blue-200/70 bg-blue-200/70 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.devlog-empty {
+  @apply flex min-h-52 items-center justify-center border border-dashed border-blue-300/80 bg-white/50 px-6 text-center;
+}
+
+.devlog-empty__title {
+  @apply max-w-md text-base leading-relaxed text-blue-800/70;
+}
+
+.devlog-card {
+  @apply flex min-h-72 flex-col bg-white text-blue-800;
+}
+
+.devlog-card[hidden] {
+  @apply hidden;
+}
+
+.devlog-card__media {
+  @apply aspect-[16/10] overflow-hidden border-b border-blue-200/70 bg-blue-50;
+}
+
+.devlog-card__media img {
+  @apply h-full w-full object-cover transition-transform duration-300;
+}
+
+.devlog-card:hover .devlog-card__media img {
+  @apply scale-[1.02];
+}
+
+.devlog-card__body {
+  @apply flex flex-1 flex-col p-5 md:p-6;
+}
+
+.devlog-card__meta {
+  @apply flex items-center justify-between gap-3;
+}
+
+.devlog-card__kind {
+  @apply font-mono text-xs font-medium uppercase text-blue-600;
+}
+
+.devlog-card__status {
+  @apply border border-orange-500/50 px-2 py-1 font-mono text-[0.65rem] font-medium uppercase text-orange-500;
+}
+
+.devlog-card__title {
+  @apply mt-5 text-xl leading-tight font-semibold tracking-tight;
+}
+
+.devlog-card__title a {
+  @apply no-underline hover:text-blue-600;
+}
+
+.devlog-card__excerpt {
+  @apply mt-3 text-sm leading-relaxed text-blue-800/75;
+}
+
+.devlog-card__details {
+  @apply mt-auto flex items-center gap-2 pt-6 font-mono text-[0.7rem] text-blue-800/65;
+}
+
+.devlog-card__tags {
+  @apply mt-4 flex flex-wrap gap-2 list-none;
+}
+
+.devlog-card__tags li {
+  @apply border border-blue-200/80 px-2 py-1 font-mono text-[0.65rem] text-blue-800/75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .devlog-hero__link span,
+  .devlog-card__media img {
+    @apply transition-none;
+  }
+
+  .devlog-card:hover .devlog-card__media img {
+    @apply scale-100;
+  }
+}

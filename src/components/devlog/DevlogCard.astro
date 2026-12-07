@@ -1,0 +1,79 @@
+---
+import { Image } from "astro:assets";
+import { t, type Locale } from "../../data/i18n";
+import type { DevlogEntry } from "../../data/devlog";
+
+interface Props {
+  locale: Locale;
+  entry: DevlogEntry;
+}
+
+const { locale, entry } = Astro.props;
+const kindKey = `devlog.kind.${entry.kind === "case-study" ? "caseStudy" : entry.kind}`;
+const kindLabel = t(kindKey, locale);
+
+let formattedDate: string | null = null;
+if (entry.publishedAt) {
+  const date = new Date(entry.publishedAt);
+  if (!Number.isNaN(date.getTime())) {
+    formattedDate = new Intl.DateTimeFormat(locale === "pl" ? "pl-PL" : "en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    }).format(date);
+  }
+}
+
+const statusKey = entry.status
+  ? `devlog.status.${entry.status === "in-progress" ? "inProgress" : entry.status}`
+  : null;
+const statusLabel = statusKey ? t(statusKey, locale) : null;
+---
+
+<article class="devlog-card" data-devlog-card data-kind={entry.kind}>
+  {entry.image && (
+    <div class="devlog-card__media">
+      <Image
+        src={entry.image}
+        alt=""
+        widths={[480, 720, 960]}
+        sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 50vw, 33vw"
+        loading="lazy"
+      />
+    </div>
+  )}
+
+  <div class="devlog-card__body">
+    <div class="devlog-card__meta">
+      <p class="devlog-card__kind">{kindLabel}</p>
+      {statusLabel && <p class="devlog-card__status">{statusLabel}</p>}
+    </div>
+
+    <h3 class="devlog-card__title">
+      <a
+        href={entry.href}
+        target={entry.external ? "_blank" : undefined}
+        rel={entry.external ? "noopener noreferrer" : undefined}
+        aria-label={`${t("devlog.open", locale)}: ${entry.title}${entry.external ? ` — ${t("devlog.external", locale)}` : ""}`}
+      >
+        {entry.title}
+      </a>
+    </h3>
+
+    <p class="devlog-card__excerpt">{entry.excerpt}</p>
+
+    {(formattedDate || entry.readingTimeMinutes) && (
+      <p class="devlog-card__details">
+        {formattedDate && <time datetime={entry.publishedAt}>{formattedDate}</time>}
+        {formattedDate && entry.readingTimeMinutes && <span aria-hidden="true">·</span>}
+        {entry.readingTimeMinutes && <span>{entry.readingTimeMinutes} {t("devlog.readingTime", locale)}</span>}
+      </p>
+    )}
+
+    {entry.tags.length > 0 && (
+      <ul class="devlog-card__tags" aria-label={`${t("devlog.tags", locale)}: ${entry.title}`}>
+        {entry.tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+    )}
+  </div>
+</article>
