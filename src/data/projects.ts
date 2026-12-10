@@ -10,7 +10,7 @@ export interface Project {
   description: string;
   about: string;
   img: ImageMetadata;
-  url: string;
+  url?: string;
   colors: {
     primary: string;
     secondary: string;
@@ -74,9 +74,9 @@ const projectsData: Record<Locale, Omit<Project, "img" | "url" | "colors">[]> = 
 };
 
 const assets = [
-  { img: pirytThumbnail, url: "https://www.piryt-nieruchomosci.pl/", colors: { primary: "", secondary: "", tertiary: "" } },
+  { img: pirytThumbnail, colors: { primary: "", secondary: "", tertiary: "" } },
   { img: calineczkaThumbnail, url: "https://edukacjajutra.eu/przedszkole-calineczka-gdansk/", colors: { primary: "", secondary: "", tertiary: "" } },
-  { img: noCodePolandThumbnail, url: "https://www.nocodepoland.com", colors: { primary: "", secondary: "", tertiary: "" } },
+  { img: noCodePolandThumbnail, url: "https://www.valuebuilders.io/", colors: { primary: "", secondary: "", tertiary: "" } },
 ];
 
 export function getProjects(locale: Locale = "pl"): Project[] {

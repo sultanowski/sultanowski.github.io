@@ -1,6 +1,6 @@
 export const site = {
   name: "Dariusz Sułtanowski",
-  origin: "https://www.sultanowski.com",
+  origin: "https://sultanowski.com",
   description: {
     pl: "Projektowanie i development cyfrowych doświadczeń, stron internetowych i produktów no-code.",
     en: "Design and development of digital experiences, websites, and no-code products.",
@@ -43,7 +43,7 @@ export const site = {
     {
       label: "GitHub",
       shortLabel: "GH",
-      url: "https://www.github.com/sultanowski",
+      url: "https://github.com/sultanowski",
     },
   ],
 } as const;

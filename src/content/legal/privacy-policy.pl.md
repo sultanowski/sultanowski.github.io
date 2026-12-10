@@ -80,4 +80,4 @@ summary: "Dokument opisuje zasady przetwarzania danych osobowych w serwisie, pra
 
 1. Ustawienia przeglądarki pozwalają blokować lub usuwać pliki cookie. Wyłączenie plików niezbędnych do działania serwisu może utrudnić korzystanie z jego funkcji.
 2. Szczegółowe instrukcje zarządzania plikami cookie znajdują się w dokumentacji używanej przeglądarki internetowej.
-3. Aktualne informacje o kategoriach i sposobach zmiany zgody znajdują się w [Polityce cookie](/cookie-policy).
+3. Aktualne informacje o kategoriach i sposobach zmiany zgody znajdują się w [Polityce cookie](/cookie-policy/).

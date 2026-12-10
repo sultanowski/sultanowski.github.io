@@ -30,7 +30,7 @@ const devlogAria = t("nav.devlog.aria", locale);
   <div class="fluid-container site-footer__container">
     <div class="site-footer__main">
       <div class="site-footer__identity">
-        <a href={locale === "en" ? "/en/" : "/"} class="site-footer__brand" aria-label={`${siteTitle} — ${locale === "en" ? "homepage" : "strona główna"}`}>
+        <a href={locale === "en" ? "/en/" : "/"} class="site-footer__brand">
           <LogoEmblem width={48} height={48} />
           <div class="site-footer__brand-details">
             <span class="site-footer__brand-title">{siteTitle}</span>
@@ -50,10 +50,7 @@ const devlogAria = t("nav.devlog.aria", locale);
         </div>
       </div>
       <nav class="site-footer__legal" aria-label={legalHeading}>
-        <h2 class="site-footer__legal-heading">{legalHeading}</h2>
-        <a href={`${localePrefix}/privacy-policy`} class="site-footer__legal-link">{privacyLink}</a>
-        <a href={`${localePrefix}/terms-of-service`} class="site-footer__legal-link">{termsLink}</a>
-        <a href={`${localePrefix}/cookie-policy`} class="site-footer__legal-link">{cookiePolicyLink}</a>
+        <h3 class="site-footer__legal-heading">{legalHeading}</h3>
         <span
           class="site-footer__legal-link site-footer__legal-link--disabled"
           aria-label={`${devlogAria} — ${devlogBadge}`}
@@ -62,6 +59,12 @@ const devlogAria = t("nav.devlog.aria", locale);
           {devlogTitle}
           <span class="badge badge--coming-soon">{devlogBadge}</span>
         </span>
+      </nav>
+      <nav class="site-footer__legal" aria-label={legalHeading}>
+        <h3 class="site-footer__legal-heading">{legalHeading}</h3>
+        <a href={`${localePrefix}/privacy-policy/`} class="site-footer__legal-link">{privacyLink}</a>
+        <a href={`${localePrefix}/terms-of-service/`} class="site-footer__legal-link">{termsLink}</a>
+        <a href={`${localePrefix}/cookie-policy/`} class="site-footer__legal-link">{cookiePolicyLink}</a>
         <button type="button" class="site-footer__legal-link" data-cookie-settings>{cookieSettingsLabel}</button>
         <a href="/llms.txt" class="site-footer__legal-link">llms.txt</a>
       </nav>

@@ -30,4 +30,4 @@ summary: "Dokument wyjaśnia dostępne kategorie zgód, sposób zapisywania wybo
 
 ## 5. Dalsze informacje
 
-Więcej informacji o danych osobowych i administratorze znajduje się w [Polityce prywatności](/privacy-policy).
+Więcej informacji o danych osobowych i administratorze znajduje się w [Polityce prywatności](/privacy-policy/).

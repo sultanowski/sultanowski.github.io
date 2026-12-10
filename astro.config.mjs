@@ -6,7 +6,7 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://www.sultanowski.com",
+  site: "https://sultanowski.com",
   i18n: {
     defaultLocale: "pl",
     locales: ["pl", "en"],

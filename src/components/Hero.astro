@@ -100,6 +100,9 @@ const scrollTrackHeight = `height: calc(100vh + ${(projects.length - 1) * 80}vh)
                     src={project.img}
                     alt={`${heroPreview} ${project.title}`}
                     class="hero-image-slide__img"
+                    width={640}
+                    height={400}
+                    fit="cover"
                     format="webp"
                     widths={[640, 960, 1280]}
                     sizes="(min-width: 1024px) 40rem, 100vw"
@@ -118,7 +121,7 @@ const scrollTrackHeight = `height: calc(100vh + ${(projects.length - 1) * 80}vh)
 
   <section id="hero-mobile" class="fluid-container hero-mobile" aria-label={heroSectionAria}>
     <div class="hero-mobile__heading-sticky hero-heading-container">
-      <h1 class="fit-target hero__heading">
+      <div role="heading" aria-level="1" class="fit-target hero__heading">
         <span class="word-slot hero__word" id="hero-mobile-action-word">
           <span class="hero-headline__word-text" id="hero-mobile-action">{initialAction}</span>
         </span>{' '}
@@ -130,7 +133,7 @@ const scrollTrackHeight = `height: calc(100vh + ${(projects.length - 1) * 80}vh)
         <span class="word-slot hero__word--light" id="hero-mobile-effect-word">
           <span class="hero-headline__word-text" id="hero-mobile-effect">{initialEffect}</span>
         </span>
-      </h1>
+      </div>
     </div>
 
     <div class="hero-mobile-scroll-track" style={scrollTrackHeight}>
@@ -144,7 +147,7 @@ const scrollTrackHeight = `height: calc(100vh + ${(projects.length - 1) * 80}vh)
           <div class="hero-mobile__media">
             <div class="swiper hero-mobile-image-swiper" role="region" aria-roledescription="carousel" aria-label={heroImagesAria}>
               <div class="swiper-wrapper">
-                {projects.map((project) => (
+                {projects.map((project, index) => (
                   <div class="swiper-slide hero-mobile-image-slide">
                     <Image
                       src={project.img}
@@ -153,7 +156,8 @@ const scrollTrackHeight = `height: calc(100vh + ${(projects.length - 1) * 80}vh)
                       format="webp"
                       widths={[480, 768, 1024]}
                       sizes="(max-width: 1023px) calc(100vw - 2rem), 40rem"
-                      loading="lazy"
+                      loading={index === 0 ? "eager" : "lazy"}
+                      fetchpriority={index === 0 ? "high" : "auto"}
                       decoding="async"
                     />
                   </div>
@@ -211,11 +215,10 @@ const scrollTrackHeight = `height: calc(100vh + ${(projects.length - 1) * 80}vh)
 
 
 <script>
-  import { gsap } from "gsap";
   import { getHeroHeadline } from "../data/heroHeadline";
   import { t, type Locale } from "../data/i18n";
   import Swiper from "swiper";
-  import { EffectFade, Keyboard, Navigation, A11y } from "swiper/modules";
+  import { EffectFade, Keyboard, A11y } from "swiper/modules";
 
   const locale = (document.documentElement.lang?.startsWith("en") ? "en" : "pl") as Locale;
   const { dictionary, loopSequence } = getHeroHeadline(locale);
@@ -508,11 +511,8 @@ const scrollTrackHeight = `height: calc(100vh + ${(projects.length - 1) * 80}vh)
       : calcTextToWhitespace(el);
   }
 
-  // Track independent heading tweens so duplicate layouts never share GSAP state.
-  const headingAnimationTweens = new WeakMap<HTMLElement, gsap.core.Tween>();
-  window.addEventListener("pagehide", () => {
-    gsap.killTweensOf(".fit-target");
-  }, { once: true });
+  // Track independent heading animations so duplicate layouts never share state.
+  const headingAnimationTweens = new WeakMap<HTMLElement, Animation>();
 
   // Smoothly animate the heading font size change (zoom in/out effect)
   function fitHeadingAnimated(el: HTMLElement, duration = 0.6) {
@@ -521,23 +521,21 @@ const scrollTrackHeight = `height: calc(100vh + ${(projects.length - 1) * 80}vh)
     const target = getTargetFontSize(el);
     if (current === target) return;
 
-    headingAnimationTweens.get(el)?.kill();
+    headingAnimationTweens.get(el)?.cancel();
 
-    // Use GSAP to animate a proxy object; update CSS var on each frame
-    const proxy = { value: current };
-    const tween = gsap.to(proxy, {
-      value: target,
-      duration: duration,
-      ease: "power2.out",
-      onUpdate: () => {
-        el.style.setProperty("--fit-font-size", `${Math.round(proxy.value)}px`);
+    const tween = el.animate(
+      [{ fontSize: `${current}px` }, { fontSize: `${target}px` }],
+      {
+        duration: duration * 1000,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
-      onComplete: () => {
-        el.style.setProperty("--fit-font-size", `${target}px`);
-        headingAnimationTweens.delete(el);
-      },
-    });
+    );
     headingAnimationTweens.set(el, tween);
+    tween.onfinish = () => {
+      el.style.setProperty("--fit-font-size", `${target}px`);
+      tween.cancel();
+      headingAnimationTweens.delete(el);
+    };
   }
 
   // Dispatcher: animated if slide changed, instant for resize/initial
@@ -635,7 +633,7 @@ const scrollTrackHeight = `height: calc(100vh + ${(projects.length - 1) * 80}vh)
     const textSwiper = makeFadeSwiper(textSwiperEl);
 
     const imageSwiper = new Swiper(imageSwiperEl, {
-      modules: [Keyboard, Navigation, A11y],
+      modules: [Keyboard, A11y],
       direction: "vertical",
       slidesPerView: 1,
       speed: animationSpeed,

@@ -41,7 +41,7 @@ summary: "Dokument określa zasady korzystania z serwisu, kontaktu i świadczeni
 
 ## 7. Dane osobowe i pliki cookie
 
-1. Zasady przetwarzania danych osobowych opisuje [Polityka prywatności](/privacy-policy).
+1. Zasady przetwarzania danych osobowych opisuje [Polityka prywatności](/privacy-policy/).
 2. Serwis może wykorzystywać pliki cookie. Użytkownik może zarządzać ich ustawieniami w przeglądarce internetowej.
 
 ## 8. Zmiany regulaminu i postanowienia końcowe

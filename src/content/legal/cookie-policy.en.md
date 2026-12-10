@@ -30,4 +30,4 @@ summary: "This page explains the available consent categories and how to change 
 
 ## 5. Further information
 
-See the [Privacy Policy](/en/privacy-policy) for more information about personal data and the data controller.
+See the [Privacy Policy](/en/privacy-policy/) for more information about personal data and the data controller.

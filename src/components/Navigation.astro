@@ -11,14 +11,14 @@ const currentPath = Astro.url.pathname;
 
 // Build alternate locale URL
 function getLocaleUrl(targetLocale: Locale): string {
-  if (targetLocale === "pl") {
-    // PL is default — strip /en/ prefix if present
-    return currentPath.replace(/^\/en\//, "/").replace(/\/$/, "") || "/";
-  } else {
-    // EN — add /en/ prefix unless already present
-    const base = currentPath.replace(/^\/en\//, "/");
-    return `/en${base === "/" ? "/" : base}`;
-  }
+  const base = currentPath.replace(/^\/en(?=\/|$)/, "") || "/";
+  const localizedPath = targetLocale === "pl"
+    ? base
+    : `/en${base === "/" ? "/" : base}`;
+
+  return localizedPath === "/" || localizedPath.endsWith("/")
+    ? localizedPath
+    : `${localizedPath}/`;
 }
 
 const devlogTitle = t("nav.devlog.title", locale);
@@ -40,7 +40,7 @@ const locales: { code: Locale; label: string }[] = [
   <div class="site-header__backdrop" />
   <div class="fluid-container site-header__inner">
     <div class="site-header__brand-wrapper">
-      <a href="/" class="nav-brand" aria-label={`Dariusz Sułtanowski — ${brandAria}`}>
+      <a href={locale === "en" ? "/en/" : "/"} class="nav-brand" aria-label={`Dariusz Sułtanowski — ${brandAria}`}>
         <LogoEmblem class="nav-brand__emblem" width={40} height={40} />
         <div class="nav-brand__details">
           <span class="nav-brand__title">Dariusz Sułtanowski</span>
