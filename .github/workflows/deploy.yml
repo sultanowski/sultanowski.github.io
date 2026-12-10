@@ -20,7 +20,7 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 12.11.2
+          version: 12.16.1
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -32,7 +32,7 @@ jobs:
         uses: withastro/action@v3
         with:
           node-version: "22"
-          package-manager: "pnpm@12.11.2"
+          package-manager: "pnpm@12.16.1"
 
   deploy:
     needs: build
